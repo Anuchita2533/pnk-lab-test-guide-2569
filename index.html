@@ -3,247 +3,382 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#087f70">
+<meta name="theme-color" content="#0a4741">
 <title>คู่มือสิ่งส่งตรวจ | โรงพยาบาลพระนั่งเกล้า</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--green:#087f70;--green-dark:#075b52;--green-pale:#e9f5f2;--bg:#f5f7f7;--ink:#202729;--muted:#697477;--line:#dedfdb;--danger:#b42318}
+:root{
+  --brand:#087f70;--brand-700:#0a6b5f;--brand-800:#0b5249;--brand-900:#093f3a;
+  --brand-50:#edf7f5;--brand-100:#d6eee9;--brand-200:#b4ded5;
+  --bg:#f3f6f5;--surface:#fff;--ink:#14211f;--ink-2:#394946;--muted:#6a7a77;
+  --line:#e2e8e6;--line-2:#eef2f1;--danger:#b42318;--danger-50:#fdeeec;
+  --shadow-sm:0 1px 2px rgba(16,40,36,.06);
+  --shadow:0 1px 2px rgba(16,40,36,.05),0 6px 20px rgba(16,40,36,.06);
+  --shadow-lg:0 2px 6px rgba(16,40,36,.06),0 22px 48px rgba(16,40,36,.12);
+  --r:14px;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
-header{background:linear-gradient(125deg,var(--green),var(--green-dark));color:#fff;padding:22px 18px}
-.header-inner,main,.nav-inner{max-width:980px;margin:auto}
-.brand{display:flex;align-items:center;gap:12px}
-.brand-logo{flex:none;width:96px;height:96px;background:#fff;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.18)}
-.brand-logo img{display:block;height:74px;width:auto}
-header h1{font-size:21px;margin:0 0 6px}
-header p{font-size:13px;margin:3px 0;opacity:.92}
-.header-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.22)}
-.meta-chip{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:6px 12px 6px 7px;line-height:1.3;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-.meta-icon{flex:none;width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center}
-.meta-icon svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.meta-label{display:block;font-size:10.5px;opacity:.75;letter-spacing:.2px}
-.meta-value{display:block;font-size:13px;font-weight:600}
-.meta-sub{display:block;font-size:11px;opacity:.85}
-nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
-.nav-inner{display:flex;gap:8px;padding:9px 14px}
-.nav-btn{border:0;background:#fff;color:var(--green-dark);padding:11px 14px;border-radius:9px;font-size:14px}
-.nav-btn.active{background:var(--green);color:#fff}
-main{padding:20px 14px 105px}
-.page{display:none}.page.active{display:block}
-h2{font-size:22px;margin:8px 0 16px}
-h3{margin:0 0 14px;color:var(--green-dark)}
-.search-wrap{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin:14px 0 22px}
-input,select,textarea{width:100%;border:1px solid #cbd5d2;border-radius:9px;padding:12px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
-input:focus,select:focus,textarea:focus{outline:2px solid #a6d8ce;border-color:var(--green)}
-.section-label{font-size:21px;font-weight:bold;margin:22px 0 14px}
-.category-list{display:flex;flex-direction:column;gap:12px}
-.category-card{width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:21px;padding:20px 22px;cursor:pointer}
-.category-card:active,.category-card.selected{border-color:var(--green);background:var(--green-pale)}
-.category-name{display:block;font-size:20px;font-weight:bold;margin-bottom:6px}
-.category-count{display:block;color:var(--muted);font-size:16px}
-.toolbar{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:16px 0}
-.btn{border:0;border-radius:9px;padding:11px 15px;background:var(--green);color:#fff;font:inherit;cursor:pointer}
-.btn.secondary{background:#e8efed;color:var(--green-dark)}
-.btn.danger{background:var(--danger)}
-.btn.small{font-size:13px;padding:8px 10px}
-.test-list{display:grid;grid-template-columns:1fr;gap:10px}
-.test-card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px;cursor:pointer}
-.test-card h3{font-size:17px;margin:7px 0 5px}
-.test-card p{margin:4px 0;color:var(--muted);font-size:13px}
-.pill{display:inline-block;background:var(--green-pale);color:var(--green-dark);padding:5px 9px;border-radius:7px;font-size:12px}
-.empty{background:#fff;border:1px dashed #cbd5d2;border-radius:13px;text-align:center;color:var(--muted);padding:28px 15px}
-.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px;margin:14px 0}
-.detail-row{display:grid;grid-template-columns:240px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid #edf0ef;line-height:1.55}
-.detail-row strong{color:var(--green-dark);font-size:18px;line-height:1.4}
-.detail-value{font-size:16px}
-.detail-value{white-space:pre-line;word-break:break-word}
-.detail-cat{font-size:12px;margin-bottom:2px}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}
-.field{margin-bottom:13px}
-label{display:block;font-weight:bold;font-size:13px;margin-bottom:6px}
-textarea{min-height:78px;resize:vertical}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:620px}
-th,td{padding:11px 9px;text-align:left;border-bottom:1px solid var(--line);font-size:13px}
-th{background:var(--green-pale);color:var(--green-dark)}
-.actions{display:flex;gap:6px;flex-wrap:wrap}
-.notice{background:#fff8e5;border:1px solid #f0dfac;border-radius:10px;padding:12px;font-size:13px;line-height:1.6;margin:12px 0}
-.muted{font-size:13px;color:var(--muted)}
-.file-item{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0}.file-link{background:none;border:0;padding:0;font:inherit;color:var(--green-dark);text-decoration:underline;cursor:pointer;text-align:left;word-break:break-all}
-.modal-open{overflow:hidden}
-.modal-backdrop{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(120,135,165,.38);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
-.modal-card{width:100%;max-width:780px;max-height:88vh;display:flex;flex-direction:column;background:#fbfdff;border:1px solid rgba(255,255,255,.9);border-radius:24px;overflow:hidden;
-  box-shadow:0 30px 70px rgba(80,100,150,.38),0 10px 22px rgba(80,100,150,.2),inset 0 2px 0 rgba(255,255,255,.95);animation:modalPop .22s ease-out}
-@keyframes modalPop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.modal-card{animation:none}}
-.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:20px 22px 16px;background:linear-gradient(135deg,#d8f3e6 0%,#dcebfb 55%,#e9e0fa 100%);border-bottom:1px solid rgba(255,255,255,.9);box-shadow:0 4px 10px rgba(120,140,170,.15)}
-.modal-head h2{margin:8px 0 0;font-size:24px;color:#2b5a4c;line-height:1.3}
-.modal-head .pill{background:#ffe2ec;color:#8a3a58;font-weight:bold;box-shadow:0 2px 4px rgba(190,110,140,.2)}
-.modal-close{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:#fff;color:#6b7a99;font-size:18px;cursor:pointer;box-shadow:0 3px 8px rgba(100,120,160,.3),inset 0 1px 0 #fff}
-.modal-close:hover{background:#ffe9ee;color:#b0405f}
-.modal-body{padding:16px 20px 22px;overflow-y:auto}
-.modal-body{background:#fff}
-.modal-body .detail-row{grid-template-columns:200px 1fr;gap:16px;padding:13px 4px;margin:0;border:0;border-bottom:1px solid #d9dde3;border-radius:0;background:#fff;box-shadow:none;color:#000}
-.modal-body .detail-row:last-child{border-bottom:0}
-.modal-body .detail-row strong{color:#000;font-weight:700}
-.modal-body .detail-value{color:#000}
-@media(max-width:600px){.search-card{padding:14px 12px 12px;border-radius:18px}.search-title{font-size:16px}.search-card .search-field input{height:56px;font-size:15px}.search-card .search-ph{font-size:14px;left:44px;right:46px}.search-tags{font-size:12px}.modal-backdrop{padding:10px}.modal-card{border-radius:20px;max-height:92vh}.modal-head{padding:16px}.modal-head h2{font-size:20px}.modal-body{padding:12px}.modal-body .detail-row{grid-template-columns:1fr;gap:4px;padding:12px 2px}.modal-body .detail-row strong{font-size:16px}.modal-body .detail-value{font-size:15px}}
-.search-card{background:linear-gradient(180deg,#f2faf8 0%,#fff 100%);border:1px solid #cfe6e1;border-radius:20px;padding:16px 16px 14px;margin:14px 0 22px;box-shadow:0 6px 18px rgba(8,127,112,.10)}
-.search-title{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:700;color:var(--green-dark);margin-bottom:10px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Thai","Sarabun",Tahoma,Arial,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+.hidden{display:none!important}
+
+/* ---------- header ---------- */
+header{position:relative;color:#fff;padding:22px 0 26px;overflow:hidden;
+  background:
+    radial-gradient(900px 380px at 88% -30%,rgba(255,255,255,.14),transparent 62%),
+    radial-gradient(600px 300px at -5% 120%,rgba(70,200,170,.18),transparent 60%),
+    linear-gradient(160deg,#0d5c53 0%,#0a4741 55%,#083a35 100%)}
+header::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.2px);background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(to bottom,#000,transparent 85%);mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+body[data-page=home] header{padding-bottom:78px}
+.header-inner,main{max-width:1040px;margin:auto;position:relative}
+.header-inner{padding:0 18px}
+.header-top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:18px;min-width:0}
+.brand-logo{flex:none;width:88px;height:88px;background:#fff;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 0 4px rgba(255,255,255,.14),0 8px 22px rgba(0,0,0,.22)}
+.brand-logo img{display:block;height:68px;width:auto}
+.eyebrow{display:block;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#9fe3d3;margin-bottom:4px}
+header h1{font-size:28px;line-height:1.2;margin:0 0 6px;font-weight:700;letter-spacing:-.005em}
+header p{font-size:14.5px;margin:0;opacity:.95}
+header p.dept{font-size:13px;opacity:.72;margin-top:2px}
+
+nav{flex:none}
+.nav-inner{display:flex;gap:4px;padding:4px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px}
+.nav-inner:has(#adminNavBtn.hidden){display:none}
+.nav-btn{border:0;background:transparent;color:rgba(255,255,255,.88);padding:8px 14px;border-radius:9px;font-size:14px;font-weight:500;cursor:pointer;transition:background .15s,color .15s}
+.nav-btn:hover{background:rgba(255,255,255,.1);color:#fff}
+.nav-btn.active{background:#fff;color:var(--brand-800);box-shadow:0 2px 8px rgba(0,0,0,.15)}
+
+.header-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.meta-chip{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:7px 14px 7px 8px;line-height:1.3}
+.meta-icon{flex:none;width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center}
+.meta-icon svg{width:16px;height:16px;stroke:#bdf0e3;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.meta-label{display:block;font-size:11px;opacity:.7}
+.meta-value{display:block;font-size:13.5px;font-weight:600}
+.meta-sub{display:block;font-size:11.5px;opacity:.8}
+
+/* ---------- layout ---------- */
+main{padding:24px 18px 96px}
+.page{display:none}.page.active{display:block;animation:fadeUp .25s ease-out}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{font-size:22px;font-weight:700;margin:6px 0 14px;letter-spacing:-.005em}
+h3{margin:0 0 14px;color:var(--brand-800);font-weight:700}
+
+/* ---------- search ---------- */
+.search-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px 20px 16px;margin:0 0 30px;box-shadow:var(--shadow-lg)}
+body[data-page=home] .search-card{margin-top:-74px}
+.search-title{display:block;font-size:16px;font-weight:700;color:var(--ink);margin-bottom:12px}
 .search-field{position:relative}
-.search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:22px;height:22px;display:flex;pointer-events:none}
-.search-icon svg{width:22px;height:22px;stroke:var(--green);fill:none;stroke-width:2.2;stroke-linecap:round}
-.search-field input{-webkit-appearance:none;appearance:none;height:54px;padding:0 48px 0 46px;border:2px solid var(--green);border-radius:14px;font-size:16px;background:#fff;box-shadow:0 4px 12px rgba(8,127,112,.15)}
-.search-field input:focus{outline:0;box-shadow:0 0 0 4px rgba(8,127,112,.2),0 4px 12px rgba(8,127,112,.15)}
+.search-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:22px;height:22px;display:flex;pointer-events:none}
+.search-icon svg{width:22px;height:22px;stroke:var(--brand);fill:none;stroke-width:2.2;stroke-linecap:round}
+.search-field input{-webkit-appearance:none;appearance:none;width:100%;height:58px;padding:0 52px 0 50px;border:1.5px solid var(--line);border-radius:14px;font:inherit;font-size:16px;background:#f9fbfa;color:var(--ink);transition:border-color .15s,box-shadow .15s,background .15s}
+.search-field input:hover{border-color:var(--brand-200)}
+.search-field input:focus{outline:0;border-color:var(--brand);background:#fff;box-shadow:0 0 0 4px rgba(8,127,112,.14)}
 .search-field input::-webkit-search-cancel-button{display:none}
-.search-ph{position:absolute;left:46px;right:48px;top:50%;transform:translateY(-50%);color:#6d7f7a;font-size:15px;line-height:1.35;pointer-events:none}
+.search-ph{position:absolute;left:50px;right:52px;top:50%;transform:translateY(-50%);color:#8a9895;font-size:15px;line-height:1.35;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #searchInput:not(:placeholder-shown)+.search-ph{display:none}
-.search-clear{position:absolute;right:9px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:#e9f5f2;color:var(--green-dark);font-size:15px;cursor:pointer}
-.search-clear:hover{background:#d3ece6}
-.search-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:11px;font-size:13px;color:var(--muted)}
-.search-tags b{font-weight:600;color:var(--green-dark);background:var(--green-pale);border-radius:999px;padding:3px 10px}
-.sec-row{padding:4px 0}.sec-row .cat-title{font-size:14px;line-height:1.3}.sec-sub{display:block;font-size:11.5px;line-height:1.3;color:var(--muted)}
-.sec-row .actions{gap:4px}.sec-row .btn.small{padding:2px 9px;font-size:12px;line-height:1.6;min-height:0}
-.sec-intro{font-size:12.5px;margin:0 0 8px}
-.link-add{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin:8px 0 6px}
-.link-add .lk{display:flex;flex-direction:column;gap:3px;flex:1 1 160px;min-width:0}
-.link-add .lk-name{flex:1 1 200px}
-.link-add .lk label{font-size:12.5px;font-weight:700;color:var(--green-dark);margin:0}
-.link-add .lk label em{font-style:normal;font-weight:400;color:var(--muted)}
-.link-add input{padding:8px 10px;font-size:14px;min-width:0;width:100%}
-.link-add .btn{white-space:nowrap}
-.pw-wrap{position:relative}.pw-wrap input{padding-right:68px}
-.pw-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;border-radius:8px;background:#e9f5f2;color:var(--green-dark);padding:6px 11px;font-size:13px;font-weight:600;cursor:pointer}
-.pw-toggle:hover{background:#d3ece6}
-.success-backdrop{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(90,110,130,.38);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
-.success-card{width:100%;max-width:340px;text-align:center;padding:0 24px 24px;background:#fff;border-radius:26px;overflow:hidden;
-  box-shadow:0 30px 70px rgba(40,90,80,.35),0 8px 20px rgba(40,90,80,.18),inset 0 2px 0 rgba(255,255,255,.95);animation:modalPop .26s cubic-bezier(.2,.9,.3,1.2)}
-.success-card::before{content:"";display:block;height:86px;margin:0 -24px;background:linear-gradient(135deg,#d8f3e6 0%,#dcebfb 60%,#e9e0fa 100%)}
-.success-check{width:84px;height:84px;margin:-44px auto 12px;border-radius:50%;background:linear-gradient(145deg,#2fb98a,#087f70);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 22px rgba(8,127,112,.38),0 0 0 7px #fff;animation:checkPop .5s .05s cubic-bezier(.2,.9,.3,1.3) both}
-.success-check svg{width:46px;height:46px;fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.search-clear{position:absolute;right:11px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:var(--line-2);color:var(--ink-2);font-size:14px;cursor:pointer}
+.search-clear:hover{background:var(--brand-100);color:var(--brand-800)}
+.search-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;font-size:12.5px;color:var(--muted)}
+.search-tags b{font-weight:500;color:var(--brand-800);background:var(--brand-50);border:1px solid var(--brand-100);border-radius:999px;padding:2px 10px}
+
+/* ---------- categories ---------- */
+.section-label{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--muted);margin:0 0 14px}
+.section-label::after{content:"";flex:1;height:1px;background:var(--line)}
+.category-list{display:grid;grid-template-columns:1fr;gap:10px}
+.category-card{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;cursor:pointer;color:inherit;font:inherit;box-shadow:var(--shadow-sm);transition:border-color .15s,box-shadow .15s,transform .15s}
+.category-card:hover{border-color:var(--brand-200);box-shadow:var(--shadow);transform:translateY(-2px)}
+.category-card:focus-visible{outline:3px solid var(--brand-200);outline-offset:2px}
+.category-card:active{transform:none}
+.cat-count-tile{flex:none;width:54px;height:54px;border-radius:14px;background:var(--brand-50);border:1px solid var(--brand-100);color:var(--brand-800);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.cat-count-n{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.cat-count-u{font-size:10px;margin-top:3px;color:var(--brand-700)}
+.category-text{flex:1;min-width:0}
+.category-name{display:block;font-size:16.5px;font-weight:600;line-height:1.35}
+.category-count{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.chev{flex:none;width:20px;height:20px;stroke:#a3b1ae;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s,stroke .15s}
+.category-card:hover .chev,.test-card:hover .chev{stroke:var(--brand);transform:translateX(2px)}
+
+/* ---------- test list ---------- */
+.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:4px 0 16px}
+.toolbar h2{margin:0}
+.test-list{display:grid;grid-template-columns:1fr;gap:8px}
+.test-card{position:relative;display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px 16px 15px 18px;cursor:pointer;box-shadow:var(--shadow-sm);transition:border-color .15s,box-shadow .15s}
+.test-card:hover{border-color:var(--brand-200);box-shadow:var(--shadow)}
+.test-card:focus-visible{outline:3px solid var(--brand-200);outline-offset:2px}
+.test-body{flex:1;min-width:0}
+.test-card h3{font-size:16px;font-weight:600;color:var(--ink);margin:0 0 3px;line-height:1.35}
+.test-card p{margin:0;color:var(--muted);font-size:13.5px;display:flex;align-items:center;gap:6px}
+.test-card p::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--brand-200)}
+.test-card .pill{margin-bottom:6px}
+.pill{display:inline-block;background:var(--brand-50);color:var(--brand-800);border:1px solid var(--brand-100);padding:2px 9px;border-radius:999px;font-size:12px;font-weight:500}
+.empty{background:var(--surface);border:1px dashed #cdd7d4;border-radius:14px;text-align:center;color:var(--muted);padding:32px 16px;grid-column:1/-1}
+.muted{font-size:13px;color:var(--muted)}
+
+/* ---------- generic ---------- */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0;box-shadow:var(--shadow-sm)}
+input,select,textarea{width:100%;border:1px solid #cfd9d6;border-radius:10px;padding:11px 12px;font:inherit;font-size:15px;background:#fff;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--brand);box-shadow:0 0 0 3px rgba(8,127,112,.14)}
+textarea{min-height:78px;resize:vertical}
+label{display:block;font-weight:600;font-size:13.5px;margin-bottom:6px;color:var(--ink-2)}
+.field{margin-bottom:14px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:10px;padding:10px 16px;background:var(--brand);color:#fff;font:inherit;font-weight:600;font-size:14.5px;cursor:pointer;transition:background .15s,box-shadow .15s}
+.btn:hover{background:var(--brand-700)}
+.btn:focus-visible{outline:3px solid var(--brand-200);outline-offset:2px}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.secondary{background:#eef3f2;color:var(--brand-800)}
+.btn.secondary:hover{background:var(--brand-100)}
+.btn.danger{background:var(--danger-50);color:var(--danger)}
+.btn.danger:hover{background:var(--danger);color:#fff}
+.btn.small{font-size:13px;padding:6px 11px;border-radius:8px}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.notice{background:#fff8e6;border:1px solid #f1e0ae;color:#5c4813;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.6;margin:12px 0}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line-2);font-size:14px}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f8fbfa}
+th{background:#f6f9f8;color:var(--muted);font-size:12.5px;font-weight:600;letter-spacing:.03em}
+.file-item{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:4px 0}
+.file-link{background:none;border:0;padding:0;font:inherit;color:var(--brand-700);font-weight:500;text-decoration:underline;text-decoration-color:var(--brand-200);text-underline-offset:3px;cursor:pointer;text-align:left;word-break:break-all}
+.file-link:hover{text-decoration-color:var(--brand)}
+
+/* ---------- detail modal ---------- */
+.modal-open{overflow:hidden}
+.modal-backdrop{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(9,32,29,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.modal-card{width:100%;max-width:780px;max-height:88vh;display:flex;flex-direction:column;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 30px 80px rgba(5,30,26,.35);animation:modalPop .22s ease-out}
+@keyframes modalPop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:22px 24px 18px;background:#fff;border-bottom:1px solid var(--line);position:relative}
+.modal-head::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--brand),#2fb59a)}
+.modal-head h2{margin:8px 0 0;font-size:23px;line-height:1.3;color:var(--ink)}
+.modal-close{flex:none;width:38px;height:38px;border:0;border-radius:50%;background:#f0f4f3;color:var(--ink-2);font-size:16px;cursor:pointer;transition:background .15s}
+.modal-close:hover{background:var(--brand-100);color:var(--brand-800)}
+.modal-body{padding:6px 24px 22px;overflow-y:auto;background:#fff}
+.detail-row{display:grid;grid-template-columns:200px 1fr;gap:18px;padding:13px 0;border-bottom:1px solid var(--line-2);line-height:1.6}
+.detail-row:last-child{border-bottom:0}
+.detail-row strong{color:var(--brand-800);font-size:14px;font-weight:600;line-height:1.5;padding-top:1px}
+.detail-value{font-size:15.5px;color:var(--ink);white-space:pre-line;word-break:break-word}
+.detail-cat{font-size:12px}
+
+/* ---------- success ---------- */
+.success-backdrop{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(9,32,29,.4);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.success-card{width:100%;max-width:340px;text-align:center;padding:30px 24px 24px;background:#fff;border-radius:22px;box-shadow:0 30px 70px rgba(5,30,26,.3);animation:modalPop .26s cubic-bezier(.2,.9,.3,1.2)}
+.success-check{width:72px;height:72px;margin:0 auto 14px;border-radius:50%;background:var(--brand);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px var(--brand-50),0 10px 22px rgba(8,127,112,.3);animation:checkPop .5s .05s cubic-bezier(.2,.9,.3,1.3) both}
+.success-check svg{width:40px;height:40px;fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
 .sc-tick{stroke-dasharray:50;stroke-dashoffset:50;animation:tickDraw .4s .3s ease-out forwards}
 @keyframes checkPop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes tickDraw{to{stroke-dashoffset:0}}
-.success-card h3{margin:4px 0 6px;font-size:24px;color:#075b52}
-.success-card p{margin:0 0 18px;color:#4d5b58;font-size:15px;line-height:1.5;word-break:break-word}
+.success-card h3{margin:4px 0 6px;font-size:21px;color:var(--ink)}
+.success-card p{margin:0 0 18px;color:var(--muted);font-size:14.5px;line-height:1.55;word-break:break-word}
 .success-card .btn{min-width:130px}
-@media(prefers-reduced-motion:reduce){.success-card,.success-check,.sc-tick{animation:none}.sc-tick{stroke-dashoffset:0}}
-.card-docs{color:var(--green-dark)!important}.card-docs-l{font-weight:700}
-.admin-bar{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:10px}
-.info-note{margin:0 0 12px;font-size:13px;color:var(--muted)}
-.info-note summary{cursor:pointer;padding:4px 2px;color:var(--green-dark)}
-.info-note p{margin:6px 0 0;line-height:1.6;background:#fff8e5;border:1px solid #f0dfac;border-radius:10px;padding:10px 12px}
-.admin-tabs{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:0 0 14px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 8px rgba(40,70,65,.06)}
-.atab{display:flex;align-items:center;gap:6px;border:1px solid transparent;background:#f2f6f5;color:#33433f;border-radius:12px;padding:7px 9px;font:inherit;font-size:13.5px;cursor:pointer;transition:background .15s,box-shadow .15s}
-.atab:hover{background:#e4f0ed}
-.atab.active{background:var(--green);color:#fff;box-shadow:0 4px 10px rgba(8,127,112,.3)}
-.atab-n{width:22px;height:22px;border-radius:50%;background:#fff;color:var(--green-dark);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
-.atab.active .atab-n{background:rgba(255,255,255,.95)}
-.atab-t{font-weight:600;white-space:nowrap}
-.atab-c{min-width:22px;padding:1px 7px;border-radius:999px;background:rgba(8,127,112,.12);color:var(--green-dark);font-size:12px;font-weight:700;text-align:center}
-.atab.active .atab-c{background:rgba(255,255,255,.25);color:#fff}
-.atab-c:empty{display:none}
-.atab-sep{width:1px;height:26px;background:var(--line);margin:0 2px}
-.atab-util{background:#fff;border-color:var(--line)}
-.atab-util.active{border-color:var(--green)}
-.tab-panel{display:none;border-radius:18px;padding:20px;box-shadow:0 2px 10px rgba(40,70,65,.06)}
+
+/* ---------- admin ---------- */
+.login-box{max-width:440px;margin:28px auto;padding:26px}
+.login-msg{color:var(--danger);font-size:14px;min-height:20px;margin-bottom:8px}
+.pw-wrap{position:relative}.pw-wrap input{padding-right:72px}
+.pw-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;border-radius:8px;background:var(--brand-50);color:var(--brand-800);padding:6px 11px;font-size:13px;font-weight:600;cursor:pointer}
+.pw-toggle:hover{background:var(--brand-100)}
+.admin-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:10px}
+.info-note{margin:0 0 14px;font-size:13px;color:var(--muted)}
+.info-note summary{cursor:pointer;padding:4px 2px;color:var(--brand-700);font-weight:500}
+.info-note p{margin:6px 0 0;line-height:1.6;background:#fff8e6;border:1px solid #f1e0ae;color:#5c4813;border-radius:12px;padding:10px 14px}
+.admin-tabs{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:0 0 14px;padding:5px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm)}
+.atab{display:flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--ink-2);border-radius:10px;padding:9px 14px;font:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:background .15s,color .15s}
+.atab:hover{background:#f1f5f4}
+.atab.active{background:var(--brand);color:#fff;box-shadow:0 3px 10px rgba(8,127,112,.28)}
+.atab-t{white-space:nowrap}
+.atab-c{display:none!important}
+.atab-sep{width:1px;height:24px;background:var(--line);margin:0 4px}
+.tab-panel{display:none;padding:22px}
 .tab-panel.active{display:block}
 .tab-panel>.toolbar:first-child{margin-top:0}
-.tab-panel h3{font-size:20px}
-.panel-desc{margin:-4px 0 16px;color:var(--muted);font-size:14px;line-height:1.5}
-#dynamicFields{display:flex;flex-direction:column;gap:12px}
-#dynamicFields .sec-field{margin:0;padding:14px;border:1px solid #e3ebe9;border-radius:14px;background:#fbfdfc}
-#dynamicFields .sec-field>label{font-size:14px;color:var(--green-dark)}
-.form-actions{position:sticky;bottom:0;z-index:5;margin:16px -20px -20px;padding:12px 20px;background:rgba(255,255,255,.96);border-top:1px solid var(--line);border-radius:0 0 18px 18px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-.form-actions .btn{padding:12px 20px;font-size:15px}
-@media(max-width:700px){.admin-tabs{display:grid;grid-template-columns:1fr 1fr}.atab{padding:9px 10px;font-size:13px;min-width:0}.atab-t{white-space:normal;line-height:1.25}.atab-sep{display:none}.tab-panel{padding:14px}.form-actions{margin:14px -14px -14px;padding:10px 14px}.admin-tabs{gap:6px;padding:8px}}
-.login-box{max-width:420px;margin:24px auto}.login-msg{color:#b3261e;font-size:14px;min-height:20px;margin-bottom:8px}.admin-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
-.cat-form{display:flex;gap:8px;flex-wrap:wrap}.cat-form input{flex:1;min-width:170px}.cat-form select{flex:none;width:150px}.cat-form .btn{white-space:nowrap}
-.box-row{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px}
-.box-row .box-input{flex:1;min-height:44px;height:44px}
-.box-row .btn{flex:none;margin-top:3px}
-.add-box{margin-top:2px}
-.sec-tag{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:6px;background:var(--green-pale);color:var(--green-dark);font-size:12px}
-.sec-field{margin-bottom:16px;padding-bottom:14px;border-bottom:1px dashed #e1e6e4}
-.cat-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #edf0ef}
-.cat-row .cat-title{font-weight:bold}.cat-row .cat-meta{font-size:13px;color:var(--muted);margin-left:8px}
-footer{text-align:center;color:#83908d;font-size:12px;padding:22px}
-.hidden{display:none!important}
-@media(max-width:600px){.meta-chip{flex:1 1 100%}.brand-logo{width:80px;height:80px}.brand-logo img{height:62px}.detail-row{grid-template-columns:130px 1fr;gap:10px}.detail-row strong{font-size:16px}.detail-value{font-size:15px}header h1{font-size:19px}.form-grid{grid-template-columns:1fr}.category-card{padding:19px}.category-name{font-size:19px}main{padding-top:15px}}
-
-/* pastel tabs */
-.atab-c{display:none!important}
-.atab{border-radius:999px;padding:8px 14px}
-.atab-util{border-color:transparent}
-.atab[data-go=cat]{background:#dff3ec;color:#1f6f5a;border-color:#bfe6d8}
-.atab[data-go=cat]:hover{background:#bfe6d8}
-.atab[data-go=cat].active{background:#1f6f5a;color:#fff;border-color:#1f6f5a;box-shadow:0 4px 12px #1f6f5a55}
-.atab[data-go=sec]{background:#e3ecfb;color:#2f5391;border-color:#c6d8f5}
-.atab[data-go=sec]:hover{background:#c6d8f5}
-.atab[data-go=sec].active{background:#2f5391;color:#fff;border-color:#2f5391;box-shadow:0 4px 12px #2f539155}
-.atab[data-go=form]{background:#fdeed9;color:#8a5a14;border-color:#f9d9ae}
-.atab[data-go=form]:hover{background:#f9d9ae}
-.atab[data-go=form].active{background:#8a5a14;color:#fff;border-color:#8a5a14;box-shadow:0 4px 12px #8a5a1455}
-.atab[data-go=list]{background:#f1e5f8;color:#6b3d8a;border-color:#e0c8ef}
-.atab[data-go=list]:hover{background:#e0c8ef}
-.atab[data-go=list].active{background:#6b3d8a;color:#fff;border-color:#6b3d8a;box-shadow:0 4px 12px #6b3d8a55}
-.atab[data-go=backup]{background:#fde4ea;color:#9a3a55;border-color:#f8c6d2}
-.atab[data-go=backup]:hover{background:#f8c6d2}
-.atab[data-go=backup].active{background:#9a3a55;color:#fff;border-color:#9a3a55;box-shadow:0 4px 12px #9a3a5555}
-.atab[data-go=acct]{background:#e2f4f7;color:#23697a;border-color:#c0e4ec}
-.atab[data-go=acct]:hover{background:#c0e4ec}
-.atab[data-go=acct].active{background:#23697a;color:#fff;border-color:#23697a;box-shadow:0 4px 12px #23697a55}
-.admin-tabs{background:linear-gradient(135deg,#fbfdfc,#f6f3fb)}
-@media(max-width:700px){.atab{border-radius:14px;padding:9px 10px}}
-
-/* edit modal */
-.cancel-only{display:none}
-.edit-modal .cancel-only{display:inline-block}
-.edit-modal{width:min(860px,100%);max-height:calc(100vh - 28px);display:flex;flex-direction:column;overflow:hidden}
-.edit-head{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(135deg,#fdeed9,#f1e5f8);padding:14px 20px}
-.edit-head h2{margin:0;font-size:19px;color:#4a3a2a}
-.edit-body{padding:20px;overflow-y:auto;flex:1}
-@media(max-width:700px){.edit-body{padding:14px}.edit-head{padding:12px 14px}}
-
-/* admin form: label left, input right */
-.frow{display:grid;grid-template-columns:210px minmax(0,1fr);gap:8px 20px;align-items:start}
-.frow-l{display:block;font-weight:700;font-size:14.5px;color:var(--green-dark);background:#eaf5f1;border-radius:10px;padding:11px 13px;line-height:1.35;margin:0}
+.tab-panel h3{font-size:19px;color:var(--ink)}
+.panel-desc{margin:-6px 0 18px;color:var(--muted);font-size:14px;line-height:1.55}
+.cat-form{display:flex;gap:8px;flex-wrap:wrap}.cat-form input{flex:1;min-width:170px}.cat-form select{flex:none;width:170px}.cat-form .btn{white-space:nowrap}
+.cat-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 2px;border-bottom:1px solid var(--line-2)}
+.cat-row:last-child{border-bottom:0}
+.cat-row .cat-title{font-weight:600}.cat-row .cat-meta{font-size:13px;color:var(--muted);margin-left:10px}
+.sec-row{padding:8px 2px}.sec-row .cat-title{font-size:14.5px;line-height:1.35}.sec-sub{display:block;font-size:12px;line-height:1.35;color:var(--muted)}
+.sec-row .actions{gap:4px}.sec-row .btn.small{padding:4px 10px;font-size:12.5px}
+.rename-form{display:flex;gap:8px;align-items:center;width:100%;flex-wrap:wrap}
+.rename-form input{flex:1 1 200px;min-width:0;padding:8px 11px}
+.rename-form .rename-kind{flex:0 0 190px;width:190px;padding:8px 10px}
+@media(max-width:700px){.rename-form .rename-kind{flex:1 1 100%;width:100%}}
+.sec-tag{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:6px;background:var(--brand-50);color:var(--brand-800);font-size:12px}
+#dynamicFields{display:flex;flex-direction:column;gap:10px}
+.sec-field{margin:0;padding:16px;border:1px solid var(--line-2);border-radius:14px;background:#fbfcfc}
+#dynamicFields .sec-field>label{font-size:14px;color:var(--brand-800)}
+#dynamicFields .cat-field{background:var(--brand-50);border-color:var(--brand-100)}
+#dynamicFields .sec-multi{display:flex;flex-direction:column;gap:12px}
+.frow{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 20px;align-items:start}
+.frow-l{display:block;font-weight:600;font-size:14px;color:var(--ink-2);padding:11px 0 0;line-height:1.4;margin:0}
 .frow-r{min-width:0}
 .frow-r input,.frow-r select{width:100%}
-#dynamicFields .sec-multi{display:flex;flex-direction:column;gap:12px}
-#dynamicFields .cat-field{background:#f3f9f7;border-color:#cfe6df}
-.box-row .add-box{flex:none;margin:3px 0 0;white-space:nowrap}
-.box-row .box-input{min-width:0}
-@media(max-width:700px){.frow{grid-template-columns:1fr;gap:6px}.frow-l{padding:7px 11px;font-size:14px}.box-row{flex-wrap:wrap}.box-row .box-input{flex:1 1 100%}}
-
-/* category chips */
+.box-row{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px}
+.box-row .box-input{flex:1;min-width:0;min-height:44px;height:44px}
+.box-row .btn{flex:none;margin-top:5px}
+.box-row .add-box{flex:none;margin:5px 0 0;white-space:nowrap}
+.link-add{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin:8px 0 6px}
+.link-add .lk{display:flex;flex-direction:column;gap:4px;flex:1 1 160px;min-width:0}
+.link-add .lk-name{flex:1 1 200px}
+.link-add .lk label{font-size:12.5px;font-weight:600;color:var(--ink-2);margin:0}
+.link-add .lk label em{font-style:normal;font-weight:400;color:var(--muted)}
+.link-add input{padding:9px 11px;font-size:14px;min-width:0;width:100%}
+.link-add .btn{white-space:nowrap}
+.form-actions{position:sticky;bottom:0;z-index:5;margin:18px -22px -22px;padding:12px 22px;background:rgba(255,255,255,.95);border-top:1px solid var(--line);border-radius:0 0 16px 16px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.form-actions .btn{padding:11px 20px}
+.cancel-only{display:none}
+.edit-modal .cancel-only{display:inline-flex}
+.edit-modal{width:min(880px,100%);max-width:880px;max-height:calc(100vh - 28px)}
+.edit-head{align-items:center;padding:18px 22px}
+.edit-head h2{margin:0;font-size:19px}
+.edit-body{padding:20px 22px;overflow-y:auto;flex:1;background:#fff}
+.edit-body .form-actions{margin:18px -22px -20px;border-radius:0}
 .cat-native{display:none}
-.cat-hint{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;padding:5px 12px;border-radius:999px;margin:0 0 10px}
-.cat-hint.warn{background:#fff3d6;color:#8a5a14;border:1px solid #f4dca0}
-.cat-hint.warn::before{content:"⚑"}
-.cat-hint.ok{background:#e1f4ec;color:#1f6f5a;border:1px solid #bfe6d8}
+.cat-hint{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;margin:0 0 10px}
+.cat-hint.warn{background:#fff4dc;color:#8a5a14;border:1px solid #f2dca6}
+.cat-hint.warn::before{content:"!";display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#e2a93b;color:#fff;font-size:11px}
+.cat-hint.ok{background:#fff;color:var(--brand-800);border:1px solid var(--brand-200)}
 .cat-chips{display:flex;flex-wrap:wrap;gap:8px}
-.cat-chip{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #d5e4df;background:#fff;color:#2e4540;border-radius:14px;padding:9px 16px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;transition:all .15s;box-shadow:0 1px 2px rgba(40,70,65,.06)}
-.cat-chip:hover{border-color:#8fcfbf;background:#f2faf7;transform:translateY(-1px)}
-.cat-chip-ck{width:18px;height:18px;border-radius:50%;border:1.5px solid #c3d6d0;color:transparent;font-size:11px;display:inline-flex;align-items:center;justify-content:center;flex:none}
-.cat-chip.on{background:linear-gradient(135deg,#d9f1e8,#e6e9fb);border-color:#3aa78f;color:#14584a;box-shadow:0 4px 12px rgba(58,167,143,.25)}
-.cat-chip.on .cat-chip-ck{background:#2f9e86;border-color:#2f9e86;color:#fff}
-.cat-chip:focus-visible{outline:3px solid #9bd8c9;outline-offset:2px}
-@media(max-width:700px){.cat-chip{flex:1 1 calc(50% - 8px);justify-content:flex-start;padding:10px 12px;font-size:14px}}
+.cat-chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:12px;padding:9px 14px;font:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:all .15s}
+.cat-chip:hover{border-color:var(--brand-200);color:var(--ink)}
+.cat-chip-ck{width:18px;height:18px;border-radius:50%;border:1.5px solid #c3d0cc;color:transparent;font-size:11px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.cat-chip.on{border-color:var(--brand);color:var(--brand-800);box-shadow:0 0 0 3px rgba(8,127,112,.12)}
+.cat-chip.on .cat-chip-ck{background:var(--brand);border-color:var(--brand);color:#fff}
+.cat-chip:focus-visible{outline:3px solid var(--brand-200);outline-offset:2px}
+.publish-box{background:var(--brand-50);border:1px solid var(--brand-100);border-radius:14px;padding:16px 18px}
+.publish-box h4{margin:0 0 6px;font-size:15px;color:var(--brand-800)}
+.publish-box p{margin:0 0 12px;line-height:1.6}
 
-.publish-box{background:linear-gradient(135deg,#e6f4ef,#ece9fb);border:1px solid #cfe3dc;border-radius:14px;padding:14px 16px}
-.publish-box h4{margin:0 0 6px;font-size:15px;color:#1f5d4e}
-.publish-box p{margin:0 0 10px;line-height:1.55}
+/* content types, images, viewer */
+.dv-text{white-space:pre-line}
+.dv-text+.dv-links,.dv-text+.img-grid,.dv-links+.img-grid{margin-top:10px}
+.img-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.img-cell{position:relative;display:flex;flex-direction:column;gap:4px;min-width:0}
+.img-thumb{display:block;width:100%;aspect-ratio:1;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#f3f6f5;cursor:zoom-in;transition:box-shadow .15s,border-color .15s}
+.img-thumb:hover{border-color:var(--brand-200);box-shadow:var(--shadow)}
+.img-thumb:focus-visible{outline:3px solid var(--brand-200);outline-offset:2px}
+.img-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.img-name{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.img-del{position:absolute;top:6px;right:6px;width:26px;height:26px;border:0;border-radius:50%;background:rgba(255,255,255,.95);color:var(--danger);font-size:12px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.img-del:hover{background:var(--danger);color:#fff}
+.img-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
+.parts{display:flex;flex-direction:column;gap:14px}
+.part+.part{padding-top:14px;border-top:1px dashed var(--line)}
+.part-label{display:inline-block;font-size:12px;font-weight:600;color:var(--brand-800);background:var(--brand-50);border:1px solid var(--brand-100);border-radius:999px;padding:1px 10px;margin-bottom:8px}
+.part-hint{margin:0 0 6px}
+.type-checks{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;width:100%}
+.type-checks-l{font-size:13px;color:var(--muted);margin-right:2px}
+.type-check{display:inline-flex;align-items:center;gap:7px;margin:0;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:13.5px;font-weight:500;color:var(--ink-2);cursor:pointer;user-select:none}
+.type-check:has(input:checked){border-color:var(--brand);background:var(--brand-50);color:var(--brand-800)}
+.type-check input{flex:none;width:16px;height:16px;margin:0;padding:0;accent-color:var(--brand);box-shadow:none}
+.rename-form{flex-direction:column;align-items:stretch}
+.rename-line{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rename-line input{flex:1 1 200px;min-width:0;padding:8px 11px}
+.viewer{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;background:rgba(6,18,16,.88);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:fadeUp .18s ease-out}
+.viewer-stage{display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:56px 70px 40px}
+.viewer figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;max-width:100%;max-height:100%}
+.viewer img{display:block;max-width:100%;max-height:calc(100vh - 140px);object-fit:contain;border-radius:10px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.viewer figcaption{color:#e6efed;font-size:14px;text-align:center}
+.viewer-close{position:absolute;top:14px;right:14px;width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:18px;cursor:pointer}
+.viewer-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:30px;line-height:1;cursor:pointer}
+.viewer-close:hover,.viewer-nav:hover{background:rgba(255,255,255,.26)}
+.viewer-nav.prev{left:14px}.viewer-nav.next{right:14px}
+@media(max-width:700px){.viewer-stage{padding:60px 10px 30px}.viewer-nav{top:auto;bottom:16px;transform:none}.img-grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}}
+
+/* attachments in admin form */
+.attach-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.attach-item{display:flex;align-items:center;gap:10px;padding:8px 10px 8px 8px;background:#fff;border:1px solid var(--line);border-radius:12px;transition:border-color .15s,box-shadow .15s}
+.attach-item:hover{border-color:var(--brand-200);box-shadow:var(--shadow-sm)}
+.attach-open{flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.attach-open.editing{cursor:default}
+.attach-open:focus-visible{outline:3px solid var(--brand-200);outline-offset:3px;border-radius:8px}
+.attach-ico{flex:none;width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--brand-50);border:1px solid var(--brand-100);transition:transform .15s}
+.attach-ico svg{width:20px;height:20px;fill:none;stroke:var(--brand-700);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.attach-item.image .attach-ico{background:#fff5e8;border-color:#f6dfbd}
+.attach-item.image .attach-ico svg{stroke:#b4691c}
+.attach-item.link .attach-ico{background:#eaf2fd;border-color:#cfe0f7}
+.attach-item.link .attach-ico svg{stroke:#2f5fa8}
+.attach-open:hover .attach-ico{transform:scale(1.06)}
+.attach-text{min-width:0;display:flex;flex-direction:column;flex:1}
+.attach-name{font-size:14.5px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.attach-open:hover .attach-name{color:var(--brand-700);text-decoration:underline;text-decoration-color:var(--brand-200);text-underline-offset:3px}
+.attach-meta{font-size:12px;color:var(--muted)}
+.attach-acts{flex:none;display:flex;gap:6px}
+.attach-rename{padding:6px 9px;font-size:14px;margin-bottom:2px}
+.file-pick{display:flex;align-items:center;gap:8px;width:100%;min-height:39px;padding:6px 10px;border:1.5px dashed #c5d3cf;border-radius:10px;background:#fbfdfc;color:var(--muted);font:inherit;font-size:14px;text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+.file-pick:hover{border-color:var(--brand);background:var(--brand-50)}
+.file-pick.has-file{border-style:solid;border-color:var(--brand-200);background:var(--brand-50);color:var(--brand-800);font-weight:500}
+.file-pick-ico{flex:none;display:flex}
+.file-pick-ico svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.file-pick-t{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file-pick-wide{justify-content:center;min-height:46px;margin-top:4px;font-weight:500;color:var(--brand-700)}
+.file-pick:disabled{opacity:.7;cursor:progress}
+.img-status:empty{display:none}
+.img-status{margin-top:6px}
+@media(max-width:700px){.attach-acts .btn.small{padding:6px 9px}.attach-ico{width:36px;height:36px}}
+
+footer{max-width:1040px;margin:0 auto;text-align:center;color:#87958f;font-size:12.5px;line-height:1.7;padding:22px 18px 30px;border-top:1px solid var(--line)}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.sc-tick{stroke-dashoffset:0}}
+@media(max-width:700px){
+  header{padding:18px 0 20px}
+  .header-inner{padding:0 14px}
+  body[data-page=home] header{padding-bottom:70px}
+  .brand{gap:14px}
+  .brand-logo{width:70px;height:70px}.brand-logo img{height:54px}
+  header h1{font-size:23px}
+  header p{font-size:13.5px}
+  nav{width:100%}.nav-inner{width:100%}.nav-btn{flex:1}
+  .header-meta{gap:8px;margin-top:16px}
+  .meta-chip{flex:1 1 150px;padding:6px 10px 6px 7px}
+  main{padding:20px 14px 80px}
+  .search-card{padding:16px 14px 14px;border-radius:18px}
+  .search-field input{height:54px}
+  .search-ph{font-size:14px}
+  .category-list,.test-list{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .modal-backdrop{padding:10px;align-items:flex-end}
+  .modal-card{border-radius:20px;max-height:92vh}
+  .modal-head{padding:18px 18px 14px}.modal-head h2{font-size:20px}
+  .modal-body{padding:4px 18px 18px}
+  .detail-row{grid-template-columns:1fr;gap:2px;padding:12px 0}
+  .detail-value{font-size:15px}
+  .admin-tabs{display:grid;grid-template-columns:1fr 1fr}
+  .atab{justify-content:center;padding:10px}.atab-t{white-space:normal;text-align:center;line-height:1.3}
+  .atab-sep{display:none}
+  .tab-panel{padding:16px}
+  .form-actions{margin:16px -16px -16px;padding:10px 16px}
+  .frow{grid-template-columns:1fr;gap:6px}.frow-l{padding:0}
+  .box-row{flex-wrap:wrap}.box-row .box-input{flex:1 1 100%}
+  .cat-chip{flex:1 1 calc(50% - 8px)}
+  .edit-body{padding:16px}.edit-head{padding:14px 16px}
+  .edit-body .form-actions{margin:16px -16px -16px}
+}
 </style>
 </head>
-<body>
+<body data-page="home">
 <header>
-  <div class="header-inner brand">
+  <div class="header-inner header-top">
+  <div class="brand">
     <div class="brand-logo"><img src="data:image/jpeg;base64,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" alt="ตราสัญลักษณ์โรงพยาบาลพระนั่งเกล้า"></div>
     <div>
+      <span class="eyebrow">Laboratory Test Guide</span>
       <h1>คู่มือสิ่งส่งตรวจ</h1>
       <p>โรงพยาบาลพระนั่งเกล้า</p>
-      <p>กลุ่มงานเทคนิคการแพทย์และพยาธิวิทยาคลินิก</p>
+      <p class="dept">กลุ่มงานเทคนิคการแพทย์และพยาธิวิทยาคลินิก</p>
     </div>
+  </div>
+  <nav aria-label="เมนูหลัก"><div class="nav-inner">
+    <button class="nav-btn active" data-page="home" type="button">ค้นหารายการตรวจ</button>
+    <button class="nav-btn hidden" data-page="admin" id="adminNavBtn" type="button">จัดการรายการ</button>
+  </div></nav>
   </div>
   <div class="header-inner header-meta">
     <div class="meta-chip">
@@ -256,10 +391,6 @@ footer{text-align:center;color:#83908d;font-size:12px;padding:22px}
     </div>
   </div>
 </header>
-<nav><div class="nav-inner">
-  <button class="nav-btn active" data-page="home">⌕ ค้นหารายการตรวจ</button>
-  <button class="nav-btn" data-page="admin">⚙ จัดการรายการ (Admin)</button>
-</div></nav>
 
 <main>
 <section id="home" class="page active">
@@ -323,7 +454,7 @@ footer{text-align:center;color:#83908d;font-size:12px;padding:22px}
   </div>
   <div class="panel tab-panel" data-tab="cat">
     <div class="toolbar"><h3 style="margin:0">จัดการหมวดหมู่</h3><span id="catTotal" class="muted"></span></div>
-    <p class="panel-desc">เพิ่มหมวดหมู่ที่ใช้จัดกลุ่มรายการตรวจ หมวดที่ยังมีรายการอยู่จะลบไม่ได้</p>
+    <p class="panel-desc">เพิ่มหมวดหมู่ที่ใช้จัดกลุ่มรายการตรวจ เลื่อนลำดับได้ด้วยปุ่ม ▲ ▼ (ลำดับนี้ใช้แสดงในหน้าแรก) หมวดที่ยังมีรายการอยู่จะลบไม่ได้</p>
     <form id="catForm" class="cat-form">
       <input id="catName" required maxlength="80" placeholder="ชื่อหมวดหมู่ใหม่ เช่น เคมีคลินิก" aria-label="ชื่อหมวดหมู่ใหม่">
       <button class="btn" type="submit">＋ เพิ่มหมวดหมู่</button>
@@ -332,11 +463,16 @@ footer{text-align:center;color:#83908d;font-size:12px;padding:22px}
   </div>
   <div class="panel tab-panel" data-tab="sec">
     <div class="toolbar"><h3 style="margin:0">จัดการหัวข้อรายละเอียด</h3><span id="secTotal" class="muted"></span></div>
-    <p class="panel-desc">กำหนดหัวข้อที่ใช้กรอกและแสดงในแต่ละรายการตรวจ เลื่อนลำดับได้ด้วยปุ่ม ▲ ▼</p>
+    <p class="panel-desc">กำหนดหัวข้อที่ใช้กรอกและแสดงในแต่ละรายการตรวจ เลื่อนลำดับได้ด้วยปุ่ม ▲ ▼ กด "แก้ไข" เพื่อเปลี่ยนชื่อ หรือเลือกชนิดข้อมูล (ข้อความ / ลิงก์ Google Drive / รูปภาพ ได้มากกว่า 1 อย่าง)</p>
     <form id="secForm" class="cat-form">
       <input id="secName" required maxlength="80" placeholder="ชื่อหัวข้อใหม่ เช่น ข้อห้าม" aria-label="ชื่อหัวข้อใหม่">
-      <select id="secKind" aria-label="ชนิดหัวข้อ"><option value="text">ข้อความ</option><option value="files">ลิงก์ Google Drive</option></select>
       <button class="btn" type="submit">＋ เพิ่มหัวข้อ</button>
+      <div class="type-checks" id="secTypes" role="group" aria-label="ชนิดข้อมูลที่ใช้ได้">
+        <span class="type-checks-l">ชนิดข้อมูล:</span>
+        <label class="type-check"><input type="checkbox" value="text" checked><span>ข้อความ</span></label>
+        <label class="type-check"><input type="checkbox" value="link"><span>ลิงก์ Google Drive</span></label>
+        <label class="type-check"><input type="checkbox" value="image"><span>รูปภาพ</span></label>
+      </div>
     </form>
     <div id="secAdminList" style="margin-top:10px"></div>
   </div>
@@ -427,10 +563,17 @@ footer{text-align:center;color:#83908d;font-size:12px;padding:22px}
   </div>
 </div>
 
+<div id="imgViewer" class="viewer hidden" role="dialog" aria-modal="true" aria-label="ดูรูปภาพ">
+  <button class="viewer-close" id="viewerClose" type="button" aria-label="ปิดรูป">✕</button>
+  <button class="viewer-nav prev hidden" id="viewerPrev" type="button" aria-label="รูปก่อนหน้า">‹</button>
+  <div class="viewer-stage"><figure><img id="viewerImg" alt=""><figcaption id="viewerCap"></figcaption></figure></div>
+  <button class="viewer-nav next hidden" id="viewerNext" type="button" aria-label="รูปถัดไป">›</button>
+</div>
+
 <footer>คู่มือสิ่งส่งตรวจ · โรงพยาบาลพระนั่งเกล้า<br>
   โปรดตรวจสอบข้อมูลกับเอกสาร SOP ฉบับที่ได้รับอนุมัติก่อนนำไปใช้จริง</footer>
 
-<script type="application/json" id="seedData">{"rev":"1797064303585","categories":[{"id":"chemistry","name":"เคมีคลินิก"},{"id":"hematology","name":"โลหิตวิทยา"},{"id":"microscopy","name":"จุลทรรศนศาสตร์"},{"id":"cat-1797064243658-nzcr","name":"งานส่งตรวจต่อห้องปฏิบัติการภายนอก"},{"id":"cat-1797064275343-vi8t","name":"ธนาคารเลือด"},{"id":"cat-1797064290157-fkkm","name":"งานเคมีคลินิก"}],"sections":[{"id":"code","label":"รหัสคีย์","kind":"text"},{"id":"name","label":"ชื่อการทดสอบ","kind":"name"},{"id":"alias","label":"ชื่อเรียกอื่น ๆ","kind":"text"},{"id":"specimen","label":"สิ่งส่งตรวจ","kind":"text"},{"id":"transport","label":"การนำส่งและข้อควรระวัง","kind":"text"},{"id":"prep","label":"การเตรียมผู้ป่วย","kind":"text"},{"id":"indication","label":"ข้อบ่งชี้การทดสอบ","kind":"text"},{"id":"tat","label":"ระยะเวลารอผล","kind":"text"},{"id":"urgent","label":"การรายงานผลด่วน","kind":"text"},{"id":"reference","label":"ค่าอ้างอิง","kind":"text"},{"id":"method","label":"วิธีการตรวจวิเคราะห์","kind":"text"},{"id":"price","label":"ค่าตรวจ","kind":"text"},{"id":"lab","label":"ห้องปฏิบัติการ","kind":"text"},{"id":"forms","label":"ใบนำส่งตัวอย่าง (กรุณากรอกแบบฟอร์ม)","kind":"files"}],"records":[{"id":"sample-cbc","name":"Complete Blood Count","short":"CBC","category":"hematology","vals":{"code":[],"alias":[],"specimen":["Whole blood","ภาชนะ / สีหลอด: EDTA (โปรดยืนยันชนิดหลอดตาม SOP)","ปริมาณขั้นต่ำ: ตาม SOP โรงพยาบาล"],"transport":["การนำส่ง / การเก็บรักษา: ตาม SOP โรงพยาบาล","ข้อควรระวัง: ข้อมูลตัวอย่าง โปรดยืนยันก่อนใช้งาน"],"prep":[],"indication":[],"tat":["ตามระบบบริการ"],"urgent":[],"reference":[],"method":[],"price":[],"lab":["In-house"],"forms":[]}},{"id":"sample-bun","name":"Blood Urea Nitrogen","short":"BUN","category":"chemistry","vals":{"code":[],"alias":[],"specimen":["Serum","ภาชนะ / สีหลอด: ตาม SOP โรงพยาบาล","ปริมาณขั้นต่ำ: ตาม SOP โรงพยาบาล"],"transport":["การนำส่ง / การเก็บรักษา: ตาม SOP โรงพยาบาล","ข้อควรระวัง: ข้อมูลตัวอย่าง โปรดยืนยันก่อนใช้งาน"],"prep":[],"indication":[],"tat":["ตามระบบบริการ"],"urgent":[],"reference":[],"method":[],"price":[],"lab":["In-house"],"forms":[]}},{"id":"sample-creatinine","name":"Creatinine","short":"Cr","category":"chemistry","vals":{"code":[],"alias":[],"specimen":["Serum","ภาชนะ / สีหลอด: ตาม SOP โรงพยาบาล","ปริมาณขั้นต่ำ: ตาม SOP โรงพยาบาล"],"transport":["การนำส่ง / การเก็บรักษา: ตาม SOP โรงพยาบาล","ข้อควรระวัง: ข้อมูลตัวอย่าง โปรดยืนยันก่อนใช้งาน"],"prep":[],"indication":[],"tat":["ตามระบบบริการ"],"urgent":[],"reference":[],"method":[],"price":[],"lab":["In-house"],"forms":[]}},{"id":"sample-ua","name":"Urinalysis","short":"UA","category":"microscopy","vals":{"code":[],"alias":[],"specimen":["Urine","ภาชนะ / สีหลอด: ภาชนะเก็บปัสสาวะตาม SOP","ปริมาณขั้นต่ำ: ตาม SOP โรงพยาบาล"],"transport":["การนำส่ง / การเก็บรักษา: ตาม SOP โรงพยาบาล","ข้อควรระวัง: ข้อมูลตัวอย่าง โปรดยืนยันก่อนใช้งาน"],"prep":[],"indication":[],"tat":["ตามระบบบริการ"],"urgent":[],"reference":[],"method":[],"price":[],"lab":["In-house"],"forms":[]}}],"lastUpdated":null}</script>
+<script type="application/json" id="seedData">{"rev":"1797068700000","categories":[{"id":"chemistry","name":"เคมีคลินิก"},{"id":"cat-1797064243658-nzcr","name":"งานส่งตรวจต่อห้องปฏิบัติการภายนอก"},{"id":"microscopy","name":"จุลทรรศนศาสตร์"},{"id":"cat-1797064275343-vi8t","name":"ธนาคารเลือด"},{"id":"hematology","name":"โลหิตวิทยา"}],"sections":[{"id":"code","label":"รหัสคีย์","kind":"text"},{"id":"name","label":"ชื่อการทดสอบ","kind":"name"},{"id":"alias","label":"ชื่อเรียกอื่น ๆ","kind":"text"},{"id":"specimen","label":"สิ่งส่งตรวจ","kind":"text"},{"id":"transport","label":"การนำส่งและข้อควรระวัง","kind":"text"},{"id":"prep","label":"การเตรียมผู้ป่วย","kind":"text"},{"id":"indication","label":"ข้อบ่งชี้การทดสอบ","kind":"text"},{"id":"tat","label":"ระยะเวลารอผล","kind":"text"},{"id":"urgent","label":"การรายงานผลด่วน","kind":"text"},{"id":"reference","label":"ค่าอ้างอิง","kind":"text"},{"id":"method","label":"วิธีการตรวจวิเคราะห์","kind":"text"},{"id":"price","label":"ค่าตรวจ","kind":"text"},{"id":"lab","label":"ห้องปฏิบัติการ","kind":"text"},{"id":"forms","label":"ใบนำส่งตัวอย่าง (กรุณากรอกแบบฟอร์ม)","kind":"files"}],"records":[{"id":"sample-cbc","name":"Complete Blood Count","short":"CBC","category":"hematology","vals":{"code":[],"alias":[],"specimen":["Whole blood","ภาชนะ / สีหลอด: EDTA (โปรดยืนยันชนิดหลอดตาม SOP)","ปริมาณขั้นต่ำ: ตาม SOP โรงพยาบาล"],"transport":["การนำส่ง / การเก็บรักษา: ตาม SOP โรงพยาบาล","ข้อควรระวัง: ข้อมูลตัวอย่าง โปรดยืนยันก่อนใช้งาน"],"prep":[],"indication":[],"tat":["ตามระบบบริการ"],"urgent":[],"reference":[],"method":[],"price":[],"lab":["In-house"],"forms":[]}},{"id":"sample-bun","name":"Blood Urea Nitrogen","short":"BUN","category":"chemistry","vals":{"code":[],"alias":[],"specimen":["Serum","ภาชนะ / สีหลอด: ตาม SOP โรงพยาบาล","ปริมาณขั้นต่ำ: ตาม SOP โรงพยาบาล"],"transport":["การนำส่ง / การเก็บรักษา: ตาม SOP โรงพยาบาล","ข้อควรระวัง: ข้อมูลตัวอย่าง โปรดยืนยันก่อนใช้งาน"],"prep":[],"indication":[],"tat":["ตามระบบบริการ"],"urgent":[],"reference":[],"method":[],"price":[],"lab":["In-house"],"forms":[]}},{"id":"sample-creatinine","name":"Creatinine","short":"Cr","category":"chemistry","vals":{"code":[],"alias":[],"specimen":["Serum","ภาชนะ / สีหลอด: ตาม SOP โรงพยาบาล","ปริมาณขั้นต่ำ: ตาม SOP โรงพยาบาล"],"transport":["การนำส่ง / การเก็บรักษา: ตาม SOP โรงพยาบาล","ข้อควรระวัง: ข้อมูลตัวอย่าง โปรดยืนยันก่อนใช้งาน"],"prep":[],"indication":[],"tat":["ตามระบบบริการ"],"urgent":[],"reference":[],"method":[],"price":[],"lab":["In-house"],"forms":[]}},{"id":"sample-ua","name":"Urinalysis","short":"UA","category":"microscopy","vals":{"code":[],"alias":[],"specimen":["Urine","ภาชนะ / สีหลอด: ภาชนะเก็บปัสสาวะตาม SOP","ปริมาณขั้นต่ำ: ตาม SOP โรงพยาบาล"],"transport":["การนำส่ง / การเก็บรักษา: ตาม SOP โรงพยาบาล","ข้อควรระวัง: ข้อมูลตัวอย่าง โปรดยืนยันก่อนใช้งาน"],"prep":[],"indication":[],"tat":["ตามระบบบริการ"],"urgent":[],"reference":[],"method":[],"price":[],"lab":["In-house"],"forms":[]}}],"lastUpdated":"2026-12-12T09:18:23.000Z"}</script>
 <script>
 "use strict";
 const STORAGE_KEY = "pnk_lab_guide_v3_records";
@@ -453,17 +596,28 @@ function markUpdated(iso){
 }
 // ข้อมูลที่ฝังมากับไฟล์เว็บ (สร้างจากปุ่ม "ดาวน์โหลดไฟล์เว็บฉบับอัปเดต") ทำให้ทุกเครื่องเห็นข้อมูลเดียวกัน
 const SEED_REV_KEY="pnk_lab_guide_v3_seed_rev";
+// ตั้งเป็น "1" เมื่อมีการแก้ไขในเครื่องนี้ที่ยังไม่ได้ส่งออกเป็นไฟล์เว็บ
+const DIRTY_KEY="pnk_lab_guide_v3_dirty";
+function markDirty(){try{localStorage.setItem(DIRTY_KEY,"1")}catch(e){}}
 (function applySeed(){
   try{
     const el=document.getElementById("seedData");
     const seed=el&&JSON.parse(el.textContent||"null");
     if(!seed||!Array.isArray(seed.records)||!Array.isArray(seed.categories)||!seed.rev)return;
     if(localStorage.getItem(SEED_REV_KEY)===String(seed.rev))return;
+    if(localStorage.getItem(DIRTY_KEY)==="1"){
+      // เก็บสำเนาข้อมูลเดิมไว้ก่อนเสมอ กันข้อมูลที่ยังไม่ได้ส่งออกหาย
+      try{localStorage.setItem("pnk_lab_guide_v3_prev_backup",JSON.stringify({savedAt:new Date().toISOString(),records:JSON.parse(localStorage.getItem("pnk_lab_guide_v3_records")||"null"),categories:JSON.parse(localStorage.getItem("pnk_lab_guide_v3_categories")||"null"),sections:JSON.parse(localStorage.getItem("pnk_lab_guide_v3_sections")||"null")}))}catch(e){}
+      if(!confirm("พบข้อมูลฉบับใหม่จากเว็บไซต์ แต่เบราว์เซอร์นี้มีข้อมูลที่แก้ไขไว้และยังไม่ได้ส่งออกเป็นไฟล์เว็บ\n\nกด OK = ใช้ข้อมูลจากเว็บไซต์ (ข้อมูลที่แก้ไว้ในเครื่องนี้จะถูกแทนที่)\nกด Cancel = เก็บข้อมูลในเครื่องนี้ไว้ แล้วส่งออกไฟล์เว็บใหม่ภายหลัง")){
+        localStorage.setItem(SEED_REV_KEY,String(seed.rev));return;
+      }
+    }
     localStorage.setItem("pnk_lab_guide_v3_records",JSON.stringify(seed.records));
     localStorage.setItem("pnk_lab_guide_v3_categories",JSON.stringify(seed.categories));
     if(Array.isArray(seed.sections))localStorage.setItem("pnk_lab_guide_v3_sections",JSON.stringify(seed.sections));
     if(seed.lastUpdated)localStorage.setItem(UPDATED_KEY,seed.lastUpdated);
     localStorage.setItem(SEED_REV_KEY,String(seed.rev));
+    localStorage.removeItem(DIRTY_KEY);
   }catch(e){console.error(e)}
 })();
 const CATEGORY_KEY = "pnk_lab_guide_v3_categories";
@@ -490,7 +644,7 @@ function loadCategories(){
   return defaultCategories.map(x=>({...x}));
 }
 function persistCategories(){
-  try{localStorage.setItem(CATEGORY_KEY,JSON.stringify(categories));return true}
+  try{localStorage.setItem(CATEGORY_KEY,JSON.stringify(categories));markDirty();return true}
   catch(e){alert("บันทึกหมวดหมู่ไม่สำเร็จ พื้นที่จัดเก็บอาจเต็ม");return false}
 }
 const SECTION_KEY = "pnk_lab_guide_v3_sections";
@@ -511,8 +665,20 @@ const defaultSections = [
   {id:"forms",label:"ใบนำส่งตัวอย่าง (กรุณากรอกแบบฟอร์ม)",kind:"files"}
 ];
 function validSections(a){
-  return Array.isArray(a)&&a.every(x=>x&&typeof x.id==="string"&&typeof x.label==="string"&&["text","files","name"].includes(x.kind))&&a.filter(x=>x.kind==="name").length===1;
+  return Array.isArray(a)&&a.every(x=>x&&typeof x.id==="string"&&typeof x.label==="string"&&["text","files","name","content"].includes(x.kind)&&(x.types===undefined||(Array.isArray(x.types)&&x.types.every(t=>["text","link","image"].includes(t)))))&&a.filter(x=>x.kind==="name").length===1;
 }
+// ชนิดข้อมูลของหัวข้อ: ข้อความ / ลิงก์ Google Drive / รูปภาพ (เลือกได้หลายอย่าง)
+const CONTENT_TYPES=[["text","ข้อความ"],["link","ลิงก์ Google Drive"],["image","รูปภาพ"]];
+const TYPE_NAME=Object.fromEntries(CONTENT_TYPES);
+function secTypes(sec){
+  if(!sec||sec.kind==="name")return [];
+  if(Array.isArray(sec.types)&&sec.types.length)return CONTENT_TYPES.map(t=>t[0]).filter(t=>sec.types.includes(t));
+  return sec.kind==="files"?["link"]:["text"];
+}
+function typesLabel(sec){return sec.kind==="name"?"หัวข้อหลัก":secTypes(sec).map(t=>TYPE_NAME[t]).join(" · ")}
+const isImageItem=f=>!!f&&typeof f==="object"&&f.type==="image"&&typeof f.data==="string";
+const isLinkItem=f=>!!f&&typeof f==="object"&&!!f.url;
+const isLegacyFile=f=>!!f&&typeof f==="object"&&!f.url&&f.type!=="image"&&typeof f.data==="string";
 let sections = loadSections();
 function loadSections(){
   try{
@@ -523,7 +689,7 @@ function loadSections(){
   return defaultSections.map(x=>({...x}));
 }
 function persistSections(){
-  try{localStorage.setItem(SECTION_KEY,JSON.stringify(sections));return true}
+  try{localStorage.setItem(SECTION_KEY,JSON.stringify(sections));markDirty();return true}
   catch(e){alert("บันทึกหัวข้อไม่สำเร็จ พื้นที่จัดเก็บอาจเต็ม");return false}
 }
 // แปลงข้อมูลรูปแบบเก่า (ช่องเดียวต่อหัวข้อ) เป็นรูปแบบใหม่ (หลายช่องต่อหัวข้อ)
@@ -570,8 +736,8 @@ function loadRecords(){
   return fresh;
 }
 function persist(){
-  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(records));return true}
-  catch(e){alert("บันทึกข้อมูลไม่สำเร็จ พื้นที่จัดเก็บอาจเต็ม");return false}
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(records));markDirty();return true}
+  catch(e){alert("บันทึกข้อมูลไม่สำเร็จ พื้นที่จัดเก็บในเบราว์เซอร์อาจเต็ม\nรูปภาพใช้พื้นที่มาก ลองลดจำนวนรูปหรือใช้ลิงก์ Google Drive แทน");return false}
 }
 function make(tag,text,cls){
   const node=document.createElement(tag);
@@ -588,7 +754,8 @@ function compareNames(a,b){
   if(gx!==gy)return gx-gy;
   return x.localeCompare(y,gx?"th":"en",{sensitivity:"base",numeric:true});
 }
-const sortedCategories=()=>[...categories].sort((a,b)=>compareNames(a.name,b.name));
+// หมวดหมู่เรียงตามลำดับที่ผู้ดูแลจัดไว้ (ปุ่ม ▲ ▼ ในแท็บหมวดหมู่)
+const sortedCategories=()=>[...categories];
 const sortedRecords=list=>[...list].sort((a,b)=>compareNames(a.name,b.name));
 // ---------- ระบบเข้าสู่ระบบผู้ดูแล (ทำงานในเบราว์เซอร์) ----------
 const AUTH_KEY="pnk_lab_guide_v3_auth",SESSION_KEY="pnk_lab_guide_v3_session",LOCK_KEY="pnk_lab_guide_v3_lock";
@@ -742,6 +909,7 @@ document.getElementById("accountForm").addEventListener("submit",e=>{
 });
 
 function showPage(id){
+  document.body.dataset.page=id;
   document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
   document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
   if(id==="home") renderHome();
@@ -790,7 +958,9 @@ function renderCategories(){
     const count=records.filter(r=>r.category===c.id).length;
     const card=make("button",undefined,"category-card");
     card.type="button";
-    card.append(make("span",c.name,"category-name"),make("span",`${count} รายการ`,"category-count"));
+    const tile=make("span",undefined,"cat-count-tile");tile.append(make("span",String(count),"cat-count-n"),make("span","รายการ","cat-count-u"));
+    const txt=make("span",undefined,"category-text");txt.append(make("span",c.name,"category-name"),make("span",count?"แตะเพื่อดูรายการตรวจ":"ยังไม่มีรายการตรวจ","category-count"));
+    card.append(tile,txt,chevron());
     card.addEventListener("click",()=>{
       activeCategory=c.id;
       renderHome();
@@ -799,17 +969,25 @@ function renderCategories(){
     box.append(card);
   });
 }
+function chevron(){
+  const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");
+  svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("class","chev");svg.setAttribute("aria-hidden","true");
+  const path=document.createElementNS(ns,"path");path.setAttribute("d","M9 6l6 6-6 6");svg.append(path);return svg;
+}
 function renderTestCards(list,container,inCategory){
   list=sortedRecords(list);
   container.replaceChildren();
   if(!list.length){container.append(make("div","ไม่พบรายการตรวจในหมวดนี้","empty"));return}
   list.forEach(r=>{
-    const card=make("article",undefined,"test-card");
+    const card=make("article",undefined,"test-card"),body=make("div",undefined,"test-body");
+    card.tabIndex=0;card.setAttribute("role","button");
     // การ์ดแสดงเฉพาะชื่อการทดสอบและสิ่งส่งตรวจ (ผลการค้นหามีป้ายหมวดเพิ่ม)
-    if(!inCategory)card.append(make("span",categoryName(r.category),"pill"));
-    card.append(make("h3",r.name));
-    card.append(make("p",`สิ่งส่งตรวจ: ${firstVal(r,"specimen")||"-"}`));
+    if(!inCategory)body.append(make("span",categoryName(r.category),"pill"));
+    body.append(make("h3",r.name));
+    body.append(make("p",`สิ่งส่งตรวจ: ${firstVal(r,"specimen")||"-"}`));
+    card.append(body,chevron());
     card.addEventListener("click",()=>showDetail(r.id));
+    card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showDetail(r.id)}});
     container.append(card);
   });
 }
@@ -828,28 +1006,28 @@ function renderDetail(r,preview){
     row.append(make("strong",sec.label),box);
     if(sec.kind==="name"){
       box.textContent=[r.name,r.short&&`(${r.short})`].filter(Boolean).join("\n");
-    }else if(sec.kind==="files"){
-      const files=((r.vals&&r.vals[sec.id])||[]).filter(f=>f&&(f.data||f.url));
-      if(files.length){
-        files.forEach((f,fi)=>{
-          const item=make("div",undefined,"file-item");
-          if(f.url){
-            const u=validDriveUrl(f.url);
-            if(u){
-              const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener noreferrer";a.className="file-link";a.textContent=`🔗 ${linkLabel(f,fi)}`;a.title="เปิดลิงก์ Google Drive";
-              item.append(a);
-            }else item.append(make("span",`🔗 ${linkLabel(f,fi)} (ลิงก์ไม่ถูกต้อง)`,"muted"));
-          }else{
-            const link=make("button",`📎 ${f.name}`,"file-link");link.type="button";link.addEventListener("click",()=>openFile(f));
-            const dl=make("button","ดาวน์โหลด","btn secondary small");dl.type="button";dl.addEventListener("click",()=>downloadFile(f));
-            item.append(link,make("span",fmtSize(f.size),"muted"),dl);
-          }
-          box.append(item);
-        });
-      }else box.textContent="-";
     }else{
-      const v=textVals(r,sec.id);
-      box.textContent=!v.length?"-":v.length===1?v[0]:v.map(x=>"• "+x).join("\n");
+      const all=(r.vals&&Array.isArray(r.vals[sec.id]))?r.vals[sec.id]:[];
+      const texts=textVals(r,sec.id),links=all.filter(isLinkItem),legacy=all.filter(isLegacyFile),imgs=all.filter(isImageItem);
+      if(!texts.length&&!links.length&&!legacy.length&&!imgs.length)box.textContent="-";
+      if(texts.length)box.append(make("div",texts.length===1?texts[0]:texts.map(x=>"• "+x).join("\n"),"dv-text"));
+      if(links.length||legacy.length){
+        const lw=make("div",undefined,"dv-links");
+        links.forEach((f,fi)=>{
+          const item=make("div",undefined,"file-item"),u=validDriveUrl(f.url);
+          if(u){const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener noreferrer";a.className="file-link";a.textContent=`🔗 ${linkLabel(f,fi)}`;a.title="เปิดลิงก์ Google Drive";item.append(a)}
+          else item.append(make("span",`🔗 ${linkLabel(f,fi)} (ลิงก์ไม่ถูกต้อง)`,"muted"));
+          lw.append(item);
+        });
+        legacy.forEach(f=>{
+          const item=make("div",undefined,"file-item");
+          const link=make("button",`📎 ${f.name}`,"file-link");link.type="button";link.addEventListener("click",()=>openFile(f));
+          const dl=make("button","ดาวน์โหลด","btn secondary small");dl.type="button";dl.addEventListener("click",()=>downloadFile(f));
+          item.append(link,make("span",fmtSize(f.size||0),"muted"),dl);lw.append(item);
+        });
+        box.append(lw);
+      }
+      if(imgs.length)box.append(imageGrid(imgs));
     }
     content.append(row);
   });
@@ -857,6 +1035,48 @@ function renderDetail(r,preview){
   content.scrollTop=0;panel.querySelector(".modal-body").scrollTop=0;
   document.getElementById("closeDetail").focus();
 }
+// กริดรูปย่อ คลิกเพื่อเปิดดูรูปเต็มในหน้าต่าง pop up
+function imageGrid(imgs,onDelete){
+  const grid=make("div",undefined,"img-grid");
+  imgs.forEach((f,i)=>{
+    const cell=make("div",undefined,"img-cell");
+    const btn=make("button",undefined,"img-thumb");btn.type="button";btn.title="คลิกเพื่อดูรูปขนาดเต็ม";btn.setAttribute("aria-label","ดูรูป "+(f.name||i+1));
+    const im=document.createElement("img");im.src=f.data;im.alt=f.name||"";im.loading="lazy";im.decoding="async";
+    btn.append(im);btn.addEventListener("click",()=>openViewer(imgs,i));
+    cell.append(btn);
+    if(f.name)cell.append(make("span",f.name,"img-name"));
+    if(onDelete){const d=make("button","✕","img-del");d.type="button";d.title="ลบรูปนี้";d.setAttribute("aria-label","ลบรูป "+(f.name||""));d.addEventListener("click",()=>onDelete(f));cell.append(d)}
+    grid.append(cell);
+  });
+  return grid;
+}
+let viewerList=[],viewerIdx=0;
+function openViewer(list,i){
+  viewerList=list;viewerIdx=i;showViewerImage();
+  document.getElementById("imgViewer").classList.remove("hidden");
+  document.getElementById("viewerClose").focus();
+}
+function showViewerImage(){
+  const f=viewerList[viewerIdx];if(!f)return;
+  const img=document.getElementById("viewerImg");img.src=f.data;img.alt=f.name||"";
+  document.getElementById("viewerCap").textContent=(f.name||"")+(viewerList.length>1?`  (${viewerIdx+1} / ${viewerList.length})`:"");
+  const multi=viewerList.length>1;
+  document.getElementById("viewerPrev").classList.toggle("hidden",!multi);
+  document.getElementById("viewerNext").classList.toggle("hidden",!multi);
+}
+function stepViewer(d){if(viewerList.length<2)return;viewerIdx=(viewerIdx+d+viewerList.length)%viewerList.length;showViewerImage()}
+function closeViewer(){document.getElementById("imgViewer").classList.add("hidden");document.getElementById("viewerImg").removeAttribute("src")}
+function viewerOpen(){return !document.getElementById("imgViewer").classList.contains("hidden")}
+document.getElementById("viewerClose").addEventListener("click",closeViewer);
+document.getElementById("viewerPrev").addEventListener("click",()=>stepViewer(-1));
+document.getElementById("viewerNext").addEventListener("click",()=>stepViewer(1));
+document.getElementById("imgViewer").addEventListener("click",e=>{if(e.target.id==="imgViewer"||e.target.classList.contains("viewer-stage"))closeViewer()});
+document.addEventListener("keydown",e=>{
+  if(!viewerOpen())return;
+  if(e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();closeViewer()}
+  else if(e.key==="ArrowLeft"){e.preventDefault();stepViewer(-1)}
+  else if(e.key==="ArrowRight"){e.preventDefault();stepViewer(1)}
+},true);
 let successTimer=null;
 function showSuccess(text,name){
   clearTimeout(successTimer);
@@ -913,14 +1133,137 @@ function renderCategoryAdmin(){
   const box=document.getElementById("catAdminList");box.replaceChildren();
   document.getElementById("catTotal").textContent=`${categories.length} หมวดหมู่`;
   if(!categories.length){box.append(make("div","ยังไม่มีหมวดหมู่ กรุณาเพิ่มหมวดหมู่ก่อนเพิ่มรายการตรวจ","empty"));return}
-  sortedCategories().forEach(c=>{
+  categories.forEach((c,i)=>{
     const count=records.filter(r=>r.category===c.id).length;
     const row=make("div",undefined,"cat-row");
     const left=make("div");left.append(make("span",c.name,"cat-title"),make("span",`${count} รายการ`,"cat-meta"));
     const del=make("button","ลบ","btn danger small");del.type="button";
     del.addEventListener("click",()=>deleteCategory(c.id));
-    row.append(left,del);box.append(row);
+    const ed=make("button","แก้ไข","btn secondary small");ed.type="button";
+    ed.addEventListener("click",()=>startRename(row,c.name,80,"ชื่อหมวดหมู่",v=>renameCategory(c.id,v)));
+    const up=make("button","▲","btn secondary small");up.type="button";up.title="เลื่อนขึ้น";up.setAttribute("aria-label","เลื่อนขึ้น");up.disabled=i===0;
+    up.addEventListener("click",()=>moveCategory(i,-1));
+    const down=make("button","▼","btn secondary small");down.type="button";down.title="เลื่อนลง";down.setAttribute("aria-label","เลื่อนลง");down.disabled=i===categories.length-1;
+    down.addEventListener("click",()=>moveCategory(i,1));
+    const acts=make("div",undefined,"actions");acts.append(up,down,ed,del);
+    row.append(left,acts);box.append(row);
   });
+}
+// แก้ไขชื่อแบบในบรรทัด: กด Enter/บันทึก เพื่อยืนยัน, Esc/ยกเลิก เพื่อยกเลิก
+// เปิดแก้ไขได้ทีละแถว: กดแก้ไขแถวอื่นหรือเปลี่ยนแท็บโดยยังไม่บันทึก แถวเดิมจะกลับเป็นข้อมูลเดิม
+let activeRename=null;
+function cancelRename(){
+  if(activeRename&&activeRename.row.isConnected)activeRename.row.replaceChildren(...activeRename.orig);
+  activeRename=null;
+}
+function makeTypeChecks(selected,cls){
+  const box=make("div",undefined,"type-checks"+(cls?" "+cls:""));box.setAttribute("role","group");box.setAttribute("aria-label","ชนิดข้อมูลที่ใช้ได้");
+  CONTENT_TYPES.forEach(([v,t])=>{
+    const lb=make("label",undefined,"type-check");
+    const cb=document.createElement("input");cb.type="checkbox";cb.value=v;cb.checked=selected.includes(v);
+    lb.append(cb,make("span",t));box.append(lb);
+  });
+  return box;
+}
+function checkedTypes(box){return [...box.querySelectorAll("input[type=checkbox]")].filter(c=>c.checked).map(c=>c.value)}
+const sameTypes=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
+function startRename(row,current,maxLen,label,save,types){
+  cancelRename();
+  activeRename={row,orig:[...row.childNodes]};
+  const form=make("form",undefined,"rename-form");
+  const inp=document.createElement("input");inp.value=current;inp.maxLength=maxLen;inp.required=true;inp.setAttribute("aria-label",label);
+  const ok=make("button","บันทึก","btn small");ok.type="submit";
+  const cancel=make("button","ยกเลิก","btn secondary small");cancel.type="button";
+  cancel.addEventListener("click",cancelRename);
+  inp.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();e.stopPropagation();cancelRename()}});
+  // หัวข้อ (ยกเว้นชื่อการทดสอบ) เลือกชนิดข้อมูลได้หลายอย่าง: ข้อความ / ลิงก์ Google Drive / รูปภาพ
+  const checks=Array.isArray(types)?makeTypeChecks(types,"rename-types"):null;
+  form.addEventListener("submit",e=>{
+    e.preventDefault();
+    const v=inp.value.trim();if(!v)return;
+    const k=checks?checkedTypes(checks):null;
+    if(checks&&!k.length){alert("กรุณาเลือกชนิดข้อมูลอย่างน้อย 1 อย่าง");return}
+    if(v===current&&(!checks||sameTypes(k,types))){cancelRename();return}
+    if(save(v,k)===false){inp.focus();inp.select()}
+  });
+  const line=make("div",undefined,"rename-line");line.append(inp,ok,cancel);
+  form.append(line);if(checks)form.append(checks);row.replaceChildren(form);
+  inp.focus();inp.select();
+}
+function moveCategory(i,dir){
+  const j=i+dir;if(j<0||j>=categories.length)return;
+  const old=categories,list=[...categories];
+  [list[i],list[j]]=[list[j],list[i]];categories=list;
+  if(!persistCategories()){categories=old;return}
+  markUpdated();renderAdmin();renderHome();
+}
+function renameCategory(id,name){
+  if(categories.some(c=>c.id!==id&&c.name.toLowerCase()===name.toLowerCase())){alert("มีหมวดหมู่ชื่อนี้อยู่แล้ว");return false}
+  const old=categories;
+  categories=categories.map(c=>c.id===id?{...c,name}:c);
+  if(!persistCategories()){categories=old;return false}
+  markUpdated();renderAdmin();renderHome();
+  showSuccess("แก้ไขชื่อหมวดหมู่เรียบร้อยแล้ว",name);
+}
+// แปลงข้อมูลเมื่อเอาชนิดข้อมูลบางอย่างออกจากหัวข้อ
+function extractDriveUrl(text){
+  const m=String(text||"").match(/https:\/\/[^\s]+/);
+  const u=m&&validDriveUrl(m[0]);
+  return u?{name:String(text).replace(m[0],"").replace(/[\s:：\-–]+$/,"").trim(),url:u}:null;
+}
+function convertItems(list,types){
+  let lost=0,changed=0;const out=[];
+  (Array.isArray(list)?list:[]).forEach(v=>{
+    if(typeof v==="string"){
+      if(!v.trim())return;
+      if(types.includes("text"))return out.push(v);
+      const l=types.includes("link")&&extractDriveUrl(v);
+      if(l){out.push(l);changed++}else lost++;
+    }else if(isImageItem(v)){
+      types.includes("image")?out.push(v):lost++;
+    }else if(isLinkItem(v)){
+      if(types.includes("link"))return out.push(v);
+      if(types.includes("text")){const n=String(v.name||"").trim();out.push(n&&n!==OLD_DEFAULT_LINK_NAME?`${n}: ${v.url}`:v.url);changed++}
+      else lost++;
+    }else if(isLegacyFile(v)){
+      types.includes("link")?out.push(v):lost++;
+    }
+  });
+  return {out,lost,changed};
+}
+function renameSection(id,label,types){
+  const sec=sections.find(x=>x.id===id);if(!sec)return false;
+  if(sections.some(x=>x.id!==id&&x.label.toLowerCase()===label.toLowerCase())){alert("มีหัวข้อชื่อนี้อยู่แล้ว");return false}
+  const oldTypes=secTypes(sec);
+  const typesChanged=sec.kind!=="name"&&Array.isArray(types)&&!sameTypes(types,oldTypes);
+  const removed=typesChanged?oldTypes.filter(t=>!types.includes(t)):[];
+  const oldRecords=records;
+  let recChanged=false;
+  if(removed.length){
+    let withData=0,lost=0,changed=0;
+    const next=records.map(r=>{
+      const cur=r.vals&&r.vals[id];
+      if(!Array.isArray(cur)||!cur.length)return r;
+      const c=convertItems(cur,types);
+      if(!c.lost&&!c.changed)return r;
+      withData++;lost+=c.lost;changed+=c.changed;
+      return {...r,vals:{...r.vals,[id]:c.out}};
+    });
+    if(withData){
+      const names=removed.map(t=>TYPE_NAME[t]).join(", ");
+      let msg=`เอาชนิด "${names}" ออกจากหัวข้อ "${sec.label}" ใช่หรือไม่?\n\nมีข้อมูลที่ได้รับผล ${withData} รายการตรวจ`;
+      if(changed)msg+=`\n• แปลงให้อัตโนมัติ ${changed} ช่อง (ข้อความที่มีลิงก์ Google Drive ↔ ลิงก์)`;
+      if(lost)msg+=`\n• ข้อมูล ${lost} ช่องที่แปลงไม่ได้จะถูกลบ\n\nควรดาวน์โหลดไฟล์สำรองไว้ก่อน`;
+      if(!confirm(msg))return false;
+      records=next;recChanged=true;
+      if(!persist()){records=oldRecords;return false}
+    }
+  }
+  if(!changeSections(list=>list.map(x=>x.id===id?(typesChanged?{...x,label,kind:"content",types:[...types]}:{...x,label}):x))){
+    if(recChanged){records=oldRecords;persist()}
+    return false;
+  }
+  showSuccess(typesChanged?"แก้ไขหัวข้อและชนิดข้อมูลเรียบร้อยแล้ว":"แก้ไขชื่อหัวข้อเรียบร้อยแล้ว",label);
 }
 function deleteCategory(id){
   const c=categories.find(x=>x.id===id);if(!c)return;
@@ -930,7 +1273,7 @@ function deleteCategory(id){
   const old=categories;categories=categories.filter(x=>x.id!==id);
   if(!persistCategories()){categories=old;return}
   if(activeCategory===id) activeCategory=null;
-  renderAdmin();renderHome();
+  markUpdated();renderAdmin();renderHome();
 }
 document.getElementById("catForm").addEventListener("submit",e=>{
   e.preventDefault();
@@ -940,10 +1283,9 @@ document.getElementById("catForm").addEventListener("submit",e=>{
   const old=categories;
   categories=[...categories,{id:"cat-"+Date.now()+"-"+Math.random().toString(36).slice(2,6),name}];
   if(!persistCategories()){categories=old;return}
-  input.value="";renderAdmin();renderHome();
+  input.value="";markUpdated();renderAdmin();renderHome();
 });
 
-const MAX_FILE_SIZE=1024*1024;
 let pendingFiles={};
 let sectionWraps={};
 function dataUrlToBlob(dataUrl){
@@ -981,17 +1323,83 @@ function openItem(f){
   if(f&&f.url){const u=validDriveUrl(f.url);if(u)window.open(u,"_blank","noopener,noreferrer");return}
   openFile(f);
 }
+// ---------- รายการไฟล์แนบในฟอร์ม (ลิงก์ / รูปภาพ) แสดงเป็นไอคอน คลิกเพื่อเปิด ----------
+const ATTACH_ICONS={
+  image:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="9.7" r="1.7"/><path d="M20.5 15.5l-4.6-4.6a1.2 1.2 0 0 0-1.7 0L5 20"/></svg>',
+  link:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>',
+  file:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5l-7.8 7.8a5 5 0 0 1-7.1-7.1l8.2-8.2a3.3 3.3 0 0 1 4.7 4.7l-8.2 8.2a1.7 1.7 0 0 1-2.4-2.4l7.5-7.5"/></svg>'
+};
+function imageLabel(f,i){const n=String(f&&f.name||"").trim();return n||`รูปภาพ ${i+1}`}
+function attachRow(f,kind,label,meta,onOpen,onRename,onDelete){
+  const row=make("div",undefined,"attach-item "+kind);
+  const open=make("button",undefined,"attach-open");open.type="button";
+  open.title=kind==="image"?"คลิกเพื่อดูรูป":kind==="link"?"เปิดลิงก์ Google Drive":"เปิดไฟล์";
+  const ico=make("span",undefined,"attach-ico");ico.innerHTML=ATTACH_ICONS[kind];
+  const txt=make("span",undefined,"attach-text");txt.append(make("span",label,"attach-name"),make("span",meta,"attach-meta"));
+  open.append(ico,txt);open.addEventListener("click",onOpen);
+  const acts=make("div",undefined,"attach-acts");
+  if(onRename){
+    const rn=make("button","แก้ชื่อ","btn secondary small");rn.type="button";
+    rn.addEventListener("click",()=>{
+      const inp=document.createElement("input");inp.className="attach-rename";inp.maxLength=80;inp.value=String(f.name||"").trim();inp.placeholder=label;inp.setAttribute("aria-label","ชื่อที่แสดง");
+      let fin=false;const done=save=>{if(fin)return;fin=true;onRename(save?inp.value.trim():null)};
+      inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();done(true)}else if(e.key==="Escape"){e.preventDefault();e.stopPropagation();done(false)}});
+      inp.addEventListener("blur",()=>done(true));
+      txt.replaceChildren(inp,make("span","กด Enter เพื่อบันทึกชื่อ","attach-meta"));
+      const holder=make("div",undefined,"attach-open editing");open.replaceWith(holder);holder.append(ico,txt);
+      rn.disabled=true;inp.focus();inp.select();
+    });
+    acts.append(rn);
+  }
+  const del=make("button","ลบ","btn danger small");del.type="button";del.addEventListener("click",onDelete);
+  acts.append(del);row.append(open,acts);
+  return row;
+}
+function removePending(secId,f){const a=pendingFiles[secId]||[],k=a.indexOf(f);if(k>=0)a.splice(k,1)}
 function renderFileList(secId,box){
   box.replaceChildren();
-  (pendingFiles[secId]||[]).forEach((f,i)=>{
-    const row=make("div",undefined,"file-item");
-    const isLink=!!f.url;
-    const link=make("button",`${isLink?"🔗":"📎"} ${isLink?linkLabel(f,i):f.name}`,"file-link");link.type="button";link.addEventListener("click",()=>openItem(f));
-    const del=make("button",isLink?"ลบลิงก์":"ลบไฟล์","btn danger small");del.type="button";
-    del.addEventListener("click",()=>{pendingFiles[secId].splice(i,1);renderFileList(secId,box)});
-    row.append(link);if(!isLink)row.append(make("span",fmtSize(f.size),"muted"));row.append(del);box.append(row);
+  const items=(pendingFiles[secId]||[]).filter(f=>isLinkItem(f)||isLegacyFile(f));
+  box.classList.toggle("attach-list",items.length>0);
+  let li=0;
+  items.forEach(f=>{
+    const isLink=!!f.url,label=isLink?linkLabel(f,li++):f.name;
+    let host="";if(isLink){try{host=new URL(f.url).hostname.replace(/^www\./,"")}catch(e){}}
+    box.append(attachRow(f,isLink?"link":"file",label,isLink?`ลิงก์ · ${host||"Google Drive"}`:`ไฟล์แนบ · ${fmtSize(f.size||0)}`,
+      ()=>openItem(f),
+      isLink?(v=>{if(v!==null)f.name=v;renderFileList(secId,box)}):null,
+      ()=>{removePending(secId,f);renderFileList(secId,box)}));
   });
 }
+function renderImageList(secId,box){
+  box.replaceChildren();
+  const imgs=(pendingFiles[secId]||[]).filter(isImageItem);
+  box.classList.toggle("attach-list",imgs.length>0);
+  imgs.forEach((f,i)=>{
+    box.append(attachRow(f,"image",imageLabel(f,i),`รูปภาพ · ${fmtSize(f.size||0)}`,
+      ()=>openViewer(imgs.map((x,k)=>({...x,name:imageLabel(x,k)})),i),
+      v=>{if(v!==null)f.name=v;renderImageList(secId,box)},
+      ()=>{removePending(secId,f);renderImageList(secId,box)}));
+  });
+}
+// ย่อรูปให้ด้านยาวไม่เกิน 1600px (JPEG) เพื่อประหยัดพื้นที่จัดเก็บ รูปเล็กกว่า 200 KB เก็บตามต้นฉบับ
+const IMG_MAX_SIDE=1600,IMG_KEEP_BYTES=200*1024;
+function readAsDataUrl(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=()=>rej(fr.error);fr.readAsDataURL(file)})}
+async function prepareImage(file){
+  const src=await readAsDataUrl(file);
+  if(file.size<=IMG_KEEP_BYTES&&/^image\/(jpeg|png|webp|gif)$/.test(file.type))return {data:src,size:file.size};
+  const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
+  const sc=Math.min(1,IMG_MAX_SIDE/Math.max(img.naturalWidth||1,img.naturalHeight||1));
+  const w=Math.max(1,Math.round(img.naturalWidth*sc)),h=Math.max(1,Math.round(img.naturalHeight*sc));
+  const c=document.createElement("canvas");c.width=w;c.height=h;
+  const ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,w,h);ctx.drawImage(img,0,0,w,h);
+  const data=c.toDataURL("image/jpeg",0.82);
+  return {data,size:Math.round((data.length-data.indexOf(",")-1)*3/4)};
+}
+function storageUsedMB(){
+  let n=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);n+=(k.length+(localStorage.getItem(k)||"").length)*2}}catch(e){}
+  return n/1048576;
+}
+function partLabel(text){return make("span",text,"part-label")}
 function updateBoxButtons(container){
   const rows=container.querySelectorAll(".box-row");
   rows.forEach(r=>r.querySelector(".box-del").classList.toggle("hidden",rows.length<2));
@@ -1031,10 +1439,26 @@ function buildForm(data){
       const l2=labelEl("ชื่อย่อ / Search term *");l2.htmlFor="testShort";
       wrap.classList.add("sec-multi");
       wrap.append(frow(l1,[i1]),frow(l2,[i2]));
-    }else if(sec.kind==="files"){
-      wrap.classList.add("frow");
-      const hint=make("div","วางลิงก์ Google Drive แล้วตั้งชื่อที่ต้องการแสดง ผู้ใช้จะเห็นเฉพาะชื่อนี้ (ต้องตั้งสิทธิ์แชร์ใน Drive ให้ผู้ใช้เปิดดูได้)","muted");
-      hint.style.margin="0 0 6px";
+      host.append(wrap);return;
+    }
+    const types=secTypes(sec),multi=types.length>1;
+    wrap.classList.add("frow");
+    const lab=labelEl(sec.label);lab.classList.add("frow-l");
+    const right=make("div",undefined,"frow-r parts");
+    if(types.includes("text")){
+      const part=make("div",undefined,"part");if(multi)part.append(partLabel("ข้อความ"));
+      const boxes=make("div",undefined,"boxes");
+      let list=(data.vals&&Array.isArray(data.vals[sec.id])?data.vals[sec.id]:[]).filter(v=>typeof v==="string"&&v!=="");
+      if(!list.length)list=[""];
+      list.forEach(v=>addTextBox(boxes,v));
+      const add=make("button","＋ เพิ่มช่อง","btn secondary small add-box");add.type="button";
+      add.addEventListener("click",()=>addTextBox(boxes,"").focus());
+      boxes._add=add;updateBoxButtons(boxes);
+      part.append(boxes);right.append(part);
+    }
+    if(types.includes("link")){
+      const part=make("div",undefined,"part");if(multi)part.append(partLabel("ลิงก์ Google Drive"));
+      const hint=make("div","วางลิงก์ Google Drive แล้วตั้งชื่อที่ต้องการแสดง ผู้ใช้จะเห็นเฉพาะชื่อนี้ (ต้องตั้งสิทธิ์แชร์ใน Drive ให้ผู้ใช้เปิดดูได้)","muted part-hint");
       const list=make("div");
       const linkRow=make("div",undefined,"link-add");
       const uid="lk"+Math.random().toString(36).slice(2,8);
@@ -1054,22 +1478,37 @@ function buildForm(data){
       addLink.addEventListener("click",doAdd);
       [nameIn,urlIn].forEach(el=>el.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();doAdd()}}));
       linkRow.append(nameBox,urlBox,addLink);
-      const fl=labelEl(sec.label);fl.classList.add("frow-l");
-      const fr=make("div",undefined,"frow-r");fr.append(hint,linkRow,list);
-      wrap.append(fl,fr);renderFileList(sec.id,list);
-    }else{
-      wrap.classList.add("frow");
-      const tl=labelEl(sec.label);tl.classList.add("frow-l");
-      const boxes=make("div",undefined,"boxes");
-      let list=(data.vals&&Array.isArray(data.vals[sec.id])?data.vals[sec.id]:[]).filter(v=>typeof v==="string"&&v!=="");
-      if(!list.length)list=[""];
-      list.forEach(v=>addTextBox(boxes,v));
-      const add=make("button","＋ เพิ่มช่อง","btn secondary small add-box");add.type="button";
-      add.addEventListener("click",()=>addTextBox(boxes,"").focus());
-      boxes._add=add;updateBoxButtons(boxes);
-      const tr=make("div",undefined,"frow-r");tr.append(boxes);
-      wrap.append(tl,tr);
+      part.append(hint,linkRow,list);right.append(part);renderFileList(sec.id,list);
     }
+    if(types.includes("image")){
+      const part=make("div",undefined,"part");if(multi)part.append(partLabel("รูปภาพ"));
+      const hint=make("div",`เลือกรูปแล้วระบบจะเพิ่มให้ทันที (เลือกได้หลายรูป) ตั้งชื่อที่แสดงได้ด้วยปุ่ม "แก้ชื่อ" ระบบย่อขนาดให้อัตโนมัติ · ใช้พื้นที่ไปแล้วประมาณ ${storageUsedMB().toFixed(1)} จาก 5 MB`,"muted part-hint");
+      const fileIn=document.createElement("input");fileIn.type="file";fileIn.accept="image/*";fileIn.multiple=true;fileIn.className="hidden";
+      const pick=make("button",undefined,"file-pick file-pick-wide");pick.type="button";
+      const pickIco=make("span",undefined,"file-pick-ico");pickIco.innerHTML=ATTACH_ICONS.image;
+      const pickTxt=make("span","＋ เลือกรูปภาพเพื่อแนบ","file-pick-t");
+      pick.append(pickIco,pickTxt);
+      const status=make("div","","muted img-status");
+      const list=make("div");
+      pick.addEventListener("click",()=>fileIn.click());
+      fileIn.addEventListener("change",async()=>{
+        const files=[...fileIn.files].filter(f=>/^image\//.test(f.type));fileIn.value="";
+        if(!files.length)return;
+        pick.disabled=true;let fail=0;
+        for(let k=0;k<files.length;k++){
+          pickTxt.textContent=`กำลังเตรียมรูป ${k+1} / ${files.length}...`;
+          try{
+            const pr=await prepareImage(files[k]);
+            (pendingFiles[sec.id]=pendingFiles[sec.id]||[]).push({type:"image",name:files[k].name.replace(/\.[^.]+$/,""),data:pr.data,size:pr.size});
+          }catch(e){fail++}
+        }
+        status.textContent=fail?`เพิ่มไม่ได้ ${fail} รูป (ไฟล์อาจเสียหายหรือไม่รองรับ)`:"";
+        pickTxt.textContent="＋ เลือกรูปภาพเพื่อแนบ";pick.disabled=false;
+        renderImageList(sec.id,list);
+      });
+      part.append(hint,pick,fileIn,status,list);right.append(part);renderImageList(sec.id,list);
+    }
+    wrap.append(lab,right);
     host.append(wrap);
   });
 }
@@ -1078,8 +1517,8 @@ function populateForm(data){
   data.vals=data.vals||{};
   document.getElementById("recordId").value=data.id||"";
   pendingFiles={};
-  sections.filter(x=>x.kind==="files").forEach(x=>{
-    pendingFiles[x.id]=(Array.isArray(data.vals[x.id])?data.vals[x.id]:[]).filter(f=>f&&(f.data||f.url)).map(f=>({...f}));
+  sections.filter(x=>x.kind!=="name").forEach(x=>{
+    pendingFiles[x.id]=(Array.isArray(data.vals[x.id])?data.vals[x.id]:[]).filter(f=>f&&typeof f==="object"&&(f.data||f.url)).map(f=>({...f}));
   });
   buildForm(data);
   fillCategorySelect();
@@ -1092,12 +1531,11 @@ function populateForm(data){
 function collectForm(){
   const vals={};
   sections.forEach(sec=>{
-    const wrap=sectionWraps[sec.id];
-    if(sec.kind==="text"){
-      vals[sec.id]=wrap?[...wrap.querySelectorAll(".box-input")].map(i=>i.value.trim()).filter(Boolean):[];
-    }else if(sec.kind==="files"){
-      vals[sec.id]=(pendingFiles[sec.id]||[]).map(f=>({...f}));
-    }
+    if(sec.kind==="name")return;
+    const wrap=sectionWraps[sec.id],types=secTypes(sec);
+    const texts=types.includes("text")&&wrap?[...wrap.querySelectorAll(".box-input")].map(i=>i.value.trim()).filter(Boolean):[];
+    const objs=(pendingFiles[sec.id]||[]).filter(f=>(types.includes("link")&&(isLinkItem(f)||isLegacyFile(f)))||(types.includes("image")&&isImageItem(f))).map(f=>({...f}));
+    vals[sec.id]=[...texts,...objs];
   });
   return {
     id:document.getElementById("recordId").value,
@@ -1159,13 +1597,12 @@ function editRecord(id){
 }
 
 // ---------- จัดการหัวข้อ ----------
-const kindLabel={name:"หัวข้อหลัก",text:"ข้อความ (เพิ่มได้หลายช่อง)",files:"ลิงก์ Google Drive"};
 function changeSections(mutator){
   const cur=collectForm();
   const old=sections;
   sections=mutator(old.map(x=>({...x})));
   if(!persistSections()){sections=old;return false}
-  populateForm(cur);renderAdmin();renderHome();
+  markUpdated();populateForm(cur);renderAdmin();renderHome();
   return true;
 }
 function renderSectionAdmin(){
@@ -1173,13 +1610,15 @@ function renderSectionAdmin(){
   document.getElementById("secTotal").textContent=`${sections.length} หัวข้อ`;
   sections.forEach((sec,i)=>{
     const row=make("div",undefined,"cat-row sec-row");
-    const left=make("div");left.append(make("span",sec.label,"cat-title"),make("span",kindLabel[sec.kind],"sec-sub"));
+    const left=make("div");left.append(make("span",sec.label,"cat-title"),make("span",typesLabel(sec),"sec-sub"));
     const acts=make("div",undefined,"actions");
     const up=make("button","▲","btn secondary small");up.type="button";up.title="เลื่อนขึ้น";up.disabled=i===0;
     up.addEventListener("click",()=>changeSections(list=>{[list[i-1],list[i]]=[list[i],list[i-1]];return list}));
     const down=make("button","▼","btn secondary small");down.type="button";down.title="เลื่อนลง";down.disabled=i===sections.length-1;
     down.addEventListener("click",()=>changeSections(list=>{[list[i+1],list[i]]=[list[i],list[i+1]];return list}));
-    acts.append(up,down);
+    const ed=make("button","แก้ไข","btn secondary small");ed.type="button";
+    ed.addEventListener("click",()=>startRename(row,sec.label,80,"ชื่อหัวข้อ",(v,k)=>renameSection(sec.id,v,k),sec.kind==="name"?null:secTypes(sec)));
+    acts.append(up,down,ed);
     if(sec.kind!=="name"){
       const del=make("button","ลบ","btn danger small");del.type="button";
       del.addEventListener("click",()=>deleteSection(sec.id));acts.append(del);
@@ -1201,20 +1640,24 @@ function deleteSection(id){
 }
 document.getElementById("secForm").addEventListener("submit",e=>{
   e.preventDefault();
-  const input=document.getElementById("secName"),label=input.value.trim(),kind=document.getElementById("secKind").value;
+  const input=document.getElementById("secName"),label=input.value.trim(),types=checkedTypes(document.getElementById("secTypes"));
   if(!label)return;
+  if(!types.length){alert("กรุณาเลือกชนิดข้อมูลอย่างน้อย 1 อย่าง");return}
   if(sections.some(x=>x.label.toLowerCase()===label.toLowerCase())){alert("มีหัวข้อชื่อนี้อยู่แล้ว");return}
-  if(changeSections(list=>[...list,{id:"sec-"+Date.now()+"-"+Math.random().toString(36).slice(2,6),label,kind}])) input.value="";
+  if(changeSections(list=>[...list,{id:"sec-"+Date.now()+"-"+Math.random().toString(36).slice(2,6),label,kind:"content",types}])){
+    input.value="";document.querySelectorAll("#secTypes input").forEach(c=>c.checked=c.value==="text");
+  }
 });
 function deleteRecord(id){
   const r=records.find(x=>x.id===id);if(!r)return;
   if(!confirm(`ยืนยันลบรายการ ${r.name} ใช่หรือไม่?`))return;
   const old=records;records=records.filter(x=>x.id!==id);
   if(!persist()){records=old;return}
-  resetForm();renderAdmin();renderHome();
+  markUpdated();resetForm();renderAdmin();renderHome();
 }
 let adminTab="cat";
 function showAdminTab(id){
+  if(id!==adminTab)cancelRename();
   adminTab=id;
   document.querySelectorAll(".tab-panel").forEach(p=>p.classList.toggle("active",p.dataset.tab===id));
   document.querySelectorAll(".atab").forEach(b=>{const on=b.dataset.go===id;b.classList.toggle("active",on);b.setAttribute("aria-selected",on?"true":"false")});
@@ -1222,6 +1665,7 @@ function showAdminTab(id){
 document.querySelectorAll(".atab").forEach(b=>b.addEventListener("click",()=>{showAdminTab(b.dataset.go);const t=document.querySelector(".admin-tabs");if(t)t.scrollIntoView({behavior:"smooth",block:"start"})}));
 let adminCat="";
 function renderAdmin(){
+  activeRename=null;
   renderCategoryAdmin();renderSectionAdmin();fillCategorySelect();
   document.getElementById("cntCat").textContent=categories.length;document.getElementById("cntSec").textContent=sections.length;document.getElementById("cntRec").textContent=records.length;
   showAdminTab(adminTab);
@@ -1256,8 +1700,9 @@ function renderAdmin(){
 document.getElementById("adminCategoryFilter").addEventListener("change",e=>{adminCat=e.target.value;document.getElementById("adminSearch").value="";renderAdmin()});
 document.getElementById("adminSearch").addEventListener("input",renderAdmin);
 
+function storedUpdated(){try{return localStorage.getItem(UPDATED_KEY)||null}catch(e){return null}}
 document.getElementById("exportData").addEventListener("click",()=>{
-  const blob=new Blob([JSON.stringify({categories,sections,records,lastUpdated:localStorage.getItem(UPDATED_KEY)||null},null,2)],{type:"application/json"});
+  const blob=new Blob([JSON.stringify({categories,sections,records,lastUpdated:storedUpdated()},null,2)],{type:"application/json"});
   const url=URL.createObjectURL(blob);const a=document.createElement("a");
   a.href=url;a.download="PNK_Lab_Test_Guide_Backup.json";a.click();URL.revokeObjectURL(url);
 });
@@ -1268,12 +1713,13 @@ document.getElementById("exportSite").addEventListener("click",async()=>{
     let html=await res.text();
     const re=/(<script type="application\/json" id="seedData">)[\s\S]*?(<\/script>)/;
     if(!re.test(html))throw new Error("tpl");
-    const seed={rev:String(Date.now()),categories,sections,records,lastUpdated:localStorage.getItem(UPDATED_KEY)||null};
+    const seed={rev:String(Date.now()),categories,sections,records,lastUpdated:storedUpdated()};
     const json=JSON.stringify(seed).replace(/</g,"\\u003c").replace(/\u2028|\u2029/g,"");
     html=html.replace(re,(m,a,b)=>a+json+b);
     const blob=new Blob([html],{type:"text/html;charset=utf-8"});
     const url=URL.createObjectURL(blob);const a=document.createElement("a");
     a.href=url;a.download="lab-test-guide-v3.html";a.click();URL.revokeObjectURL(url);
+    try{localStorage.setItem(SEED_REV_KEY,seed.rev);localStorage.removeItem(DIRTY_KEY)}catch(e){}
     showSuccess("สร้างไฟล์เว็บฉบับอัปเดตแล้ว","นำไฟล์ที่ดาวน์โหลดไปอัปโหลดทับไฟล์เดิมบนเว็บไซต์");
   }catch(err){
     alert("สร้างไฟล์จากหน้านี้ไม่ได้ (ใช้ได้เมื่อเปิดผ่านเว็บไซต์จริง ไม่ใช่เปิดไฟล์จากเครื่องโดยตรง)\nให้กด \"ดาวน์โหลดข้อมูลสำรอง (.json)\" แล้วส่งไฟล์ให้ผู้ช่วยฝังข้อมูลลงในเว็บแทน");
@@ -1302,6 +1748,15 @@ document.getElementById("importFile").addEventListener("change",async e=>{
   finally{e.target.value=""}
 });
 populateForm(null);renderHome();renderAdmin();showUpdated();
+// เมนู Admin แสดงเฉพาะเมื่อเปิดด้วยลิงก์ ?admin หรือ #admin หรือเบราว์เซอร์นี้มีบัญชีผู้ดูแลแล้ว
+(function(){
+  let want=false;
+  try{want=new URLSearchParams(location.search).has("admin")||location.hash==="#admin"}catch(e){}
+  if(want||getAuth()){
+    document.getElementById("adminNavBtn").classList.remove("hidden");
+    if(want)showPage("admin");
+  }
+})();
 </script>
 </body>
 </html>
