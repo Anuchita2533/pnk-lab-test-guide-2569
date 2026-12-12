@@ -620,6 +620,13 @@ a.btn{text-decoration:none}
 mark.hl{background:none;color:#d32f2f;font-weight:700;padding:0}
 .test-card p.match-line{color:var(--ink-2);font-size:13px;margin-bottom:2px}
 .test-card p.match-line::before{background:#f2a3a3}
+/* วงกลมสีตามชนิดหลอด / ภาชนะ หน้าสิ่งส่งตรวจ */
+.test-card p.spec-line::before{content:none}
+.tube-dots{display:inline-flex;gap:3px;flex:none}
+.tube-dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.25)}
+.spec-ln{display:flex;align-items:flex-start;gap:8px}
+.spec-ln+.spec-ln{margin-top:6px}
+.spec-ln .tube-dots{margin-top:6.5px}
 </style>
 </head>
 <body data-page="home">
@@ -847,7 +854,7 @@ mark.hl{background:none;color:#d32f2f;font-weight:700;padding:0}
 // =====================================================================
 // ตั้งค่า: วาง URL ของ Web app จาก Google Apps Script (ลงท้ายด้วย /exec)
 // ระหว่างเครื่องหมายคำพูดด้านล่าง ดูวิธีในคู่มือติดตั้ง
-const API_URL = "https://script.google.com/macros/s/AKfycbwpE3ZYw4AAiUMyw_3-zxZf86jjJFDr8ECow4ykInGsvvn-NkLePAERuW8fJTJMPD-Z/exec";
+const API_URL = "";
 // =====================================================================
 const TOKEN_KEY="pnk_lab_guide_token",USER_KEY="pnk_lab_guide_user",SHEET_KEY="pnk_lab_guide_sheet";
 let categories=[],records=[],dataRev="",lastUpdatedIso=null,dataReady=false,loadError="";
@@ -1276,6 +1283,33 @@ function highlightInto(el,text,q){
   if(i<text.length)el.append(text.slice(i));
   return el;
 }
+// ---------- สีวงกลมตามชนิดหลอด / ภาชนะ (เว็บอ่านคำในหัวข้อ "สิ่งส่งตรวจ" เอง) ----------
+// เจอคำไหนในข้อความ ก็แสดงสีตามคำนั้น · ไม่สนช่องว่าง · ไม่เจอคำไหนเลย = วงกลมสีขาว
+const TUBE_RULES=[
+  {re:/ม่วง/,color:"#8e44ad",name:"สีม่วง"},
+  {re:/แดง/,color:"#d93025",name:"สีแดง"},
+  {re:/เขียว/,color:"#2e9e4f",name:"สีเขียว"},
+  {re:/เทา/,color:"#9aa0a6",name:"สีเทา"},
+  {re:/ฟ้า/,color:"#4aa3df",name:"สีฟ้า"},
+  {re:/ปัสสาวะ/,color:"#f4c430",name:"ปัสสาวะ"},
+  {re:/อุจจาระ/,color:"#222222",name:"อุจจาระ"}
+];
+const TUBE_OTHER={color:"#ffffff",name:"ภาชนะอื่น ๆ"};
+function tubeTypes(texts){
+  const found=[];
+  texts.forEach(x=>{
+    const t=String(x||"").replace(/\s+/g,"");
+    TUBE_RULES.map(rule=>({rule,at:t.search(rule.re)})).filter(m=>m.at>=0).sort((a,b)=>a.at-b.at)
+      .forEach(m=>{if(!found.includes(m.rule))found.push(m.rule)});
+  });
+  return found.length?found:[TUBE_OTHER];
+}
+function tubeDots(texts){
+  const list=tubeTypes(texts),box=make("span",undefined,"tube-dots");
+  box.title=list.map(x=>x.name).join(", ");box.setAttribute("role","img");box.setAttribute("aria-label",box.title);
+  list.forEach(x=>{const d=make("span",undefined,"tube-dot");d.style.background=x.color;box.append(d)});
+  return box;
+}
 function testCard(r,inCategory,q){
   const card=make("article",undefined,"test-card"),body=make("div",undefined,"test-body");
   card.tabIndex=0;card.setAttribute("role","button");
@@ -1288,7 +1322,9 @@ function testCard(r,inCategory,q){
     const hit=(r.short&&r.short.toLocaleLowerCase().includes(t))?["ชื่อย่อ: ",r.short]:(()=>{const a=textVals(r,"alias").find(x=>x.toLocaleLowerCase().includes(t));return a?["ชื่อเรียกอื่น: ",a]:null})();
     if(hit){const m=make("p",undefined,"match-line");m.append(hit[0],highlightInto(make("span"),hit[1],q));body.append(m)}
   }
-  body.append(make("p",`สิ่งส่งตรวจ: ${firstVal(r,"specimen")||"-"}`));
+  const sp=make("p",undefined,"spec-line");
+  sp.append(tubeDots(textVals(r,"specimen")),make("span",`สิ่งส่งตรวจ: ${firstVal(r,"specimen")||"-"}`));
+  body.append(sp);
   card.append(body,chevron());
   card.addEventListener("click",()=>showDetail(r.id));
   card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showDetail(r.id)}});
@@ -1349,7 +1385,12 @@ function renderDetail(r,preview){
       const all=(r.vals&&Array.isArray(r.vals[sec.id]))?r.vals[sec.id]:[];
       const texts=textVals(r,sec.id),links=all.filter(isLinkItem),legacy=all.filter(isLegacyFile),imgs=all.filter(isImageItem);
       if(!texts.length&&!links.length&&!legacy.length&&!imgs.length)box.textContent="-";
-      if(texts.length)box.append(make("div",texts.length===1?texts[0]:texts.map(x=>"• "+x).join("\n"),"dv-text"));
+      if(texts.length&&sec.id==="specimen"){
+        // สิ่งส่งตรวจ: ทุกบรรทัดมีวงกลมสีตามชนิดหลอด / ภาชนะ
+        const w=make("div",undefined,"dv-text dv-spec");
+        texts.forEach(x=>{const l=make("div",undefined,"spec-ln");l.append(tubeDots([x]),make("span",x));w.append(l)});
+        box.append(w);
+      }else if(texts.length)box.append(make("div",texts.length===1?texts[0]:texts.map(x=>"• "+x).join("\n"),"dv-text"));
       if(links.length||legacy.length){
         const lw=make("div",undefined,"dv-links");
         links.forEach((f,fi)=>{
