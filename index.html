@@ -616,6 +616,10 @@ a.btn{text-decoration:none}
 .savepop[data-variant=delete] .savepop-bar span{background:linear-gradient(90deg,#f2a9b3,#c23b4a)}
 .savepop[data-variant=delete] .savepop-card .btn{background:#c23b4a}
 .savepop[data-variant=delete] .savepop-card .btn:hover{background:#a3303e}
+/* ไฮไลต์คำค้นในผลการค้นหา */
+mark.hl{background:none;color:#d32f2f;font-weight:700;padding:0}
+.test-card p.match-line{color:var(--ink-2);font-size:13px;margin-bottom:2px}
+.test-card p.match-line::before{background:#f2a3a3}
 </style>
 </head>
 <body data-page="home">
@@ -843,7 +847,7 @@ a.btn{text-decoration:none}
 // =====================================================================
 // ตั้งค่า: วาง URL ของ Web app จาก Google Apps Script (ลงท้ายด้วย /exec)
 // ระหว่างเครื่องหมายคำพูดด้านล่าง ดูวิธีในคู่มือติดตั้ง
-const API_URL = "https://script.google.com/macros/s/AKfycbzdeOgxxnoB74zlYKnBfzLk3rn67UzWMwaeBkk8dAdvzhSZ9FoK-uGVeqH7HxFpgzeu/exec";
+const API_URL = "";
 // =====================================================================
 const TOKEN_KEY="pnk_lab_guide_token",USER_KEY="pnk_lab_guide_user",SHEET_KEY="pnk_lab_guide_sheet";
 let categories=[],records=[],dataRev="",lastUpdatedIso=null,dataReady=false,loadError="";
@@ -1187,7 +1191,7 @@ function renderHome(){
   if(query){
     const found=records.filter(r=>matches(r,query));
     document.getElementById("searchCount").textContent=`พบ ${found.length} รายการ`;
-    renderTestCards(found,document.getElementById("searchList"),false,"ไม่พบรายการตรวจที่ตรงกับคำค้น");
+    renderTestCards(found,document.getElementById("searchList"),false,"ไม่พบรายการตรวจที่ตรงกับคำค้น",query);
   }
 }
 function statusBox(){
@@ -1259,12 +1263,31 @@ function chevron(){
   svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("class","chev");svg.setAttribute("aria-hidden","true");
   const path=document.createElementNS(ns,"path");path.setAttribute("d","M9 6l6 6-6 6");svg.append(path);return svg;
 }
-function testCard(r,inCategory){
+// ระบายสีแดงตัวอักษรที่ตรงกับคำค้น (ไม่สนตัวพิมพ์เล็ก/ใหญ่ ทุกจุดที่ตรง) สร้างด้วย DOM ไม่ใช้ innerHTML
+function highlightInto(el,text,q){
+  text=String(text||"");const t=(q||"").trim().toLocaleLowerCase();
+  if(!t){el.textContent=text;return el}
+  const lo=text.toLocaleLowerCase();let i=0,j;
+  while((j=lo.indexOf(t,i))>=0){
+    if(j>i)el.append(text.slice(i,j));
+    el.append(make("mark",text.slice(j,j+t.length),"hl"));
+    i=j+t.length;
+  }
+  if(i<text.length)el.append(text.slice(i));
+  return el;
+}
+function testCard(r,inCategory,q){
   const card=make("article",undefined,"test-card"),body=make("div",undefined,"test-body");
   card.tabIndex=0;card.setAttribute("role","button");
   // การ์ดแสดงเฉพาะชื่อการทดสอบและสิ่งส่งตรวจ (ผลการค้นหามีป้ายหมวดเพิ่ม)
   if(!inCategory)body.append(make("span",categoryName(r.category),"pill"));
-  body.append(make("h3",r.name));
+  body.append(highlightInto(make("h3"),r.name,q));
+  // คำค้นไม่อยู่ในชื่อ: บอกว่าตรงกับชื่อย่อ หรือชื่อเรียกอื่น
+  const t=(q||"").trim().toLocaleLowerCase();
+  if(t&&!String(r.name||"").toLocaleLowerCase().includes(t)){
+    const hit=(r.short&&r.short.toLocaleLowerCase().includes(t))?["ชื่อย่อ: ",r.short]:(()=>{const a=textVals(r,"alias").find(x=>x.toLocaleLowerCase().includes(t));return a?["ชื่อเรียกอื่น: ",a]:null})();
+    if(hit){const m=make("p",undefined,"match-line");m.append(hit[0],highlightInto(make("span"),hit[1],q));body.append(m)}
+  }
   body.append(make("p",`สิ่งส่งตรวจ: ${firstVal(r,"specimen")||"-"}`));
   card.append(body,chevron());
   card.addEventListener("click",()=>showDetail(r.id));
@@ -1273,7 +1296,7 @@ function testCard(r,inCategory){
 }
 // แสดงทีละ 100 รายการ (รายการเยอะมากจะได้ไม่ช้า) กด "แสดงเพิ่ม" เพื่อดูต่อ
 const PAGE_SIZE=100;
-function renderTestCards(list,container,inCategory,emptyText){
+function renderTestCards(list,container,inCategory,emptyText,q){
   list=sortedRecords(list);
   container.replaceChildren();
   if(!list.length){container.append(make("div",emptyText||"ไม่พบรายการตรวจในหมวดนี้","empty"));return}
@@ -1282,7 +1305,7 @@ function renderTestCards(list,container,inCategory,emptyText){
   container.append(more);
   const addPage=()=>{
     const frag=document.createDocumentFragment();
-    list.slice(shown,shown+PAGE_SIZE).forEach(r=>frag.append(testCard(r,inCategory)));
+    list.slice(shown,shown+PAGE_SIZE).forEach(r=>frag.append(testCard(r,inCategory,q)));
     container.insertBefore(frag,more);
     shown=Math.min(list.length,shown+PAGE_SIZE);
     const left=list.length-shown;
@@ -1801,8 +1824,8 @@ function buildForm(data){
       i1.id="testName";i1.required=true;i1.maxLength=150;i1.placeholder="เช่น Hemoglobin A1c";
       const l1=labelEl(sec.label+" *");l1.htmlFor="testName";
       const i2=document.createElement("input");
-      i2.id="testShort";i2.required=true;i2.maxLength=80;i2.placeholder="เช่น HbA1c";
-      const l2=labelEl("ชื่อย่อ / Search term *");l2.htmlFor="testShort";
+      i2.id="testShort";i2.required=false;i2.maxLength=80;i2.placeholder="เช่น HbA1c (ไม่มีให้เว้นว่าง)";
+      const l2=labelEl("ชื่อย่อ / Search term");l2.htmlFor="testShort";
       wrap.classList.add("sec-multi");
       wrap.append(frow(l1,[i1]),frow(l2,[i2]));
       host.append(wrap);return;
@@ -1935,8 +1958,9 @@ document.getElementById("testForm").addEventListener("submit",async e=>{
   const cur=collectForm(),id=cur.id;
   const record={id:id||("test-"+Date.now()+"-"+Math.random().toString(36).slice(2,8)),name:cur.name,short:cur.short,category:cur.category,vals:cur.vals};
   if(!record.category){alert("กรุณาเลือกห้องปฏิบัติการ (หมวดหมู่) ก่อน");return}
-  if(!record.name||!record.short){alert("กรุณากรอกชื่อรายการ ชื่อย่อ และหมวดหมู่");return}
-  const duplicate=records.find(r=>r.id!==id && ((r.short||"").toLowerCase()===record.short.toLowerCase() || r.name.toLowerCase()===record.name.toLowerCase()));
+  if(!record.name){alert("กรุณากรอกชื่อการทดสอบ");return}
+  // ชื่อย่อเว้นว่างได้: เทียบชื่อย่อเฉพาะเมื่อกรอกไว้
+  const duplicate=records.find(r=>r.id!==id && ((record.short&&(r.short||"").toLowerCase()===record.short.toLowerCase()) || (r.name||"").toLowerCase()===record.name.toLowerCase()));
   if(duplicate && !confirm(`พบรายการชื่อหรือชื่อย่อซ้ำกับ ${duplicate.name} ต้องการบันทึกต่อหรือไม่?`))return;
   const btn=document.getElementById("saveButton");
   if(btn.disabled)return;
