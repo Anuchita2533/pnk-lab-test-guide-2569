@@ -521,6 +521,37 @@ nav:has(#adminNavBtn.hidden){display:none}
 a.btn{text-decoration:none}
 @media(prefers-reduced-motion:reduce){.spinner{animation:spin 1.6s linear infinite!important}}
 @media(max-width:360px){.nav-btn{font-size:13.5px;gap:6px;padding:11px 6px}.nav-ico{width:19px;height:19px}}
+
+/* ---------- pop up กลางจอ เมื่อบันทึกรายการตรวจ ---------- */
+.savepop{position:fixed;inset:0;z-index:420;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(9,32,29,.38);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:spFade .2s ease-out}
+.savepop.leaving{animation:spFadeOut .2s ease-in forwards}
+@keyframes spFade{from{opacity:0}to{opacity:1}}
+@keyframes spFadeOut{to{opacity:0}}
+.savepop-card{position:relative;width:100%;max-width:360px;text-align:center;background:#fff;border-radius:24px;overflow:hidden;padding:0 26px 26px;
+  box-shadow:0 30px 70px rgba(40,30,5,.32),0 8px 20px rgba(40,30,5,.16);animation:spPop .34s cubic-bezier(.2,.9,.3,1.25)}
+.savepop.leaving .savepop-card{animation:spPopOut .2s ease-in forwards}
+@keyframes spPop{from{opacity:0;transform:translateY(16px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes spPopOut{to{opacity:0;transform:scale(.96)}}
+.savepop-top{position:relative;height:96px;margin:0 -26px;background:
+  radial-gradient(160px 90px at 85% 0%,rgba(255,255,255,.35),transparent 70%),
+  linear-gradient(135deg,#f7c75e 0%,#eba23a 55%,#d9832a 100%)}
+.savepop-top::after{content:"";position:absolute;inset:0;opacity:.35;background-image:radial-gradient(rgba(255,255,255,.55) 1px,transparent 1.3px);background-size:16px 16px;-webkit-mask-image:linear-gradient(to bottom,#000,transparent);mask-image:linear-gradient(to bottom,#000,transparent)}
+.savepop-check{position:relative;z-index:1;width:82px;height:82px;margin:-41px auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(145deg,#12a08c,#087f70);box-shadow:0 0 0 7px #fff,0 12px 24px rgba(8,127,112,.35);animation:spCheck .5s .08s cubic-bezier(.2,.9,.3,1.35) both}
+.savepop-check svg{width:44px;height:44px;fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.savepop-tick{stroke-dasharray:50;stroke-dashoffset:50;animation:tickDraw .4s .32s ease-out forwards}
+@keyframes spCheck{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+.savepop-card h3{margin:0 0 8px;font-size:21px;font-weight:700;color:var(--ink)}
+.savepop-card p{margin:0 0 20px;font-size:14.5px;line-height:1.55;color:var(--ink-2);word-break:break-word}
+.savepop-name{display:inline-block;max-width:100%;padding:4px 14px;border-radius:999px;background:#fff6e6;border:1px solid #f4dcae;color:#8a5a14;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:top}
+.savepop-card .btn{min-width:140px;padding:11px 22px}
+.savepop-bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:#f6efe2}
+.savepop-bar span{display:block;height:100%;background:linear-gradient(90deg,#eba23a,#087f70);transform-origin:left;animation:toastBar linear forwards}
+.savepop-card:hover .savepop-bar span{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.savepop,.savepop-card,.savepop-check,.savepop-tick{animation:none!important}.savepop-tick{stroke-dashoffset:0}.savepop-bar{display:none}}
+
+/* ---------- หน้ารายละเอียดรายการตรวจ: ป้ายหมวดด้านบนสีทองอำพัน ---------- */
+#detailCategory.pill{background:linear-gradient(135deg,#d9841c,#b05d08);border:0;color:#fff;font-size:12.5px;font-weight:700;padding:4px 13px;box-shadow:0 3px 10px rgba(217,131,42,.3);text-shadow:0 1px 1px rgba(120,60,0,.25)}
 </style>
 </head>
 <body data-page="home">
@@ -704,6 +735,16 @@ a.btn{text-decoration:none}
   <button class="toast-close" id="successOk" type="button" aria-label="ปิดการแจ้งเตือน">✕</button>
   <div class="toast-bar" aria-hidden="true"><span id="successBar"></span></div>
 </div>
+<div id="savePop" class="savepop hidden" role="alertdialog" aria-modal="true" aria-labelledby="savePopTitle" aria-describedby="savePopSub">
+  <div class="savepop-card">
+    <div class="savepop-top" aria-hidden="true"></div>
+    <span class="savepop-check" aria-hidden="true"><svg viewBox="0 0 52 52"><path class="savepop-tick" d="M14 27.5l8.5 8.5L38 18.5"/></svg></span>
+    <h3 id="savePopTitle"></h3>
+    <p id="savePopSub"></p>
+    <button class="btn" id="savePopOk" type="button">ตกลง</button>
+    <div class="savepop-bar" aria-hidden="true"><span id="savePopBar"></span></div>
+  </div>
+</div>
 <div id="editModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
   <div class="modal-card edit-modal">
     <div class="modal-head edit-head">
@@ -738,7 +779,7 @@ a.btn{text-decoration:none}
 // =====================================================================
 // ตั้งค่า: วาง URL ของ Web app จาก Google Apps Script (ลงท้ายด้วย /exec)
 // ระหว่างเครื่องหมายคำพูดด้านล่าง ดูวิธีในคู่มือติดตั้ง
-const API_URL = "https://script.google.com/macros/s/AKfycbzXjZUKMlyFuw5tVHVrVyo8DgVIOHvDZ3daNuJC-c1Wd4xRgK9gcdorZq4rhkzADqor/exec";
+const API_URL = "";
 // =====================================================================
 const TOKEN_KEY="pnk_lab_guide_token",USER_KEY="pnk_lab_guide_user",SHEET_KEY="pnk_lab_guide_sheet";
 let categories=[],records=[],dataRev="",lastUpdatedIso=null,dataReady=false,loadError="";
@@ -1288,6 +1329,33 @@ function closeSuccess(){
 document.getElementById("successOk").addEventListener("click",closeSuccess);
 document.getElementById("successPop").addEventListener("mouseenter",()=>{clearTimeout(successTimer);successLeft-=Date.now()-successStart});
 document.getElementById("successPop").addEventListener("mouseleave",()=>{const p=document.getElementById("successPop");if(p.classList.contains("hidden"))return;successStart=Date.now();successTimer=setTimeout(closeSuccess,Math.max(800,successLeft))});
+// pop up กลางจอ เมื่อบันทึกรายการตรวจ (ปิดเองใน 3.5 วินาที หรือกดตกลง / คลิกพื้นหลัง / Esc)
+let savePopTimer=null,savePopLeft=0,savePopStart=0;
+function showSavePop(title,name){
+  clearTimeout(savePopTimer);closeSuccess();
+  const pop=document.getElementById("savePop"),sub=document.getElementById("savePopSub");
+  document.getElementById("savePopTitle").textContent=title;
+  sub.replaceChildren();if(name)sub.append(make("span",name,"savepop-name"));
+  pop.classList.remove("hidden","leaving");
+  const card=pop.querySelector(".savepop-card");
+  [card,pop.querySelector(".savepop-check"),pop.querySelector(".savepop-tick")].forEach(el=>{el.style.animation="none";void el.offsetWidth;el.style.animation=""});
+  const ms=3500,bar=document.getElementById("savePopBar");
+  bar.style.animation="none";void bar.offsetWidth;bar.style.animation="";bar.style.animationDuration=ms+"ms";
+  document.getElementById("savePopOk").focus({preventScroll:true});
+  savePopLeft=ms;savePopStart=Date.now();savePopTimer=setTimeout(closeSavePop,ms);
+}
+function savePopOpen(){const p=document.getElementById("savePop");return !p.classList.contains("hidden")&&!p.classList.contains("leaving")}
+function closeSavePop(){
+  clearTimeout(savePopTimer);
+  const pop=document.getElementById("savePop");
+  if(!savePopOpen())return;
+  pop.classList.add("leaving");
+  setTimeout(()=>{if(pop.classList.contains("leaving"))pop.classList.add("hidden");pop.classList.remove("leaving")},200);
+}
+document.getElementById("savePopOk").addEventListener("click",closeSavePop);
+document.getElementById("savePop").addEventListener("click",e=>{if(e.target.id==="savePop")closeSavePop()});
+document.querySelector(".savepop-card").addEventListener("mouseenter",()=>{clearTimeout(savePopTimer);savePopLeft-=Date.now()-savePopStart});
+document.querySelector(".savepop-card").addEventListener("mouseleave",()=>{if(!savePopOpen())return;savePopStart=Date.now();savePopTimer=setTimeout(closeSavePop,Math.max(800,savePopLeft))});
 function closeDetailModal(){
   document.getElementById("detailPanel").classList.add("hidden");
   document.body.classList.remove("modal-open");
@@ -1780,7 +1848,7 @@ document.getElementById("testForm").addEventListener("submit",async e=>{
   if(i>=0)records[i]=record;else records.push(record);
   if(adminCat!=="__all")adminCat=record.category;
   closeEditModal();resetForm();if(id)adminTab="list";dataChanged();
-  showSuccess(id?"บันทึกการแก้ไขแล้ว":"เพิ่มรายการตรวจแล้ว",record.name);
+  showSavePop(id?"บันทึกการแก้ไขเรียบร้อย":"เพิ่มรายการตรวจเรียบร้อย",record.name);
 });
 let editSnapshot="";
 function openEditModal(){
@@ -1809,6 +1877,7 @@ document.getElementById("editModal").addEventListener("mousedown",e=>{if(e.targe
 // ปุ่ม Esc ปิดทีละชั้น: รูปขยาย → หน้ารายละเอียด/ตัวอย่าง → หน้าต่างแก้ไข → การแจ้งเตือน
 document.addEventListener("keydown",e=>{
   if(e.key!=="Escape"||e.defaultPrevented)return;
+  if(savePopOpen()){e.preventDefault();closeSavePop();return}
   if(!document.getElementById("detailPanel").classList.contains("hidden")){e.preventDefault();requestCloseDetail();return}
   if(!document.getElementById("editModal").classList.contains("hidden")){e.preventDefault();requestCloseEditModal();return}
   closeSuccess();
