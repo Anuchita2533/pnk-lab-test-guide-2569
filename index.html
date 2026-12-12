@@ -166,17 +166,30 @@ th{background:#f6f9f8;color:var(--muted);font-size:12.5px;font-weight:600;letter
 .detail-value{font-size:15.5px;color:var(--ink);white-space:pre-line;word-break:break-word}
 .detail-cat{font-size:12px}
 
-/* ---------- success ---------- */
-.success-backdrop{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(9,32,29,.4);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
-.success-card{width:100%;max-width:340px;text-align:center;padding:30px 24px 24px;background:#fff;border-radius:22px;box-shadow:0 30px 70px rgba(5,30,26,.3);animation:modalPop .26s cubic-bezier(.2,.9,.3,1.2)}
-.success-check{width:72px;height:72px;margin:0 auto 14px;border-radius:50%;background:var(--brand);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px var(--brand-50),0 10px 22px rgba(8,127,112,.3);animation:checkPop .5s .05s cubic-bezier(.2,.9,.3,1.3) both}
-.success-check svg{width:40px;height:40px;fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
-.sc-tick{stroke-dasharray:50;stroke-dashoffset:50;animation:tickDraw .4s .3s ease-out forwards}
-@keyframes checkPop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+/* ---------- success toast (แจ้งผลแบบไม่บังหน้าจอ) ---------- */
+.toast{position:fixed;top:18px;right:18px;z-index:400;width:min(380px,calc(100% - 24px));display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:12px;
+  padding:14px 12px 16px 14px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  box-shadow:0 2px 6px rgba(16,40,36,.06),0 18px 40px rgba(16,40,36,.16);animation:toastIn .32s cubic-bezier(.2,.9,.3,1.15)}
+.toast.leaving{animation:toastOut .22s ease-in forwards}
+@keyframes toastIn{from{opacity:0;transform:translateY(-14px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateY(-10px) scale(.98)}}
+.toast-ico{width:38px;height:38px;border-radius:12px;background:var(--brand-50);border:1px solid var(--brand-100);display:flex;align-items:center;justify-content:center}
+.toast-ico svg{width:22px;height:22px;fill:none;stroke:var(--brand);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.sc-tick{stroke-dasharray:30;stroke-dashoffset:30;animation:tickDraw .35s .18s ease-out forwards}
 @keyframes tickDraw{to{stroke-dashoffset:0}}
-.success-card h3{margin:4px 0 6px;font-size:21px;color:var(--ink)}
-.success-card p{margin:0 0 18px;color:var(--muted);font-size:14.5px;line-height:1.55;word-break:break-word}
-.success-card .btn{min-width:130px}
+.toast-text{min-width:0;padding-top:1px}
+.toast-title{margin:0;font-size:15px;font-weight:700;line-height:1.35;color:var(--ink)}
+.toast-sub{margin:3px 0 0;font-size:13.5px;line-height:1.5;color:var(--ink-2);white-space:pre-line;word-break:break-word}
+.toast-sub:empty{display:none}
+.toast-sub .toast-name{display:inline-block;max-width:100%;margin-top:2px;padding:2px 10px;border-radius:8px;background:#f3f6f5;border:1px solid var(--line);font-weight:600;color:var(--brand-800);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:top}
+.toast-close{width:30px;height:30px;margin:-3px -2px 0 0;border:0;border-radius:9px;background:transparent;color:var(--muted);font-size:14px;cursor:pointer;transition:background .15s,color .15s}
+.toast-close:hover{background:#f0f4f3;color:var(--ink)}
+.toast-close:focus-visible{outline:3px solid var(--brand-200);outline-offset:1px}
+.toast-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--line-2)}
+.toast-bar span{display:block;height:100%;background:linear-gradient(90deg,var(--brand),#2fb59a);transform-origin:left;animation:toastBar linear forwards}
+.toast:hover .toast-bar span{animation-play-state:paused}
+@keyframes toastBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@media(max-width:700px){.toast{top:calc(10px + env(safe-area-inset-top));left:12px;right:12px;width:auto}}
 
 /* ---------- admin ---------- */
 .login-box{max-width:440px;margin:28px auto;padding:26px}
@@ -326,7 +339,7 @@ th{background:#f6f9f8;color:var(--muted);font-size:12.5px;font-weight:600;letter
 
 footer{max-width:1040px;margin:0 auto;text-align:center;color:#87958f;font-size:12.5px;line-height:1.7;padding:22px 18px 30px;border-top:1px solid var(--line)}
 
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.sc-tick{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.sc-tick{stroke-dashoffset:0}.toast-bar{display:none}}
 @media(max-width:700px){
   header{padding:18px 0 20px}
   .header-inner{padding:0 14px}
@@ -667,13 +680,11 @@ footer{max-width:1040px;margin:0 auto;text-align:center;color:#87958f;font-size:
   </div>
 </section>
 </main>
-<div id="successPop" class="success-backdrop hidden" role="alertdialog" aria-modal="true" aria-labelledby="successTitle" aria-describedby="successSub">
-  <div class="success-card">
-    <div class="success-check"><svg viewBox="0 0 52 52" aria-hidden="true"><path class="sc-tick" d="M14 27.5l8.5 8.5L38 18.5"/></svg></div>
-    <h3 id="successTitle">เสร็จสมบูรณ์</h3>
-    <p id="successSub"></p>
-    <button class="btn" id="successOk" type="button">ตกลง</button>
-  </div>
+<div id="successPop" class="toast hidden" role="status" aria-live="polite">
+  <span class="toast-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="sc-tick" d="M5.5 12.5l4.2 4.2L18.5 7.8"/></svg></span>
+  <div class="toast-text"><p class="toast-title" id="successTitle"></p><p class="toast-sub" id="successSub"></p></div>
+  <button class="toast-close" id="successOk" type="button" aria-label="ปิดการแจ้งเตือน">✕</button>
+  <div class="toast-bar" aria-hidden="true"><span id="successBar"></span></div>
 </div>
 <div id="editModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
   <div class="modal-card edit-modal">
@@ -1240,19 +1251,33 @@ document.addEventListener("keydown",e=>{
   else if(e.key==="ArrowLeft"){e.preventDefault();stepViewer(-1)}
   else if(e.key==="ArrowRight"){e.preventDefault();stepViewer(1)}
 },true);
-let successTimer=null;
+let successTimer=null,successLeft=0,successStart=0;
+// แจ้งผลสำเร็จแบบกล่องเล็กมุมจอ ปิดเองอัตโนมัติ (เอาเมาส์ชี้ค้างไว้เพื่อหยุดนับเวลา)
 function showSuccess(text,name){
   clearTimeout(successTimer);
-  document.getElementById("successSub").textContent=name?`${text}\n“${name}”`:text;
-  document.getElementById("successSub").style.whiteSpace="pre-line";
-  const pop=document.getElementById("successPop");
-  pop.classList.remove("hidden");
-  document.getElementById("successOk").focus();
-  successTimer=setTimeout(closeSuccess,(name&&name.length>60)?8000:3000);
+  const pop=document.getElementById("successPop"),sub=document.getElementById("successSub");
+  document.getElementById("successTitle").textContent=text;
+  sub.replaceChildren();
+  const long=!!name&&(name.length>60||name.includes("\n"));
+  if(name)long?sub.append(name):sub.append(make("span",name,"toast-name"));
+  const ms=long?8000:3500;
+  pop.classList.remove("hidden","leaving");
+  // เริ่มอนิเมชันใหม่ทุกครั้ง
+  pop.style.animation="none";void pop.offsetWidth;pop.style.animation="";
+  const bar=document.getElementById("successBar");bar.style.animation="none";void bar.offsetWidth;bar.style.animation="";bar.style.animationDuration=ms+"ms";
+  const tick=pop.querySelector(".sc-tick");tick.style.animation="none";void tick.offsetWidth;tick.style.animation="";
+  successLeft=ms;successStart=Date.now();successTimer=setTimeout(closeSuccess,ms);
 }
-function closeSuccess(){clearTimeout(successTimer);document.getElementById("successPop").classList.add("hidden")}
+function closeSuccess(){
+  clearTimeout(successTimer);
+  const pop=document.getElementById("successPop");
+  if(pop.classList.contains("hidden")||pop.classList.contains("leaving"))return;
+  pop.classList.add("leaving");
+  setTimeout(()=>{if(pop.classList.contains("leaving"))pop.classList.add("hidden");pop.classList.remove("leaving")},220);
+}
 document.getElementById("successOk").addEventListener("click",closeSuccess);
-document.getElementById("successPop").addEventListener("click",e=>{if(e.target.id==="successPop")closeSuccess()});
+document.getElementById("successPop").addEventListener("mouseenter",()=>{clearTimeout(successTimer);successLeft-=Date.now()-successStart});
+document.getElementById("successPop").addEventListener("mouseleave",()=>{const p=document.getElementById("successPop");if(p.classList.contains("hidden"))return;successStart=Date.now();successTimer=setTimeout(closeSuccess,Math.max(800,successLeft))});
 function closeDetailModal(){
   document.getElementById("detailPanel").classList.add("hidden");
   document.body.classList.remove("modal-open");
@@ -1736,7 +1761,7 @@ document.getElementById("testForm").addEventListener("submit",e=>{
   markUpdated();
   if(adminCat!=="__all")adminCat=record.category;
   closeEditModal();resetForm();if(id)adminTab="list";renderAdmin();renderHome();
-  showSuccess(id?"แก้ไขรายการตรวจเรียบร้อยแล้ว":"เพิ่มรายการตรวจเรียบร้อยแล้ว",record.name);
+  showSuccess(id?"บันทึกการแก้ไขแล้ว":"เพิ่มรายการตรวจแล้ว",record.name);
 });
 function openEditModal(){
   document.getElementById("editMount").appendChild(document.getElementById("testForm"));
@@ -1754,7 +1779,7 @@ function closeEditModal(){
 document.getElementById("closeEdit").addEventListener("click",closeEditModal);
 document.getElementById("cancelEdit").addEventListener("click",closeEditModal);
 document.getElementById("editModal").addEventListener("mousedown",e=>{if(e.target.id==="editModal")closeEditModal()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("detailPanel").classList.contains("hidden")&&document.getElementById("successPop").classList.contains("hidden"))closeEditModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("detailPanel").classList.contains("hidden")&&!e.defaultPrevented)closeEditModal()});
 function editRecord(id){
   const r=records.find(x=>x.id===id);if(!r)return;
   populateForm(r);
