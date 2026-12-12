@@ -572,6 +572,14 @@ a.btn{text-decoration:none}
 #detailPanel #detailCategory.pill{background:#fff;border-color:#cfe6df}
 #detailPanel .modal-close{background:rgba(255,255,255,.85);color:#7a5a2a}
 #detailPanel .modal-close:hover{background:#fff;color:var(--brand-800)}
+
+/* pop up บันทึก: โทนส้มพาสเทล */
+.savepop-top{background:radial-gradient(160px 90px at 85% 0%,rgba(255,255,255,.55),transparent 70%),linear-gradient(135deg,#fdeedd 0%,#fbdcbd 55%,#f7caa0 100%)}
+.savepop-top::after{opacity:.5}
+.savepop-card{box-shadow:0 30px 70px rgba(60,40,15,.22),0 8px 20px rgba(60,40,15,.1)}
+.savepop-name{background:#fff5ec;border-color:#f6dcc3;color:#9a5a23}
+.savepop-bar{background:#fbf1e6}
+.savepop-bar span{background:linear-gradient(90deg,#f5b98a,#5fb3a4)}
 </style>
 </head>
 <body data-page="home">
@@ -799,7 +807,7 @@ a.btn{text-decoration:none}
 // =====================================================================
 // ตั้งค่า: วาง URL ของ Web app จาก Google Apps Script (ลงท้ายด้วย /exec)
 // ระหว่างเครื่องหมายคำพูดด้านล่าง ดูวิธีในคู่มือติดตั้ง
-const API_URL = "https://script.google.com/macros/s/AKfycbwRSKe8FBXwJliPzmRzLGqCi845J_u86P2iqYVMWfOgf4fR4DjpcyL2pjS25AQ_NfYD/exec";
+const API_URL = "";
 // =====================================================================
 const TOKEN_KEY="pnk_lab_guide_token",USER_KEY="pnk_lab_guide_user",SHEET_KEY="pnk_lab_guide_sheet";
 let categories=[],records=[],dataRev="",lastUpdatedIso=null,dataReady=false,loadError="";
@@ -1571,9 +1579,9 @@ document.getElementById("catForm").addEventListener("submit",async e=>{
   if(!name)return;
   if(categories.some(c=>c.name.toLowerCase()===name.toLowerCase())){alert("มีหมวดหมู่ชื่อนี้อยู่แล้ว");return}
   const btn=e.target.querySelector('button[type="submit"]');btn.disabled=true;
-  const ok=await setCategories([...categories,{id:"cat-"+Date.now()+"-"+Math.random().toString(36).slice(2,6),name}],"เพิ่มหมวดหมู่แล้ว",name);
+  const ok=await setCategories([...categories,{id:"cat-"+Date.now()+"-"+Math.random().toString(36).slice(2,6),name}]);
   btn.disabled=false;
-  if(ok)input.value="";
+  if(ok){input.value="";showSavePop("เพิ่มหมวดหมู่เรียบร้อย",name)}
 });
 
 let pendingFiles={};
@@ -1966,7 +1974,7 @@ document.getElementById("secForm").addEventListener("submit",async e=>{
   btn.disabled=false;
   if(ok){
     input.value="";document.querySelectorAll("#secTypes input").forEach(c=>c.checked=c.value==="text");
-    showSuccess("เพิ่มหัวข้อแล้ว",label);
+    showSavePop("เพิ่มหัวข้อเรียบร้อย",label);
   }
 });
 async function deleteRecord(id){
