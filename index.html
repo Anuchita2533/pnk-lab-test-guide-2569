@@ -580,6 +580,20 @@ a.btn{text-decoration:none}
 .savepop-name{background:#fff5ec;border-color:#f6dcc3;color:#9a5a23}
 .savepop-bar{background:#fbf1e6}
 .savepop-bar span{background:linear-gradient(90deg,#f5b98a,#5fb3a4)}
+
+/* ป้าย "รวมทั้งหมด" ต่อท้ายหัวข้อบรรทัดเดียวกัน: มือถือย่อเป็น "13,823 รายการ" ให้พอดีจอ */
+@media(max-width:700px){
+  .section-label{flex-wrap:nowrap;justify-content:space-between;gap:8px}
+  .sl-title{font-size:17px;min-width:0;flex:0 1 auto}
+  .sl-total{flex:none;font-size:12px;padding:4px 10px}
+  .sl-total b{font-size:14px}
+  .sl-total .sl-tw{display:none}
+}
+.sl-total{gap:0}.sl-total b{margin:0 5px}
+@media(max-width:700px){.sl-total b{margin-left:0}}
+/* ชื่อย่อต่อท้ายชื่อการทดสอบในหน้ารายละเอียด */
+.dv-name{font-weight:600}
+.dv-short{margin-left:6px;font-weight:600;color:var(--ink-2);white-space:nowrap}
 </style>
 </head>
 <body data-page="home">
@@ -807,7 +821,7 @@ a.btn{text-decoration:none}
 // =====================================================================
 // ตั้งค่า: วาง URL ของ Web app จาก Google Apps Script (ลงท้ายด้วย /exec)
 // ระหว่างเครื่องหมายคำพูดด้านล่าง ดูวิธีในคู่มือติดตั้ง
-const API_URL = "https://script.google.com/macros/s/AKfycbzYxckgNMmEbhjgTtyNvTJB5_Fb4_utaWaMxrhD6UzfuMVNFtqQ6gUcVbcDZvZrECY3/exec";
+const API_URL = "";
 // =====================================================================
 const TOKEN_KEY="pnk_lab_guide_token",USER_KEY="pnk_lab_guide_user",SHEET_KEY="pnk_lab_guide_sheet";
 let categories=[],records=[],dataRev="",lastUpdatedIso=null,dataReady=false,loadError="";
@@ -848,10 +862,20 @@ const cacheDB={
 function saveCache(){cacheDB.set("data",{rev:dataRev,lastUpdated:lastUpdatedIso,categories,sections,records})}
 
 // ---------- เชื่อมต่อ Google Sheet ผ่าน Apps Script ----------
-const apiReady=()=>/^https:\/\//.test(API_URL);
+// ทำความสะอาด URL: ตัดช่องว่าง/ขึ้นบรรทัด/เครื่องหมายคำพูดที่ติดมาตอนคัดลอก
+const API=String(API_URL||"").replace(/[\s\u200b\u00a0]+/g,"").replace(/^["'\u201c\u201d\u2018\u2019<]+|["'\u201c\u201d\u2018\u2019>]+$/g,"");
+const apiReady=()=>/^https:\/\/script\.google(usercontent)?\.com\/.+\/exec(\?.*)?$/.test(API);
+// ข้อความอธิบายเมื่อยังเชื่อมต่อไม่ได้ (บอกสาเหตุให้ชัด)
+function apiProblem(){
+  if(apiReady())return "";
+  if(!API)return "ยังไม่ได้เชื่อมต่อ Google Sheet: ค่า API_URL ในไฟล์ที่เปิดอยู่นี้ยังว่าง ถ้าใส่แล้ว แสดงว่าหน้าเว็บยังเป็นไฟล์เก่า (รอ 1–2 นาทีหลังอัปโหลด GitHub แล้วรีเฟรชแบบล้างแคช) หรือแก้ไฟล์ผิดตัว";
+  if(/\/dev(\?.*)?$/.test(API))return "API_URL เป็นลิงก์ทดสอบ (/dev) ซึ่งใช้ได้เฉพาะเจ้าของสคริปต์ กรุณาใช้ลิงก์ Web app ที่ลงท้ายด้วย /exec (Deploy → Manage deployments)";
+  if(!/^https:\/\/script\.google/.test(API))return "API_URL ไม่ใช่ลิงก์ของ Google Apps Script (ต้องขึ้นต้นด้วย https://script.google.com/macros/s/...) ค่าที่อ่านได้: "+API.slice(0,80);
+  return "API_URL ต้องลงท้ายด้วย /exec ค่าที่อ่านได้: "+API.slice(0,80)+(API.length>80?"…":"");
+}
 function apiError(j){const e=new Error(j.error||"เกิดข้อผิดพลาด");e.code=j.code||"";return e}
 async function apiGet(params){
-  const u=new URL(API_URL);
+  const u=new URL(API);
   Object.entries(params||{}).forEach(([k,v])=>u.searchParams.set(k,v));
   const res=await fetch(u.href,{cache:"no-store"});
   if(!res.ok)throw new Error("เซิร์ฟเวอร์ตอบกลับผิดพลาด ("+res.status+")");
@@ -861,7 +885,7 @@ async function apiPost(action,payload,withToken=true){
   const body={...(payload||{}),action};
   if(withToken)body.token=getToken();
   // ส่งเป็น text/plain เพื่อไม่ให้เบราว์เซอร์ต้องถามสิทธิ์ข้ามโดเมนก่อน (Apps Script รองรับแบบนี้)
-  const res=await fetch(API_URL,{method:"POST",body:JSON.stringify(body)});
+  const res=await fetch(API,{method:"POST",body:JSON.stringify(body)});
   if(!res.ok)throw new Error("เซิร์ฟเวอร์ตอบกลับผิดพลาด ("+res.status+")");
   const j=await res.json();if(!j.ok)throw apiError(j);return j;
 }
@@ -1031,7 +1055,7 @@ function renderAdminGate(){
     renderAdmin();return;
   }
   const msg=document.getElementById("loginMsg");
-  msg.textContent=apiReady()?"":"ยังไม่ได้เชื่อมต่อ Google Sheet: กรุณาใส่ URL ของ Web app ในตัวแปร API_URL ของไฟล์ index.html";
+  msg.textContent=apiProblem();
 }
 document.getElementById("loginForm").addEventListener("submit",async e=>{
   e.preventDefault();
@@ -1147,7 +1171,7 @@ function renderHome(){
 function statusBox(){
   const box=make("div",undefined,"empty status-box");
   if(!apiReady()){
-    box.append(make("strong","ยังไม่ได้เชื่อมต่อฐานข้อมูล"),make("span","ผู้ดูแลต้องใส่ URL ของ Google Apps Script ในตัวแปร API_URL ของไฟล์ index.html"));
+    box.append(make("strong","ยังไม่ได้เชื่อมต่อฐานข้อมูล"),make("span",apiProblem()));
   }else if(loadError){
     box.append(make("strong","โหลดข้อมูลไม่สำเร็จ"),make("span",loadError));
     const b=make("button","ลองใหม่","btn");b.type="button";
@@ -1172,7 +1196,7 @@ function adminMatches(r,q){
 function renderCategories(){
   const box=document.getElementById("categoryList");box.replaceChildren();
   const tot=document.getElementById("homeTotal");tot.replaceChildren();
-  tot.append("รวมทั้งหมด ",make("b",records.length.toLocaleString("th-TH"))," รายการตรวจ");
+  tot.append(make("span","รวมทั้งหมด","sl-tw"),make("b",records.length.toLocaleString("th-TH")),make("span","รายการ"),make("span","ตรวจ","sl-tw"));
   tot.title=`${records.length} รายการตรวจ ใน ${categories.length} ห้องปฏิบัติการ`;
   const counts={};records.forEach(r=>{counts[r.category]=(counts[r.category]||0)+1});
   sortedCategories().forEach(c=>{
@@ -1258,7 +1282,7 @@ function renderDetail(r,preview){
     const row=make("div",undefined,"detail-row"),box=make("div",undefined,"detail-value");
     row.append(make("strong",sec.label),box);
     if(sec.kind==="name"){
-      box.textContent=[r.name,r.short&&`(${r.short})`].filter(Boolean).join("\n");
+      box.append(make("span",r.name||"-","dv-name"));if(r.short)box.append(make("span",`(${r.short})`,"dv-short"));
     }else{
       const all=(r.vals&&Array.isArray(r.vals[sec.id]))?r.vals[sec.id]:[];
       const texts=textVals(r,sec.id),links=all.filter(isLinkItem),legacy=all.filter(isLegacyFile),imgs=all.filter(isImageItem);
