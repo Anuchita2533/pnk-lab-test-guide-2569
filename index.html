@@ -551,7 +551,9 @@ a.btn{text-decoration:none}
 @media(prefers-reduced-motion:reduce){.savepop,.savepop-card,.savepop-check,.savepop-tick{animation:none!important}.savepop-tick{stroke-dashoffset:0}.savepop-bar{display:none}}
 
 /* ---------- หน้ารายละเอียดรายการตรวจ: ป้ายหมวดด้านบนสีทองอำพัน ---------- */
-#detailCategory.pill{background:linear-gradient(135deg,#d9841c,#b05d08);border:0;color:#fff;font-size:12.5px;font-weight:700;padding:4px 13px;box-shadow:0 3px 10px rgba(217,131,42,.3);text-shadow:0 1px 1px rgba(120,60,0,.25)}
+#detailCategory.pill{background:var(--brand-50);border:1px solid var(--brand-100);color:var(--brand-700);font-size:12px;font-weight:600;padding:2px 10px;box-shadow:none;text-shadow:none}
+#detailPanel .modal-head h2{margin:8px 0 0;font-size:28px;font-weight:700;line-height:1.25;color:var(--brand-900);letter-spacing:-.01em;word-break:break-word}
+@media(max-width:700px){#detailPanel .modal-head h2{font-size:24px}}
 
 /* ตัวเลขจำนวนรายการในการ์ดหมวด: ย่อขนาดอัตโนมัติเมื่อเป็นหลักพัน/หมื่น */
 .cat-count-tile{width:64px;padding:0 4px}
@@ -561,73 +563,8 @@ a.btn{text-decoration:none}
 .cat-count-tile[data-len="6"] .cat-count-n,.cat-count-tile[data-len="7"] .cat-count-n{font-size:12.5px}
 @media(max-width:700px){.category-card{gap:14px;padding:14px 16px}}
 
-/* ======== หน้าต่างรายละเอียดรายการตรวจ: การ์ดพาสเทล อ่านง่ายบนมือถือ ======== */
-#detailPanel .modal-card{max-width:720px;background:#f6f8f8;border-radius:24px}
-#detailPanel .modal-head{align-items:flex-start;padding:22px 22px 18px;border-bottom:0;
-  background:radial-gradient(260px 140px at 95% -10%,rgba(255,255,255,.75),transparent 70%),linear-gradient(135deg,#dcf3ea 0%,#e4eefb 55%,#efe8fa 100%)}
-#detailPanel .modal-head::before{content:none}
-#detailPanel .dh-text{min-width:0}
-#detailPanel .modal-head h2{margin:10px 0 0;font-size:22px;line-height:1.3;color:#173a35;word-break:break-word}
-.dh-short{display:inline-block;margin-top:8px;padding:3px 12px;border-radius:999px;background:rgba(255,255,255,.8);border:1px solid rgba(11,82,73,.15);color:var(--brand-800);font-size:13.5px;font-weight:700;letter-spacing:.02em}
-#detailPanel .modal-close{background:rgba(255,255,255,.85);box-shadow:0 2px 8px rgba(30,60,55,.12)}
-#detailContent.modal-body{padding:14px 16px 22px;background:#f6f8f8;display:flex;flex-direction:column;gap:10px}
-#detailContent .detail-row{display:block;padding:13px 15px 14px;border:1px solid var(--t-b);border-left:4px solid var(--t-a);border-radius:14px;background:var(--t-bg);line-height:1.65}
-#detailContent .detail-row strong{display:block;margin:0 0 4px;font-size:13.5px;font-weight:700;color:var(--brand-800);padding:0;letter-spacing:.01em}
-#detailContent .detail-value{font-size:15.5px;color:#1c2b29}
-#detailContent .tone-0{--t-bg:#eef9f4;--t-b:#d3eee2;--t-a:#5cbf9b}
-#detailContent .tone-1{--t-bg:#eef5fe;--t-b:#d4e3f7;--t-a:#6c9be0}
-#detailContent .tone-2{--t-bg:#f4f0fd;--t-b:#e0d7f5;--t-a:#9a85d9}
-#detailContent .tone-3{--t-bg:#fef3ec;--t-b:#f6dccb;--t-a:#ec9a68}
-#detailContent .tone-4{--t-bg:#fefaea;--t-b:#f1e6b8;--t-a:#d6b23e}
-#detailContent .tone-5{--t-bg:#fdf0f4;--t-b:#f3d5de;--t-a:#e07f9b}
-#detailContent .detail-row.is-empty{display:none;--t-bg:#fff;--t-b:var(--line);--t-a:#d5dddb;padding:9px 15px}
-#detailContent.show-empty .detail-row.is-empty{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-#detailContent .detail-row.is-empty strong{margin:0;color:var(--muted);font-weight:600}
-#detailContent .detail-row.is-empty .detail-value{font-size:13px;color:#9aa7a4;white-space:nowrap}
-.dv-text{white-space:pre-line}
-.dv-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
-.dv-list li{position:relative;padding-left:18px;white-space:pre-line}
-.dv-list li::before{content:"";position:absolute;left:3px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--t-a,var(--brand))}
-.dv-links{display:flex;flex-direction:column;gap:8px}
-.dv-text+.dv-links,.dv-list+.dv-links,.dv-text+.img-grid,.dv-list+.img-grid,.dv-links+.img-grid{margin-top:10px}
-.dv-link{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;background:#fff;border:1px solid var(--t-b,var(--line));color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;transition:box-shadow .15s,transform .15s}
-.dv-link:hover{box-shadow:0 4px 12px rgba(30,60,55,.1)}
-.dv-link:active{transform:scale(.99)}
-.dv-link-ico{flex:none;width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:#eaf2fd}
-.dv-link-ico svg{width:17px;height:17px;fill:none;stroke:#2f5fa8;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.dv-link-t{flex:1;min-width:0;word-break:break-word;line-height:1.4}
-.dv-link-go{flex:none;font-size:13px;color:var(--brand-700);font-weight:600}
-#detailContent .img-thumb{background:#fff;border-color:var(--t-b,var(--line))}
-.dv-toggle{align-self:center;margin-top:4px;border:1px dashed #c9d4d1;background:#fff;color:var(--ink-2);border-radius:999px;padding:8px 16px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
-.dv-toggle:hover{border-color:var(--brand-200);color:var(--brand-800)}
-@media(max-width:700px){
-  #detailPanel.modal-backdrop{padding:0;align-items:flex-end}
-  #detailPanel .modal-card{max-height:94dvh;border-radius:24px 24px 0 0;animation:sheetUp .28s cubic-bezier(.2,.9,.3,1)}
-  @keyframes sheetUp{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
-  #detailPanel .modal-head{padding:26px 18px 16px}
-  #detailPanel .modal-head::after{content:"";position:absolute;top:9px;left:50%;width:42px;height:5px;margin-left:-21px;border-radius:3px;background:rgba(23,58,53,.18)}
-  #detailPanel .modal-head h2{font-size:21px}
-  #detailContent.modal-body{padding:12px 12px calc(20px + env(safe-area-inset-bottom));gap:9px}
-  #detailContent .detail-row{padding:12px 14px 13px}
-  #detailContent .detail-value{font-size:16px}
-}
 .modal-close:focus{outline:none}.modal-close:focus-visible{outline:3px solid var(--brand-200);outline-offset:2px}
 
-/* ---- หน้าต่างรายละเอียด: โทนเรียบ ทางการ ตามธีมเขียวเดิม (ป้ายหมวดยังเป็นสีส้มทอง) ---- */
-#detailPanel .modal-card{background:#f3f6f5}
-#detailPanel .modal-head{background:#fff;border-bottom:1px solid var(--line)}
-#detailPanel .modal-head::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--brand),#2fb59a)}
-#detailPanel .modal-head h2{color:var(--ink)}
-.dh-short{background:var(--brand-50);border-color:var(--brand-100)}
-#detailPanel .modal-close{background:#f0f4f3;box-shadow:none}
-#detailContent.modal-body{background:#f3f6f5}
-#detailContent .tone-0,#detailContent .tone-1,#detailContent .tone-2,#detailContent .tone-3,#detailContent .tone-4,#detailContent .tone-5{--t-bg:#fff;--t-b:#e2e8e6;--t-a:var(--brand)}
-#detailContent .detail-row{box-shadow:0 1px 2px rgba(16,40,36,.04)}
-.dv-list li::before{background:#5fb3a4}
-.dv-link{background:#f9fbfa}
-.dv-link-ico{background:var(--brand-50)}
-.dv-link-ico svg{stroke:var(--brand-700)}
-@media(max-width:700px){#detailPanel .modal-head{padding-top:26px}#detailPanel .modal-head::before{border-radius:24px 24px 0 0}}
 </style>
 </head>
 <body data-page="home">
@@ -833,7 +770,7 @@ a.btn{text-decoration:none}
 <div id="detailPanel" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
   <div class="modal-card">
     <div class="modal-head">
-      <div class="dh-text"><span id="detailCategory" class="pill detail-cat"></span><h2 id="detailTitle"></h2><span id="detailShort" class="dh-short hidden"></span></div>
+      <div><span id="detailCategory" class="pill detail-cat"></span><h2 id="detailTitle"></h2></div>
       <button class="modal-close" id="closeDetail" type="button" aria-label="ปิดหน้าต่างรายละเอียด">✕</button>
     </div>
     <div id="detailContent" class="modal-body"></div>
@@ -855,7 +792,7 @@ a.btn{text-decoration:none}
 // =====================================================================
 // ตั้งค่า: วาง URL ของ Web app จาก Google Apps Script (ลงท้ายด้วย /exec)
 // ระหว่างเครื่องหมายคำพูดด้านล่าง ดูวิธีในคู่มือติดตั้ง
-const API_URL = "https://script.google.com/macros/s/AKfycbzli-vw7Z0MTvg_n5M61ylkLLPW1G12PDBqfmXdaEoc_tShZQLvnPtOe808qqkwMxed/exec";
+const API_URL = "";
 // =====================================================================
 const TOKEN_KEY="pnk_lab_guide_token",USER_KEY="pnk_lab_guide_user",SHEET_KEY="pnk_lab_guide_sheet";
 let categories=[],records=[],dataRev="",lastUpdatedIso=null,dataReady=false,loadError="";
@@ -1301,53 +1238,40 @@ function renderDetail(r,preview){
   const panel=document.getElementById("detailPanel"),content=document.getElementById("detailContent");
   document.getElementById("detailTitle").textContent=r.name||"(ยังไม่ได้ใส่ชื่อ)";
   document.getElementById("detailCategory").textContent=(preview?"ตัวอย่างก่อนบันทึก · ":"")+(r.category?categoryName(r.category):"ยังไม่ได้เลือกหมวด");
-  const shortEl=document.getElementById("detailShort");
-  shortEl.textContent="";shortEl.classList.add("hidden"); // ไม่แสดงชื่อย่อที่หัวหน้าต่าง
   content.replaceChildren();
-  // แต่ละหัวข้อเป็นการ์ดสีพาสเทลวนสี หัวข้อที่ไม่มีข้อมูลซ่อนไว้ (กดแสดงได้)
-  let tone=0,empty=0;
   sections.forEach(sec=>{
-    if(sec.kind==="name")return; // ชื่อการทดสอบแสดงที่หัวหน้าต่างแล้ว
-    const row=make("section",undefined,"detail-row"),box=make("div",undefined,"detail-value");
-    const lab=make("strong",sec.label);
-    row.append(lab,box);
-    const all=(r.vals&&Array.isArray(r.vals[sec.id]))?r.vals[sec.id]:[];
-    const texts=textVals(r,sec.id),links=all.filter(isLinkItem),legacy=all.filter(isLegacyFile),imgs=all.filter(isImageItem);
-    const has=texts.length||links.length||legacy.length||imgs.length;
-    if(!has){row.classList.add("is-empty");box.textContent="ไม่มีข้อมูล";empty++;content.append(row);return}
-    row.classList.add("tone-"+(tone++%6));
-    if(texts.length===1)box.append(make("div",texts[0],"dv-text"));
-    else if(texts.length>1){const ul=make("ul",undefined,"dv-list");texts.forEach(t=>ul.append(make("li",t)));box.append(ul)}
-    if(links.length||legacy.length){
-      const lw=make("div",undefined,"dv-links");
-      links.forEach((f,fi)=>{
-        const u=validDriveUrl(f.url);
-        if(u){
-          const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener noreferrer";a.className="dv-link";a.title="เปิดลิงก์ Google Drive";
-          const ic=make("span",undefined,"dv-link-ico");ic.innerHTML=ATTACH_ICONS.link;
-          a.append(ic,make("span",linkLabel(f,fi),"dv-link-t"),make("span","เปิด ›","dv-link-go"));lw.append(a);
-        }else lw.append(make("span",`🔗 ${linkLabel(f,fi)} (ลิงก์ไม่ถูกต้อง)`,"muted"));
-      });
-      legacy.forEach(f=>{
-        const item=make("div",undefined,"file-item");
-        const link=make("button",`📎 ${f.name}`,"file-link");link.type="button";link.addEventListener("click",()=>openFile(f));
-        const dl=make("button","ดาวน์โหลด","btn secondary small");dl.type="button";dl.addEventListener("click",()=>downloadFile(f));
-        item.append(link,make("span",fmtSize(f.size||0),"muted"),dl);lw.append(item);
-      });
-      box.append(lw);
+    const row=make("div",undefined,"detail-row"),box=make("div",undefined,"detail-value");
+    row.append(make("strong",sec.label),box);
+    if(sec.kind==="name"){
+      box.textContent=[r.name,r.short&&`(${r.short})`].filter(Boolean).join("\n");
+    }else{
+      const all=(r.vals&&Array.isArray(r.vals[sec.id]))?r.vals[sec.id]:[];
+      const texts=textVals(r,sec.id),links=all.filter(isLinkItem),legacy=all.filter(isLegacyFile),imgs=all.filter(isImageItem);
+      if(!texts.length&&!links.length&&!legacy.length&&!imgs.length)box.textContent="-";
+      if(texts.length)box.append(make("div",texts.length===1?texts[0]:texts.map(x=>"• "+x).join("\n"),"dv-text"));
+      if(links.length||legacy.length){
+        const lw=make("div",undefined,"dv-links");
+        links.forEach((f,fi)=>{
+          const item=make("div",undefined,"file-item"),u=validDriveUrl(f.url);
+          if(u){const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener noreferrer";a.className="file-link";a.textContent=`🔗 ${linkLabel(f,fi)}`;a.title="เปิดลิงก์ Google Drive";item.append(a)}
+          else item.append(make("span",`🔗 ${linkLabel(f,fi)} (ลิงก์ไม่ถูกต้อง)`,"muted"));
+          lw.append(item);
+        });
+        legacy.forEach(f=>{
+          const item=make("div",undefined,"file-item");
+          const link=make("button",`📎 ${f.name}`,"file-link");link.type="button";link.addEventListener("click",()=>openFile(f));
+          const dl=make("button","ดาวน์โหลด","btn secondary small");dl.type="button";dl.addEventListener("click",()=>downloadFile(f));
+          item.append(link,make("span",fmtSize(f.size||0),"muted"),dl);lw.append(item);
+        });
+        box.append(lw);
+      }
+      if(imgs.length)box.append(imageGrid(imgs));
     }
-    if(imgs.length)box.append(imageGrid(imgs));
     content.append(row);
   });
-  content.classList.toggle("show-empty",!!preview);
-  if(empty&&!preview){
-    const t=make("button",`แสดงหัวข้อที่ไม่มีข้อมูล (${empty})`,"dv-toggle");t.type="button";
-    t.addEventListener("click",()=>{const on=content.classList.toggle("show-empty");t.textContent=on?"ซ่อนหัวข้อที่ไม่มีข้อมูล":`แสดงหัวข้อที่ไม่มีข้อมูล (${empty})`});
-    content.append(t);
-  }
   panel.classList.remove("hidden");document.body.classList.add("modal-open");
   content.scrollTop=0;panel.querySelector(".modal-body").scrollTop=0;
-  document.getElementById("closeDetail").focus({preventScroll:true});
+  document.getElementById("closeDetail").focus();
 }
 // กริดรูปย่อ คลิกเพื่อเปิดดูรูปเต็มในหน้าต่าง pop up
 function imageGrid(imgs,onDelete){
