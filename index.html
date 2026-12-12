@@ -166,17 +166,30 @@ th{background:#f6f9f8;color:var(--muted);font-size:12.5px;font-weight:600;letter
 .detail-value{font-size:15.5px;color:var(--ink);white-space:pre-line;word-break:break-word}
 .detail-cat{font-size:12px}
 
-/* ---------- success ---------- */
-.success-backdrop{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(9,32,29,.4);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
-.success-card{width:100%;max-width:340px;text-align:center;padding:30px 24px 24px;background:#fff;border-radius:22px;box-shadow:0 30px 70px rgba(5,30,26,.3);animation:modalPop .26s cubic-bezier(.2,.9,.3,1.2)}
-.success-check{width:72px;height:72px;margin:0 auto 14px;border-radius:50%;background:var(--brand);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px var(--brand-50),0 10px 22px rgba(8,127,112,.3);animation:checkPop .5s .05s cubic-bezier(.2,.9,.3,1.3) both}
-.success-check svg{width:40px;height:40px;fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
-.sc-tick{stroke-dasharray:50;stroke-dashoffset:50;animation:tickDraw .4s .3s ease-out forwards}
-@keyframes checkPop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+/* ---------- success toast (แจ้งผลแบบไม่บังหน้าจอ) ---------- */
+.toast{position:fixed;top:18px;right:18px;z-index:400;width:min(380px,calc(100% - 24px));display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:12px;
+  padding:14px 12px 16px 14px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  box-shadow:0 2px 6px rgba(16,40,36,.06),0 18px 40px rgba(16,40,36,.16);animation:toastIn .32s cubic-bezier(.2,.9,.3,1.15)}
+.toast.leaving{animation:toastOut .22s ease-in forwards}
+@keyframes toastIn{from{opacity:0;transform:translateY(-14px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateY(-10px) scale(.98)}}
+.toast-ico{width:38px;height:38px;border-radius:12px;background:var(--brand-50);border:1px solid var(--brand-100);display:flex;align-items:center;justify-content:center}
+.toast-ico svg{width:22px;height:22px;fill:none;stroke:var(--brand);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.sc-tick{stroke-dasharray:30;stroke-dashoffset:30;animation:tickDraw .35s .18s ease-out forwards}
 @keyframes tickDraw{to{stroke-dashoffset:0}}
-.success-card h3{margin:4px 0 6px;font-size:21px;color:var(--ink)}
-.success-card p{margin:0 0 18px;color:var(--muted);font-size:14.5px;line-height:1.55;word-break:break-word}
-.success-card .btn{min-width:130px}
+.toast-text{min-width:0;padding-top:1px}
+.toast-title{margin:0;font-size:15px;font-weight:700;line-height:1.35;color:var(--ink)}
+.toast-sub{margin:3px 0 0;font-size:13.5px;line-height:1.5;color:var(--ink-2);white-space:pre-line;word-break:break-word}
+.toast-sub:empty{display:none}
+.toast-sub .toast-name{display:inline-block;max-width:100%;margin-top:2px;padding:2px 10px;border-radius:8px;background:#f3f6f5;border:1px solid var(--line);font-weight:600;color:var(--brand-800);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:top}
+.toast-close{width:30px;height:30px;margin:-3px -2px 0 0;border:0;border-radius:9px;background:transparent;color:var(--muted);font-size:14px;cursor:pointer;transition:background .15s,color .15s}
+.toast-close:hover{background:#f0f4f3;color:var(--ink)}
+.toast-close:focus-visible{outline:3px solid var(--brand-200);outline-offset:1px}
+.toast-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--line-2)}
+.toast-bar span{display:block;height:100%;background:linear-gradient(90deg,var(--brand),#2fb59a);transform-origin:left;animation:toastBar linear forwards}
+.toast:hover .toast-bar span{animation-play-state:paused}
+@keyframes toastBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@media(max-width:700px){.toast{top:calc(10px + env(safe-area-inset-top));left:12px;right:12px;width:auto}}
 
 /* ---------- admin ---------- */
 .login-box{max-width:440px;margin:28px auto;padding:26px}
@@ -326,7 +339,7 @@ th{background:#f6f9f8;color:var(--muted);font-size:12.5px;font-weight:600;letter
 
 footer{max-width:1040px;margin:0 auto;text-align:center;color:#87958f;font-size:12.5px;line-height:1.7;padding:22px 18px 30px;border-top:1px solid var(--line)}
 
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.sc-tick{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.sc-tick{stroke-dashoffset:0}.toast-bar{display:none}}
 @media(max-width:700px){
   header{padding:18px 0 20px}
   .header-inner{padding:0 14px}
@@ -490,6 +503,23 @@ footer{max-width:1040px;margin:0 auto;text-align:center;color:#87958f;font-size:
   body:has(#adminNavBtn:not(.hidden)) footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   body:has(#adminNavBtn:not(.hidden)) .edit-body .form-actions{bottom:0}
 }
+/* iPhone ไม่ซูมหน้าเองเมื่อแตะช่องกรอก (ต้อง 16px ขึ้นไป) */
+@media(max-width:700px){#admin input:not([type=checkbox]),#admin select,#admin textarea,.edit-body input:not([type=checkbox]),.edit-body textarea{font-size:16px}}
+/* ผู้ใช้ทั่วไป (ไม่มีเมนูผู้ดูแล) ไม่ต้องแสดงแถบเมนูด้านล่างบนมือถือ */
+nav:has(#adminNavBtn.hidden){display:none}
+/* สถานะกำลังโหลด / กำลังบันทึก */
+.spinner{flex:none;width:18px;height:18px;border-radius:50%;border:2.5px solid var(--brand-100);border-top-color:var(--brand);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.busy{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:450;display:flex;align-items:center;gap:10px;padding:10px 18px 10px 14px;background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:0 12px 30px rgba(16,40,36,.18);font-size:14px;font-weight:600;color:var(--brand-800)}
+.busy::before{content:"";position:fixed;inset:-100vh -100vw;z-index:-1;cursor:progress}
+@media(max-width:700px){body:has(#adminNavBtn:not(.hidden)) .busy{bottom:calc(92px + env(safe-area-inset-bottom))}}
+.status-box{display:flex;flex-direction:column;align-items:center;gap:8px;line-height:1.6}
+.status-box strong{color:var(--ink);font-size:16px}
+.status-box.loading{flex-direction:row;justify-content:center;gap:12px}
+.status-box .btn{margin-top:6px}
+.more-btn{grid-column:1/-1;justify-self:center;margin-top:6px}
+a.btn{text-decoration:none}
+@media(prefers-reduced-motion:reduce){.spinner{animation:spin 1.6s linear infinite!important}}
 @media(max-width:360px){.nav-btn{font-size:13.5px;gap:6px;padding:11px 6px}.nav-ico{width:19px;height:19px}}
 </style>
 </head>
@@ -553,13 +583,11 @@ footer{max-width:1040px;margin:0 auto;text-align:center;color:#87958f;font-size:
   <h2>จัดการรายการตรวจ</h2>
   <div id="loginBox" class="panel login-box">
     <h3 id="loginTitle">เข้าสู่ระบบผู้ดูแล</h3>
-    <p class="muted" id="loginHint" style="margin-top:0">กรุณาใส่ Username และ Password เพื่อเข้าจัดการรายการตรวจ</p>
+    <p class="muted" id="loginHint" style="margin-top:0">กรุณาใส่ Username และ Password ของผู้ดูแล (ตั้งไว้ตอนติดตั้ง Google Apps Script)</p>
     <form id="loginForm" autocomplete="on">
       <div class="field"><label for="loginUser">Username</label><input id="loginUser" required maxlength="40" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></div>
       <div class="field"><label for="loginPass">Password</label><input id="loginPass" type="password" required autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false"></div>
-      <div class="field hidden" id="loginPass2Wrap"><label for="loginPass2">ยืนยัน Password</label><input id="loginPass2" type="password" autocomplete="new-password"></div>
       <div id="loginMsg" class="login-msg" role="alert"></div>
-      <div id="storageWarn" class="notice hidden" style="margin:0 0 10px"><strong>เบราว์เซอร์นี้ไม่อนุญาตให้เก็บข้อมูล</strong> (มักเกิดเมื่อเปิดจากพรีวิวในแอป หรือโหมดส่วนตัว) ล็อกอินและดูตัวอย่างได้ แต่ข้อมูลที่เพิ่ม/แก้ไขจะไม่ถูกบันทึก ควรเปิดไฟล์ด้วย Chrome หรือ Safari โดยตรง</div>
       <button class="btn" type="submit" id="loginBtn">เข้าสู่ระบบ</button>
     </form>
   </div>
@@ -568,9 +596,8 @@ footer{max-width:1040px;margin:0 auto;text-align:center;color:#87958f;font-size:
     <span class="muted">👤 ผู้ดูแลระบบ: <strong id="adminUserLabel"></strong></span>
     <button class="btn danger small" id="logoutBtn" type="button">ออกจากระบบ</button>
   </div>
-  <div id="storageWarn2" class="notice hidden"><strong>เบราว์เซอร์นี้ไม่อนุญาตให้เก็บข้อมูล</strong> ข้อมูลที่เพิ่ม/แก้ไขจะไม่ถูกบันทึกถาวร ควรเปิดไฟล์ด้วย Chrome หรือ Safari โดยตรง</div>
-  <details class="info-note"><summary>ข้อควรทราบเกี่ยวกับการเก็บข้อมูลและระบบล็อกอิน</summary>
-    <p>ข้อมูลถูกบันทึกในเบราว์เซอร์ของเครื่องนี้ด้วย localStorage ยังไม่ซิงก์กับเครื่องอื่น ระบบ Username / Password นี้ทำงานในเบราว์เซอร์เท่านั้น ช่วยป้องกันการแก้ไขโดยไม่ตั้งใจหรือโดยผู้ใช้ทั่วไป แต่ไม่ใช่การรักษาความปลอดภัยระดับเซิร์ฟเวอร์ จึงไม่ควรเก็บข้อมูลลับในระบบนี้</p>
+  <details class="info-note"><summary>ข้อมูลเก็บที่ไหน และระบบล็อกอินทำงานอย่างไร</summary>
+    <p>ข้อมูลทั้งหมดเก็บใน Google Sheet และรูปภาพเก็บใน Google Drive ของบัญชีที่ติดตั้งระบบ บันทึกแล้วทุกเครื่องเห็นภายในประมาณ 1 นาที (หรือเมื่อรีเฟรชหน้า) Username / Password ตรวจที่เซิร์ฟเวอร์ของ Google ใช้ได้กับทุกเครื่อง การเข้าสู่ระบบหมดอายุเมื่อปิดแท็บ หรือไม่ได้ใช้งาน 6 ชั่วโมง</p>
   </details>
   <div class="admin-tabs" role="tablist" aria-label="เมนูจัดการ">
     <button type="button" class="atab" data-go="cat" role="tab"><span class="atab-t">หมวดหมู่</span><span class="atab-c" id="cntCat"></span></button>
@@ -629,22 +656,27 @@ footer{max-width:1040px;margin:0 auto;text-align:center;color:#87958f;font-size:
         <thead><tr><th>ชื่อรายการ</th><th>หมวดหมู่</th><th>จัดการ</th></tr></thead>
         <tbody id="adminTable"></tbody>
       </table></div>
+      <div style="text-align:center;margin-top:10px"><button class="btn secondary hidden" id="adminMore" type="button"></button></div>
       <div id="adminEmpty" class="empty hidden">ไม่พบรายการตรวจ</div>
     </div>
     <div id="adminPick" class="empty">กรุณาเลือกหมวดหมู่เพื่อแสดงรายการตรวจ</div>
   </div>
   <div class="panel tab-panel" data-tab="backup">
     <h3>สำรอง / นำเข้าข้อมูล</h3>
-    <p class="panel-desc">ดาวน์โหลดไฟล์สำรองไว้เสมอก่อนล้างข้อมูลเบราว์เซอร์หรือเปลี่ยนเครื่อง</p>
+    <p class="panel-desc">ข้อมูลจริงอยู่ใน Google Sheet แก้ไขผ่านหน้าเว็บนี้ หรือเปิด Sheet เพื่อวางข้อมูลจำนวนมากจาก Excel ได้โดยตรง</p>
     <div class="publish-box">
-      <h4>🌐 ให้ทุกเครื่อง (โทรศัพท์ / คอมพิวเตอร์เครื่องอื่น) เห็นข้อมูลที่แก้ไข</h4>
-      <p class="muted">ข้อมูลที่แก้ไขจะเก็บเฉพาะในเบราว์เซอร์เครื่องนี้ เครื่องอื่นจึงยังไม่เห็น ให้กดปุ่มด้านล่างเพื่อรับไฟล์เว็บฉบับอัปเดตที่ฝังข้อมูลล่าสุดไว้ แล้วนำไฟล์นั้นไปอัปโหลดทับไฟล์เดิมบนเว็บไซต์ ทุกเครื่องที่เปิดเว็บหลังจากนั้นจะเห็นข้อมูลใหม่ (ข้อมูลที่แก้ไขไว้เฉพาะในเครื่องอื่นจะถูกแทนที่)</p>
-      <div class="actions"><button class="btn" id="exportSite" type="button">ดาวน์โหลดไฟล์เว็บฉบับอัปเดต (.html)</button></div>
+      <h4>📊 Google Sheet</h4>
+      <p class="muted">วางรายการตรวจทีละหลายแถวได้ในชีต "รายการตรวจ" (ช่อง id เว้นว่างได้ ระบบใส่ให้เอง · ช่องหมวดหมู่ใส่ชื่อหมวด · ข้อความหลายช่องในหัวข้อเดียวกันคั่นด้วยบรรทัด ---) แล้วกด "โหลดข้อมูลล่าสุด"</p>
+      <div class="actions">
+        <a class="btn hidden" id="openSheet" href="#" target="_blank" rel="noopener noreferrer">เปิด Google Sheet</a>
+        <button class="btn secondary" id="refreshData" type="button">โหลดข้อมูลล่าสุด</button>
+      </div>
     </div>
-    <h4 style="margin:18px 0 8px">ข้อมูลสำรอง</h4>
+    <h4 style="margin:18px 0 8px">ไฟล์สำรอง (.json)</h4>
+    <p class="muted" style="margin:0 0 10px">นำเข้าไฟล์สำรองจะแทนที่ข้อมูลทั้งหมดใน Google Sheet ใช้ย้ายข้อมูลจากเว็บฉบับเดิมได้</p>
     <div class="actions">
       <button class="btn" id="exportData">ดาวน์โหลดข้อมูลสำรอง (.json)</button>
-      <button class="btn secondary" id="importData">นำเข้าข้อมูลสำรอง</button>
+      <button class="btn secondary" id="importData">นำเข้าไฟล์สำรอง</button>
       <input id="importFile" type="file" accept=".json,application/json" class="hidden">
     </div>
   </div>
@@ -665,13 +697,12 @@ footer{max-width:1040px;margin:0 auto;text-align:center;color:#87958f;font-size:
   </div>
 </section>
 </main>
-<div id="successPop" class="success-backdrop hidden" role="alertdialog" aria-modal="true" aria-labelledby="successTitle" aria-describedby="successSub">
-  <div class="success-card">
-    <div class="success-check"><svg viewBox="0 0 52 52" aria-hidden="true"><path class="sc-tick" d="M14 27.5l8.5 8.5L38 18.5"/></svg></div>
-    <h3 id="successTitle">เสร็จสมบูรณ์</h3>
-    <p id="successSub"></p>
-    <button class="btn" id="successOk" type="button">ตกลง</button>
-  </div>
+<div id="busy" class="busy hidden" role="status" aria-live="polite"><span class="spinner"></span><span id="busyText">กำลังบันทึก...</span></div>
+<div id="successPop" class="toast hidden" role="status" aria-live="polite">
+  <span class="toast-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="sc-tick" d="M5.5 12.5l4.2 4.2L18.5 7.8"/></svg></span>
+  <div class="toast-text"><p class="toast-title" id="successTitle"></p><p class="toast-sub" id="successSub"></p></div>
+  <button class="toast-close" id="successOk" type="button" aria-label="ปิดการแจ้งเตือน">✕</button>
+  <div class="toast-bar" aria-hidden="true"><span id="successBar"></span></div>
 </div>
 <div id="editModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
   <div class="modal-card edit-modal">
@@ -695,18 +726,24 @@ footer{max-width:1040px;margin:0 auto;text-align:center;color:#87958f;font-size:
 <div id="imgViewer" class="viewer hidden" role="dialog" aria-modal="true" aria-label="ดูรูปภาพ">
   <button class="viewer-close" id="viewerClose" type="button" aria-label="ปิดรูป">✕</button>
   <button class="viewer-nav prev hidden" id="viewerPrev" type="button" aria-label="รูปก่อนหน้า">‹</button>
-  <div class="viewer-stage"><figure><img id="viewerImg" alt=""><figcaption id="viewerCap"></figcaption></figure></div>
+  <div class="viewer-stage"><figure><img id="viewerImg" alt="" referrerpolicy="no-referrer"><figcaption id="viewerCap"></figcaption></figure></div>
   <button class="viewer-nav next hidden" id="viewerNext" type="button" aria-label="รูปถัดไป">›</button>
 </div>
 
 <footer>คู่มือสิ่งส่งตรวจ · โรงพยาบาลพระนั่งเกล้า<br>
   โปรดตรวจสอบข้อมูลกับเอกสาร SOP ฉบับที่ได้รับอนุมัติก่อนนำไปใช้จริง</footer>
 
-<script type="application/json" id="seedData">{"rev":"1797068700000","categories":[{"id":"chemistry","name":"เคมีคลินิก"},{"id":"cat-1797064243658-nzcr","name":"งานส่งตรวจต่อห้องปฏิบัติการภายนอก"},{"id":"microscopy","name":"จุลทรรศนศาสตร์"},{"id":"cat-1797064275343-vi8t","name":"ธนาคารเลือด"},{"id":"hematology","name":"โลหิตวิทยา"}],"sections":[{"id":"code","label":"รหัสคีย์","kind":"text"},{"id":"name","label":"ชื่อการทดสอบ","kind":"name"},{"id":"alias","label":"ชื่อเรียกอื่น ๆ","kind":"text"},{"id":"specimen","label":"สิ่งส่งตรวจ","kind":"text"},{"id":"transport","label":"การนำส่งและข้อควรระวัง","kind":"text"},{"id":"prep","label":"การเตรียมผู้ป่วย","kind":"text"},{"id":"indication","label":"ข้อบ่งชี้การทดสอบ","kind":"text"},{"id":"tat","label":"ระยะเวลารอผล","kind":"text"},{"id":"urgent","label":"การรายงานผลด่วน","kind":"text"},{"id":"reference","label":"ค่าอ้างอิง","kind":"text"},{"id":"method","label":"วิธีการตรวจวิเคราะห์","kind":"text"},{"id":"price","label":"ค่าตรวจ","kind":"text"},{"id":"lab","label":"ห้องปฏิบัติการ","kind":"text"},{"id":"forms","label":"ใบนำส่งตัวอย่าง (กรุณากรอกแบบฟอร์ม)","kind":"files"}],"records":[{"id":"sample-cbc","name":"Complete Blood Count","short":"CBC","category":"hematology","vals":{"code":[],"alias":[],"specimen":["Whole blood","ภาชนะ / สีหลอด: EDTA (โปรดยืนยันชนิดหลอดตาม SOP)","ปริมาณขั้นต่ำ: ตาม SOP โรงพยาบาล"],"transport":["การนำส่ง / การเก็บรักษา: ตาม SOP โรงพยาบาล","ข้อควรระวัง: ข้อมูลตัวอย่าง โปรดยืนยันก่อนใช้งาน"],"prep":[],"indication":[],"tat":["ตามระบบบริการ"],"urgent":[],"reference":[],"method":[],"price":[],"lab":["In-house"],"forms":[]}},{"id":"sample-bun","name":"Blood Urea Nitrogen","short":"BUN","category":"chemistry","vals":{"code":[],"alias":[],"specimen":["Serum","ภาชนะ / สีหลอด: ตาม SOP โรงพยาบาล","ปริมาณขั้นต่ำ: ตาม SOP โรงพยาบาล"],"transport":["การนำส่ง / การเก็บรักษา: ตาม SOP โรงพยาบาล","ข้อควรระวัง: ข้อมูลตัวอย่าง โปรดยืนยันก่อนใช้งาน"],"prep":[],"indication":[],"tat":["ตามระบบบริการ"],"urgent":[],"reference":[],"method":[],"price":[],"lab":["In-house"],"forms":[]}},{"id":"sample-creatinine","name":"Creatinine","short":"Cr","category":"chemistry","vals":{"code":[],"alias":[],"specimen":["Serum","ภาชนะ / สีหลอด: ตาม SOP โรงพยาบาล","ปริมาณขั้นต่ำ: ตาม SOP โรงพยาบาล"],"transport":["การนำส่ง / การเก็บรักษา: ตาม SOP โรงพยาบาล","ข้อควรระวัง: ข้อมูลตัวอย่าง โปรดยืนยันก่อนใช้งาน"],"prep":[],"indication":[],"tat":["ตามระบบบริการ"],"urgent":[],"reference":[],"method":[],"price":[],"lab":["In-house"],"forms":[]}},{"id":"sample-ua","name":"Urinalysis","short":"UA","category":"microscopy","vals":{"code":[],"alias":[],"specimen":["Urine","ภาชนะ / สีหลอด: ภาชนะเก็บปัสสาวะตาม SOP","ปริมาณขั้นต่ำ: ตาม SOP โรงพยาบาล"],"transport":["การนำส่ง / การเก็บรักษา: ตาม SOP โรงพยาบาล","ข้อควรระวัง: ข้อมูลตัวอย่าง โปรดยืนยันก่อนใช้งาน"],"prep":[],"indication":[],"tat":["ตามระบบบริการ"],"urgent":[],"reference":[],"method":[],"price":[],"lab":["In-house"],"forms":[]}}],"lastUpdated":"2026-12-12T09:18:23.000Z"}</script>
 <script>
 "use strict";
-const STORAGE_KEY = "pnk_lab_guide_v3_records";
-const UPDATED_KEY = "pnk_lab_guide_v3_last_updated";
+// =====================================================================
+// ตั้งค่า: วาง URL ของ Web app จาก Google Apps Script (ลงท้ายด้วย /exec)
+// ระหว่างเครื่องหมายคำพูดด้านล่าง ดูวิธีในคู่มือติดตั้ง
+const API_URL = "";
+// =====================================================================
+const TOKEN_KEY="pnk_lab_guide_token",USER_KEY="pnk_lab_guide_user",SHEET_KEY="pnk_lab_guide_sheet";
+let categories=[],records=[],dataRev="",lastUpdatedIso=null,dataReady=false,loadError="";
+let activeCategory=null,currentDetailId=null;
+
 function formatUpdated(iso){
   const d=new Date(iso);
   if(!iso||isNaN(d))return {date:"-",time:""};
@@ -715,70 +752,119 @@ function formatUpdated(iso){
   return {date,time};
 }
 function showUpdated(){
-  let iso=null;
-  try{iso=localStorage.getItem(UPDATED_KEY)}catch(e){}
-  const f=formatUpdated(iso);
+  const f=formatUpdated(lastUpdatedIso);
   document.getElementById("lastUpdated").textContent=f.date;
   document.getElementById("lastUpdatedTime").textContent=f.time;
 }
-function markUpdated(iso){
-  try{localStorage.setItem(UPDATED_KEY,iso||new Date().toISOString())}catch(e){}
+
+// ---------- เก็บสำเนาข้อมูลไว้ในเครื่อง (IndexedDB) ให้เปิดครั้งต่อไปแสดงทันที ----------
+const cacheDB={
+  _p:null,
+  open(){
+    if(!this._p)this._p=new Promise((res,rej)=>{
+      try{const r=indexedDB.open("pnk_lab_guide",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}
+      catch(e){rej(e)}
+    });
+    return this._p;
+  },
+  async get(k){
+    try{const db=await this.open();return await new Promise((res,rej)=>{const q=db.transaction("kv").objectStore("kv").get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
+    catch(e){return null}
+  },
+  async set(k,v){
+    try{const db=await this.open();await new Promise((res,rej)=>{const t=db.transaction("kv","readwrite");t.objectStore("kv").put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}
+    catch(e){}
+  }
+};
+function saveCache(){cacheDB.set("data",{rev:dataRev,lastUpdated:lastUpdatedIso,categories,sections,records})}
+
+// ---------- เชื่อมต่อ Google Sheet ผ่าน Apps Script ----------
+const apiReady=()=>/^https:\/\//.test(API_URL);
+function apiError(j){const e=new Error(j.error||"เกิดข้อผิดพลาด");e.code=j.code||"";return e}
+async function apiGet(params){
+  const u=new URL(API_URL);
+  Object.entries(params||{}).forEach(([k,v])=>u.searchParams.set(k,v));
+  const res=await fetch(u.href,{cache:"no-store"});
+  if(!res.ok)throw new Error("เซิร์ฟเวอร์ตอบกลับผิดพลาด ("+res.status+")");
+  const j=await res.json();if(!j.ok)throw apiError(j);return j;
+}
+async function apiPost(action,payload,withToken=true){
+  const body={...(payload||{}),action};
+  if(withToken)body.token=getToken();
+  // ส่งเป็น text/plain เพื่อไม่ให้เบราว์เซอร์ต้องถามสิทธิ์ข้ามโดเมนก่อน (Apps Script รองรับแบบนี้)
+  const res=await fetch(API_URL,{method:"POST",body:JSON.stringify(body)});
+  if(!res.ok)throw new Error("เซิร์ฟเวอร์ตอบกลับผิดพลาด ("+res.status+")");
+  const j=await res.json();if(!j.ok)throw apiError(j);return j;
+}
+function friendlyError(e){
+  const m=String(e&&e.message||e||"");
+  return /Failed to fetch|NetworkError|Load failed/i.test(m)?"เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่":m;
+}
+let busyCount=0;
+function setBusy(on,text){
+  busyCount=Math.max(0,busyCount+(on?1:-1));
+  if(on)document.getElementById("busyText").textContent=text||"กำลังบันทึก...";
+  document.getElementById("busy").classList.toggle("hidden",busyCount===0);
+}
+function handleApiError(e,prefix){
+  if(e&&e.code==="auth"){
+    clearSession();closeEditModal();
+    alert("หมดเวลาการเข้าสู่ระบบ กรุณาเข้าสู่ระบบใหม่\n(ข้อมูลที่ยังไม่ได้บันทึกจะไม่ถูกบันทึก)");
+    renderAdminGate();return;
+  }
+  alert((prefix||"ทำรายการไม่สำเร็จ")+"\n"+friendlyError(e));
+}
+// บันทึกข้อมูลขึ้น Google Sheet: คืนผลเมื่อสำเร็จ หรือ null เมื่อไม่สำเร็จ (แจ้งผู้ใช้ให้แล้ว)
+async function commit(action,payload,text){
+  setBusy(true,text);
+  try{
+    const r=await apiPost(action,payload);
+    const stale=r.prevRev&&dataRev&&r.prevRev!==dataRev;
+    if(r.rev)dataRev=r.rev;
+    if(r.lastUpdated)lastUpdatedIso=r.lastUpdated;
+    showUpdated();
+    // มีผู้ดูแลคนอื่นแก้ข้อมูลระหว่างนี้: โหลดข้อมูลล่าสุดมาแสดง
+    if(stale)setTimeout(()=>refreshData(true,true),400);
+    return r;
+  }catch(e){handleApiError(e,"บันทึกไม่สำเร็จ");return null}
+  finally{setBusy(false)}
+}
+// หลังแก้ข้อมูลสำเร็จ: เก็บสำเนาในเครื่องและแสดงผลใหม่
+function dataChanged(){saveCache();renderAdmin();renderHome()}
+
+function applyData(d){
+  const oldSecs=JSON.stringify(sections);
+  categories=Array.isArray(d.categories)?d.categories.filter(c=>c&&typeof c.id==="string"&&typeof c.name==="string"):[];
+  sections=validSections(d.sections)?d.sections:defaultSections.map(x=>({...x}));
+  records=Array.isArray(d.records)?d.records.filter(r=>r&&typeof r.id==="string"&&typeof r.name==="string").map(migrateRecord):[];
+  dataRev=String(d.rev||"");lastUpdatedIso=d.lastUpdated||null;
+  dataReady=true;loadError="";
+  return JSON.stringify(sections)!==oldSecs;
+}
+let refreshing=false;
+async function refreshData(silent,force){
+  if(!apiReady()||refreshing)return;
+  refreshing=true;
+  try{
+    const j=await apiGet({action:"data",since:(dataReady&&!force)?dataRev:""});
+    if(!j.same){const secChanged=applyData(j);saveCache();rerenderAfterRefresh(secChanged)}
+  }catch(e){
+    if(!dataReady){loadError=friendlyError(e);renderHome()}
+    else if(!silent)alert("โหลดข้อมูลล่าสุดไม่สำเร็จ\n"+friendlyError(e));
+  }finally{refreshing=false}
+}
+function rerenderAfterRefresh(secChanged){
   showUpdated();
+  if(activeCategory&&!categories.some(c=>c.id===activeCategory))activeCategory=null;
+  const detailOpen=!document.getElementById("detailPanel").classList.contains("hidden");
+  const editOpen=!document.getElementById("editModal").classList.contains("hidden");
+  if(!detailOpen)renderHome();
+  if(!editOpen){
+    if(secChanged)populateForm(collectForm());
+    if(isLoggedIn())renderAdmin();
+  }
 }
-// ข้อมูลที่ฝังมากับไฟล์เว็บ (สร้างจากปุ่ม "ดาวน์โหลดไฟล์เว็บฉบับอัปเดต") ทำให้ทุกเครื่องเห็นข้อมูลเดียวกัน
-const SEED_REV_KEY="pnk_lab_guide_v3_seed_rev";
-// ตั้งเป็น "1" เมื่อมีการแก้ไขในเครื่องนี้ที่ยังไม่ได้ส่งออกเป็นไฟล์เว็บ
-const DIRTY_KEY="pnk_lab_guide_v3_dirty";
-function markDirty(){try{localStorage.setItem(DIRTY_KEY,"1")}catch(e){}}
-(function applySeed(){
-  try{
-    const el=document.getElementById("seedData");
-    const seed=el&&JSON.parse(el.textContent||"null");
-    if(!seed||!Array.isArray(seed.records)||!Array.isArray(seed.categories)||!seed.rev)return;
-    if(localStorage.getItem(SEED_REV_KEY)===String(seed.rev))return;
-    if(localStorage.getItem(DIRTY_KEY)==="1"){
-      // เก็บสำเนาข้อมูลเดิมไว้ก่อนเสมอ กันข้อมูลที่ยังไม่ได้ส่งออกหาย
-      try{localStorage.setItem("pnk_lab_guide_v3_prev_backup",JSON.stringify({savedAt:new Date().toISOString(),records:JSON.parse(localStorage.getItem("pnk_lab_guide_v3_records")||"null"),categories:JSON.parse(localStorage.getItem("pnk_lab_guide_v3_categories")||"null"),sections:JSON.parse(localStorage.getItem("pnk_lab_guide_v3_sections")||"null")}))}catch(e){}
-      if(!confirm("พบข้อมูลฉบับใหม่จากเว็บไซต์ แต่เบราว์เซอร์นี้มีข้อมูลที่แก้ไขไว้และยังไม่ได้ส่งออกเป็นไฟล์เว็บ\n\nกด OK = ใช้ข้อมูลจากเว็บไซต์ (ข้อมูลที่แก้ไว้ในเครื่องนี้จะถูกแทนที่)\nกด Cancel = เก็บข้อมูลในเครื่องนี้ไว้ แล้วส่งออกไฟล์เว็บใหม่ภายหลัง")){
-        localStorage.setItem(SEED_REV_KEY,String(seed.rev));return;
-      }
-    }
-    localStorage.setItem("pnk_lab_guide_v3_records",JSON.stringify(seed.records));
-    localStorage.setItem("pnk_lab_guide_v3_categories",JSON.stringify(seed.categories));
-    if(Array.isArray(seed.sections))localStorage.setItem("pnk_lab_guide_v3_sections",JSON.stringify(seed.sections));
-    if(seed.lastUpdated)localStorage.setItem(UPDATED_KEY,seed.lastUpdated);
-    localStorage.setItem(SEED_REV_KEY,String(seed.rev));
-    localStorage.removeItem(DIRTY_KEY);
-  }catch(e){console.error(e)}
-})();
-const CATEGORY_KEY = "pnk_lab_guide_v3_categories";
-const defaultCategories = [
-  {id:"chemistry",name:"เคมีคลินิก"},
-  {id:"hematology",name:"โลหิตวิทยา"},
-  {id:"microscopy",name:"จุลทรรศนศาสตร์"},
-  {id:"bloodbank",name:"ระบบการให้เลือด"},
-  {id:"immunology",name:"ซีโรโลยีและอิมมูโนโลยี"},
-  {id:"molecular",name:"พยาธิวิทยาคลินิกระดับโมเลกุล"},
-  {id:"microbiology",name:"จุลชีววิทยา"},
-  {id:"outlab",name:"รายการตรวจส่งภายนอก"}
-];
-let categories = loadCategories();
-function loadCategories(){
-  try{
-    const raw=localStorage.getItem(CATEGORY_KEY);
-    if(raw!==null){
-      const parsed=JSON.parse(raw);
-      if(Array.isArray(parsed)&&parsed.every(c=>c&&typeof c.id==="string"&&typeof c.name==="string")) return parsed;
-    }
-  }catch(e){console.error(e)}
-  try{localStorage.setItem(CATEGORY_KEY,JSON.stringify(defaultCategories))}catch(e){}
-  return defaultCategories.map(x=>({...x}));
-}
-function persistCategories(){
-  try{localStorage.setItem(CATEGORY_KEY,JSON.stringify(categories));markDirty();return true}
-  catch(e){alert("บันทึกหมวดหมู่ไม่สำเร็จ พื้นที่จัดเก็บอาจเต็ม");return false}
-}
-const SECTION_KEY = "pnk_lab_guide_v3_sections";
+
 const defaultSections = [
   {id:"code",label:"รหัสคีย์",kind:"text"},
   {id:"name",label:"ชื่อการทดสอบ",kind:"name"},
@@ -807,22 +893,12 @@ function secTypes(sec){
   return sec.kind==="files"?["link"]:["text"];
 }
 function typesLabel(sec){return sec.kind==="name"?"หัวข้อหลัก":secTypes(sec).map(t=>TYPE_NAME[t]).join(" · ")}
-const isImageItem=f=>!!f&&typeof f==="object"&&f.type==="image"&&typeof f.data==="string";
+const isImageItem=f=>!!f&&typeof f==="object"&&f.type==="image"&&(typeof f.data==="string"||typeof f.fileId==="string");
+// ที่อยู่รูป: รูปใน Google Drive ใช้ภาพย่อของ Drive (ไฟล์ต้องแชร์แบบทุกคนที่มีลิงก์ดูได้)
+function imgSrc(f,big){return f.fileId?`https://drive.google.com/thumbnail?id=${encodeURIComponent(f.fileId)}&sz=${big?"w2000":"w480"}`:f.data}
 const isLinkItem=f=>!!f&&typeof f==="object"&&!!f.url;
 const isLegacyFile=f=>!!f&&typeof f==="object"&&!f.url&&f.type!=="image"&&typeof f.data==="string";
-let sections = loadSections();
-function loadSections(){
-  try{
-    const raw=localStorage.getItem(SECTION_KEY);
-    if(raw!==null){const parsed=JSON.parse(raw);if(validSections(parsed))return parsed}
-  }catch(e){console.error(e)}
-  try{localStorage.setItem(SECTION_KEY,JSON.stringify(defaultSections))}catch(e){}
-  return defaultSections.map(x=>({...x}));
-}
-function persistSections(){
-  try{localStorage.setItem(SECTION_KEY,JSON.stringify(sections));markDirty();return true}
-  catch(e){alert("บันทึกหัวข้อไม่สำเร็จ พื้นที่จัดเก็บอาจเต็ม");return false}
-}
+let sections=defaultSections.map(x=>({...x}));
 // แปลงข้อมูลรูปแบบเก่า (ช่องเดียวต่อหัวข้อ) เป็นรูปแบบใหม่ (หลายช่องต่อหัวข้อ)
 function migrateRecord(r){
   if(r.vals&&typeof r.vals==="object")return {id:r.id,name:r.name,short:r.short,category:r.category,vals:r.vals};
@@ -839,37 +915,6 @@ function migrateRecord(r){
 }
 function textVals(r,id){return ((r.vals&&r.vals[id])||[]).filter(v=>typeof v==="string"&&v.trim())}
 function firstVal(r,id){return textVals(r,id)[0]||""}
-// ข้อมูลเริ่มต้นเป็นเพียงตัวอย่าง ไม่ใช่คู่มือที่ผ่านการอนุมัติ
-const starterRecords = [
- {id:"sample-cbc",name:"Complete Blood Count",short:"CBC",category:"hematology",specimen:"Whole blood",tube:"EDTA (โปรดยืนยันชนิดหลอดตาม SOP)",volume:"ตาม SOP โรงพยาบาล",storage:"ตาม SOP โรงพยาบาล",tat:"ตามระบบบริการ",location:"In-house",lab:"",note:"ข้อมูลตัวอย่าง โปรดยืนยันก่อนใช้งาน"},
- {id:"sample-bun",name:"Blood Urea Nitrogen",short:"BUN",category:"chemistry",specimen:"Serum",tube:"ตาม SOP โรงพยาบาล",volume:"ตาม SOP โรงพยาบาล",storage:"ตาม SOP โรงพยาบาล",tat:"ตามระบบบริการ",location:"In-house",lab:"",note:"ข้อมูลตัวอย่าง โปรดยืนยันก่อนใช้งาน"},
- {id:"sample-creatinine",name:"Creatinine",short:"Cr",category:"chemistry",specimen:"Serum",tube:"ตาม SOP โรงพยาบาล",volume:"ตาม SOP โรงพยาบาล",storage:"ตาม SOP โรงพยาบาล",tat:"ตามระบบบริการ",location:"In-house",lab:"",note:"ข้อมูลตัวอย่าง โปรดยืนยันก่อนใช้งาน"},
- {id:"sample-ua",name:"Urinalysis",short:"UA",category:"microscopy",specimen:"Urine",tube:"ภาชนะเก็บปัสสาวะตาม SOP",volume:"ตาม SOP โรงพยาบาล",storage:"ตาม SOP โรงพยาบาล",tat:"ตามระบบบริการ",location:"In-house",lab:"",note:"ข้อมูลตัวอย่าง โปรดยืนยันก่อนใช้งาน"}
-];
-let records = loadRecords();
-let activeCategory = null;
-let currentDetailId = null;
-
-function loadRecords(){
-  try{
-    const raw=localStorage.getItem(STORAGE_KEY);
-    if(raw!==null){
-      const parsed=JSON.parse(raw);
-      if(Array.isArray(parsed)){
-        const migrated=parsed.map(migrateRecord);
-        try{localStorage.setItem(STORAGE_KEY,JSON.stringify(migrated))}catch(e){}
-        return migrated;
-      }
-    }
-  }catch(e){console.error(e)}
-  const fresh=starterRecords.map(migrateRecord);
-  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(fresh))}catch(e){}
-  return fresh;
-}
-function persist(){
-  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(records));markDirty();return true}
-  catch(e){alert("บันทึกข้อมูลไม่สำเร็จ พื้นที่จัดเก็บในเบราว์เซอร์อาจเต็ม\nรูปภาพใช้พื้นที่มาก ลองลดจำนวนรูปหรือใช้ลิงก์ Google Drive แทน");return false}
-}
 function make(tag,text,cls){
   const node=document.createElement(tag);
   if(text!==undefined) node.textContent=text;
@@ -879,76 +924,94 @@ function make(tag,text,cls){
 function categoryName(id){return categories.find(c=>c.id===id)?.name || id || "-"}
 // เรียงชื่อ: ภาษาอังกฤษ/ตัวเลขก่อน ตามด้วยภาษาไทย และเรียงตามตัวอักษรในแต่ละกลุ่ม
 const isThai=t=>/^[\u0E00-\u0E7F]/.test(t);
+const collEN=new Intl.Collator("en",{sensitivity:"base",numeric:true}),collTH=new Intl.Collator("th",{sensitivity:"base",numeric:true});
 function compareNames(a,b){
   const x=String(a||"").trim(),y=String(b||"").trim();
   const gx=isThai(x)?1:0,gy=isThai(y)?1:0;
   if(gx!==gy)return gx-gy;
-  return x.localeCompare(y,gx?"th":"en",{sensitivity:"base",numeric:true});
+  return (gx?collTH:collEN).compare(x,y);
 }
 // หมวดหมู่เรียงตามลำดับที่ผู้ดูแลจัดไว้ (ปุ่ม ▲ ▼ ในแท็บหมวดหมู่)
 const sortedCategories=()=>[...categories];
 const sortedRecords=list=>[...list].sort((a,b)=>compareNames(a.name,b.name));
-// ---------- ระบบเข้าสู่ระบบผู้ดูแล (ทำงานในเบราว์เซอร์) ----------
-const AUTH_KEY="pnk_lab_guide_v3_auth",SESSION_KEY="pnk_lab_guide_v3_session",LOCK_KEY="pnk_lab_guide_v3_lock";
-const SHA_K=[],SHA_H0=[];
-(function(){let n=2,c=0;while(c<64){let p=true;for(let i=2;i*i<=n;i++)if(n%i===0){p=false;break}
-  if(p){if(c<8)SHA_H0.push(Math.floor((Math.pow(n,1/2)%1)*4294967296)>>>0);SHA_K.push(Math.floor((Math.pow(n,1/3)%1)*4294967296)>>>0);c++}n++}})();
-function sha256(msg){
-  const l=msg.length,total=((l+9+63)>>6)<<6,buf=new Uint8Array(total);
-  buf.set(msg);buf[l]=0x80;
-  const dv=new DataView(buf.buffer);dv.setUint32(total-8,Math.floor(l*8/4294967296));dv.setUint32(total-4,(l*8)>>>0);
-  const h=SHA_H0.slice(),w=new Array(64);
-  for(let off=0;off<total;off+=64){
-    for(let i=0;i<16;i++)w[i]=dv.getUint32(off+i*4);
-    for(let i=16;i<64;i++){
-      const a=w[i-15],b=w[i-2];
-      const s0=((a>>>7)|(a<<25))^((a>>>18)|(a<<14))^(a>>>3);
-      const s1=((b>>>17)|(b<<15))^((b>>>19)|(b<<13))^(b>>>10);
-      w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0;
-    }
-    let [a,b,c,d,e,f,g,k]=h;
-    for(let i=0;i<64;i++){
-      const S1=((e>>>6)|(e<<26))^((e>>>11)|(e<<21))^((e>>>25)|(e<<7));
-      const t1=(k+S1+((e&f)^(~e&g))+SHA_K[i]+w[i])>>>0;
-      const S0=((a>>>2)|(a<<30))^((a>>>13)|(a<<19))^((a>>>22)|(a<<10));
-      const t2=(S0+((a&b)^(a&c)^(b&c)))>>>0;
-      k=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;
-    }
-    [a,b,c,d,e,f,g,k].forEach((v,i)=>h[i]=(h[i]+v)>>>0);
+// ---------- เข้าสู่ระบบผู้ดูแล (ตรวจรหัสผ่านที่ Google Apps Script) ----------
+let memToken="",memUser="",memSheet="";
+function getToken(){try{return sessionStorage.getItem(TOKEN_KEY)||memToken}catch(e){return memToken}}
+function sessionUser(){try{return sessionStorage.getItem(USER_KEY)||memUser}catch(e){return memUser}}
+function sheetUrl(){try{return sessionStorage.getItem(SHEET_KEY)||memSheet}catch(e){return memSheet}}
+function setSession(t,u,s){
+  memToken=t;memUser=u;memSheet=s||"";
+  try{sessionStorage.setItem(TOKEN_KEY,t);sessionStorage.setItem(USER_KEY,u);if(s)sessionStorage.setItem(SHEET_KEY,s)}catch(e){}
+}
+function clearSession(){
+  memToken="";memUser="";memSheet="";
+  try{[TOKEN_KEY,USER_KEY,SHEET_KEY].forEach(k=>sessionStorage.removeItem(k))}catch(e){}
+}
+function isLoggedIn(){return !!getToken()}
+function renderAdminGate(){
+  hidePasswords();
+  const loggedIn=isLoggedIn();
+  document.getElementById("loginBox").classList.toggle("hidden",loggedIn);
+  document.getElementById("adminContent").classList.toggle("hidden",!loggedIn);
+  if(loggedIn){
+    document.getElementById("adminUserLabel").textContent=sessionUser();
+    document.getElementById("acctUser").value=sessionUser();
+    const link=document.getElementById("openSheet"),u=sheetUrl();
+    link.classList.toggle("hidden",!/^https:\/\/docs\.google\.com\//.test(u));
+    if(u)link.href=u;
+    renderAdmin();return;
   }
-  const out=new Uint8Array(32),o=new DataView(out.buffer);h.forEach((v,i)=>o.setUint32(i*4,v));return out;
+  const msg=document.getElementById("loginMsg");
+  msg.textContent=apiReady()?"":"ยังไม่ได้เชื่อมต่อ Google Sheet: กรุณาใส่ URL ของ Web app ในตัวแปร API_URL ของไฟล์ index.html";
 }
-function hashPassword(pw,salt){
-  const enc=new TextEncoder(),seed=enc.encode(salt+":"+pw);
-  let d=sha256(seed);
-  for(let i=0;i<20000;i++){const m=new Uint8Array(d.length+seed.length);m.set(d);m.set(seed,d.length);d=sha256(m)}
-  return [...d].map(x=>x.toString(16).padStart(2,"0")).join("");
-}
-function newSalt(){const a=new Uint8Array(16);(window.crypto||{getRandomValues:x=>x.forEach((_,i)=>x[i]=Math.floor(Math.random()*256))}).getRandomValues(a);return [...a].map(x=>x.toString(16).padStart(2,"0")).join("")}
-let memAuth=null,memLoggedIn=false;
-function storageWorks(){
-  try{const k="__t";localStorage.setItem(k,"1");localStorage.removeItem(k);return true}catch(e){return false}
-}
-function getAuth(){
-  try{const a=JSON.parse(localStorage.getItem(AUTH_KEY)||"null");if(a&&typeof a.user==="string"&&typeof a.salt==="string"&&typeof a.hash==="string")return a}catch(e){}
-  return memAuth;
-}
-function saveAuth(a){memAuth=a;try{localStorage.setItem(AUTH_KEY,JSON.stringify(a))}catch(e){}return true}
-function isLoggedIn(){
-  if(!getAuth())return false;
-  if(memLoggedIn)return true;
-  try{return sessionStorage.getItem(SESSION_KEY)==="1"}catch(e){return false}
-}
-function setLoggedIn(v){memLoggedIn=v;try{v?sessionStorage.setItem(SESSION_KEY,"1"):sessionStorage.removeItem(SESSION_KEY)}catch(e){}}
-let memLock={count:0,until:0};
-function getLock(){try{return JSON.parse(localStorage.getItem(LOCK_KEY)||"null")||memLock}catch(e){return memLock}}
-function setLock(l){memLock=l;try{localStorage.setItem(LOCK_KEY,JSON.stringify(l))}catch(e){}}
-// ไม่มีบัญชีเริ่มต้นฝังในไฟล์: ผู้ใช้ตั้ง Username/Password เองครั้งแรก
-// ลบบัญชีเริ่มต้นเดิมที่เคยถูกสร้างไว้ในเบราว์เซอร์ (ถ้ามี)
-(function removeSeededAuth(){
-  const a=getAuth();
-  if(a&&a.def){memAuth=null;try{localStorage.removeItem(AUTH_KEY);sessionStorage.removeItem(SESSION_KEY)}catch(e){}memLoggedIn=false}
-})();
+document.getElementById("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const btn=document.getElementById("loginBtn"),msg=document.getElementById("loginMsg");
+  if(btn.disabled)return;
+  if(!apiReady()){renderAdminGate();return}
+  const user=document.getElementById("loginUser").value.trim(),pass=document.getElementById("loginPass").value;
+  btn.disabled=true;btn.textContent="กำลังตรวจสอบ...";msg.textContent="";
+  try{
+    const r=await apiPost("login",{user,pass},false);
+    setSession(r.token,r.user,r.sheetUrl);
+    document.getElementById("loginForm").reset();
+    renderAdminGate();
+    if(!dataReady)refreshData();
+  }catch(err){
+    msg.textContent=friendlyError(err);
+    document.getElementById("loginPass").value="";
+  }finally{btn.disabled=false;btn.textContent="เข้าสู่ระบบ"}
+});
+document.getElementById("logoutBtn").addEventListener("click",()=>{
+  const t=getToken();
+  if(t&&apiReady())apiPost("logout",{token:t},false).catch(()=>{});
+  closeEditModal();clearSession();adminTab="cat";resetForm();renderAdminGate();window.scrollTo({top:0});
+});
+document.getElementById("accountForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const msg=document.getElementById("acctMsg"),btn=e.target.querySelector('button[type="submit"]');
+  const cur=document.getElementById("acctCurrent").value,user=document.getElementById("acctUser").value.trim()||sessionUser();
+  const np=document.getElementById("acctNew").value,np2=document.getElementById("acctNew2").value;
+  msg.style.color="#b3261e";
+  if(user.length<3){msg.textContent="Username ต้องมีอย่างน้อย 3 ตัวอักษร";return}
+  if(np||np2){
+    if(np.length<6){msg.textContent="Password ใหม่ต้องมีอย่างน้อย 6 ตัวอักษร";return}
+    if(np!==np2){msg.textContent="Password ใหม่และการยืนยันไม่ตรงกัน";return}
+  }
+  btn.disabled=true;msg.textContent="";
+  setBusy(true,"กำลังบันทึกบัญชี...");
+  try{
+    const r=await apiPost("changeAccount",{current:cur,user,newPass:np});
+    setSession(getToken(),r.user,sheetUrl());
+    document.getElementById("accountForm").reset();
+    document.getElementById("acctUser").value=r.user;
+    document.getElementById("adminUserLabel").textContent=r.user;
+    msg.style.color="#1f7a4d";msg.textContent="บันทึกบัญชีเรียบร้อยแล้ว ใช้ได้กับทุกเครื่องทันที";
+  }catch(err){
+    if(err.code==="auth")handleApiError(err);else msg.textContent=friendlyError(err);
+  }finally{btn.disabled=false;setBusy(false)}
+});
+
 function hidePasswords(){
   document.querySelectorAll(".pw-wrap").forEach(w=>{
     const i=w.querySelector("input"),b=w.querySelector(".pw-toggle");
@@ -967,77 +1030,6 @@ document.querySelectorAll('input[type="password"]').forEach(inp=>{
   wrap.append(btn);
 });
 ["loginForm","accountForm"].forEach(id=>document.getElementById(id).addEventListener("reset",()=>setTimeout(hidePasswords)));
-function renderAdminGate(){
-  hidePasswords();
-  const auth=getAuth(),loggedIn=isLoggedIn();
-  document.getElementById("loginBox").classList.toggle("hidden",loggedIn);
-  document.getElementById("adminContent").classList.toggle("hidden",!loggedIn);
-  if(loggedIn){
-    document.getElementById("adminUserLabel").textContent=auth.user;
-    document.getElementById("acctUser").value=auth.user;
-    document.getElementById("storageWarn2").classList.toggle("hidden",storageWorks());
-    renderAdmin();return;
-  }
-  const setup=!auth;
-  document.getElementById("loginTitle").textContent=setup?"ตั้งค่าบัญชีผู้ดูแลครั้งแรก":"เข้าสู่ระบบผู้ดูแล";
-  document.getElementById("loginHint").textContent=setup?"ยังไม่มีบัญชีผู้ดูแลในเบราว์เซอร์นี้ กรุณากำหนด Username และ Password (อย่างน้อย 6 ตัวอักษร) แล้วจดจำไว้":"กรุณาใส่ Username และ Password เพื่อเข้าจัดการรายการตรวจ";
-  document.getElementById("loginPass2Wrap").classList.toggle("hidden",!setup);
-  document.getElementById("loginPass2").required=setup;
-  document.getElementById("loginPass").autocomplete=setup?"new-password":"current-password";
-  document.getElementById("loginBtn").textContent=setup?"สร้างบัญชีและเข้าสู่ระบบ":"เข้าสู่ระบบ";
-  document.getElementById("loginMsg").textContent="";
-  document.getElementById("storageWarn").classList.toggle("hidden",storageWorks());
-}
-document.getElementById("loginForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  const msg=document.getElementById("loginMsg"),user=document.getElementById("loginUser").value.trim(),pass=document.getElementById("loginPass").value;
-  const auth=getAuth();
-  if(!auth){
-    if(user.length<3){msg.textContent="Username ต้องมีอย่างน้อย 3 ตัวอักษร";return}
-    if(pass.length<6){msg.textContent="Password ต้องมีอย่างน้อย 6 ตัวอักษร";return}
-    if(pass!==document.getElementById("loginPass2").value){msg.textContent="Password และการยืนยันไม่ตรงกัน";return}
-    const salt=newSalt();
-    if(!saveAuth({user,salt,hash:hashPassword(pass,salt)})){msg.textContent="บันทึกบัญชีไม่สำเร็จ พื้นที่จัดเก็บอาจเต็ม";return}
-  }else{
-    const lock=getLock();
-    if(lock.until>Date.now()){msg.textContent=`ใส่ข้อมูลผิดหลายครั้ง กรุณารออีก ${Math.ceil((lock.until-Date.now())/1000)} วินาที`;return}
-    const userOk=user.toLowerCase()===auth.user.toLowerCase();
-    const ok=userOk&&(hashPassword(pass,auth.salt)===auth.hash||(pass!==pass.trim()&&hashPassword(pass.trim(),auth.salt)===auth.hash));
-    if(!ok){
-      const count=lock.count+1;
-      setLock(count>=5?{count:0,until:Date.now()+30000}:{count,until:0});
-      msg.textContent=count>=5?"ใส่ข้อมูลผิด 5 ครั้ง ระบบล็อก 30 วินาที":"Username หรือ Password ไม่ถูกต้อง";
-      document.getElementById("loginPass").value="";return;
-    }
-    setLock({count:0,until:0});
-  }
-  setLoggedIn(true);
-  document.getElementById("loginForm").reset();
-  renderAdminGate();
-});
-document.getElementById("logoutBtn").addEventListener("click",()=>{closeEditModal();
-  setLoggedIn(false);adminTab="cat";resetForm();renderAdminGate();window.scrollTo({top:0});
-});
-document.getElementById("accountForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  const msg=document.getElementById("acctMsg"),auth=getAuth();
-  const cur=document.getElementById("acctCurrent").value,user=document.getElementById("acctUser").value.trim()||auth.user;
-  const np=document.getElementById("acctNew").value,np2=document.getElementById("acctNew2").value;
-  msg.style.color="#b3261e";
-  if(hashPassword(cur,auth.salt)!==auth.hash){msg.textContent="Password ปัจจุบันไม่ถูกต้อง";return}
-  if(user.length<3){msg.textContent="Username ต้องมีอย่างน้อย 3 ตัวอักษร";return}
-  let salt=auth.salt,hash=auth.hash;
-  if(np||np2){
-    if(np.length<6){msg.textContent="Password ใหม่ต้องมีอย่างน้อย 6 ตัวอักษร";return}
-    if(np!==np2){msg.textContent="Password ใหม่และการยืนยันไม่ตรงกัน";return}
-    salt=newSalt();hash=hashPassword(np,salt);
-  }
-  if(!saveAuth({user,salt,hash})){msg.textContent="บันทึกบัญชีไม่สำเร็จ";return}
-  document.getElementById("accountForm").reset();
-  document.getElementById("acctUser").value=user;
-  document.getElementById("adminUserLabel").textContent=user;
-  msg.style.color="#1f7a4d";msg.textContent="บันทึกบัญชีเรียบร้อยแล้ว";
-});
 
 function showPage(id){
   document.body.dataset.page=id;
@@ -1054,26 +1046,51 @@ function renderHome(){
   const categoryList=document.getElementById("categoryList");
   const testSection=document.getElementById("testSection");
   const searchResults=document.getElementById("searchResults");
+  closeDetailModal();
+  if(!dataReady){
+    // ยังไม่มีข้อมูล: แสดงสถานะกำลังโหลด / ยังไม่ได้ตั้งค่า / โหลดไม่สำเร็จ
+    testSection.classList.add("hidden");searchResults.classList.add("hidden");
+    categoryList.classList.remove("hidden");
+    document.getElementById("homeHeading").classList.remove("hidden");
+    document.getElementById("homeTotal").replaceChildren();
+    categoryList.replaceChildren(statusBox());
+    return;
+  }
   categoryList.classList.toggle("hidden",!!query || !!activeCategory);
   testSection.classList.toggle("hidden",!activeCategory || !!query);
   searchResults.classList.toggle("hidden",!query);
   document.getElementById("homeHeading").classList.toggle("hidden",!!query || !!activeCategory);
-  closeDetailModal();
 
   if(!query && !activeCategory) renderCategories();
 
   if(activeCategory && !query){
+    const list=records.filter(r=>r.category===activeCategory);
     document.getElementById("selectedCategoryTitle").textContent=categoryName(activeCategory);
-    renderTestCards(records.filter(r=>r.category===activeCategory),document.getElementById("testList"),true);
-    const n=records.filter(r=>r.category===activeCategory).length;
-    document.getElementById("resultCount").textContent=`ทั้งหมด ${n} รายการตรวจ`;
+    document.getElementById("resultCount").textContent=`ทั้งหมด ${list.length} รายการตรวจ`;
+    renderTestCards(list,document.getElementById("testList"),true);
   }
   if(query){
     const found=records.filter(r=>matches(r,query));
     document.getElementById("searchCount").textContent=`พบ ${found.length} รายการ`;
-    renderTestCards(found,document.getElementById("searchList"));
+    renderTestCards(found,document.getElementById("searchList"),false,"ไม่พบรายการตรวจที่ตรงกับคำค้น");
   }
 }
+function statusBox(){
+  const box=make("div",undefined,"empty status-box");
+  if(!apiReady()){
+    box.append(make("strong","ยังไม่ได้เชื่อมต่อฐานข้อมูล"),make("span","ผู้ดูแลต้องใส่ URL ของ Google Apps Script ในตัวแปร API_URL ของไฟล์ index.html"));
+  }else if(loadError){
+    box.append(make("strong","โหลดข้อมูลไม่สำเร็จ"),make("span",loadError));
+    const b=make("button","ลองใหม่","btn");b.type="button";
+    b.addEventListener("click",()=>{loadError="";renderHome();refreshData()});
+    box.append(b);
+  }else{
+    box.classList.add("loading");
+    box.append(make("span",undefined,"spinner"),make("span","กำลังโหลดข้อมูลรายการตรวจ..."));
+  }
+  return box;
+}
+
 function matches(r,q){
   const t=(q||"").trim().toLocaleLowerCase();
   const s=[r.name,r.short,...textVals(r,"alias")].join(" ").toLocaleLowerCase();
@@ -1086,17 +1103,19 @@ function adminMatches(r,q){
 function renderCategories(){
   const box=document.getElementById("categoryList");box.replaceChildren();
   const tot=document.getElementById("homeTotal");tot.replaceChildren();
-  tot.append("รวมทั้งหมด ",make("b",String(records.length))," รายการตรวจ");
+  tot.append("รวมทั้งหมด ",make("b",records.length.toLocaleString("th-TH"))," รายการตรวจ");
   tot.title=`${records.length} รายการตรวจ ใน ${categories.length} ห้องปฏิบัติการ`;
+  const counts={};records.forEach(r=>{counts[r.category]=(counts[r.category]||0)+1});
   sortedCategories().forEach(c=>{
-    const count=records.filter(r=>r.category===c.id).length;
+    const count=counts[c.id]||0;
     const card=make("button",undefined,"category-card");
     card.type="button";
-    const tile=make("span",undefined,"cat-count-tile");tile.append(make("span",String(count),"cat-count-n"),make("span","รายการ","cat-count-u"));
+    const tile=make("span",undefined,"cat-count-tile");tile.append(make("span",count.toLocaleString("th-TH"),"cat-count-n"),make("span","รายการ","cat-count-u"));
     const txt=make("span",undefined,"category-text");txt.append(make("span",c.name,"category-name"),make("span",count?"แตะเพื่อดูรายการตรวจ":"ยังไม่มีรายการตรวจ","category-count"));
     card.append(tile,txt,chevron());
     card.addEventListener("click",()=>{
       activeCategory=c.id;
+      try{history.pushState({v:"cat",cat:c.id},"")}catch(e){}
       renderHome();
       window.scrollTo({top:0,behavior:"smooth"});
     });
@@ -1108,27 +1127,58 @@ function chevron(){
   svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("class","chev");svg.setAttribute("aria-hidden","true");
   const path=document.createElementNS(ns,"path");path.setAttribute("d","M9 6l6 6-6 6");svg.append(path);return svg;
 }
-function renderTestCards(list,container,inCategory){
+function testCard(r,inCategory){
+  const card=make("article",undefined,"test-card"),body=make("div",undefined,"test-body");
+  card.tabIndex=0;card.setAttribute("role","button");
+  // การ์ดแสดงเฉพาะชื่อการทดสอบและสิ่งส่งตรวจ (ผลการค้นหามีป้ายหมวดเพิ่ม)
+  if(!inCategory)body.append(make("span",categoryName(r.category),"pill"));
+  body.append(make("h3",r.name));
+  body.append(make("p",`สิ่งส่งตรวจ: ${firstVal(r,"specimen")||"-"}`));
+  card.append(body,chevron());
+  card.addEventListener("click",()=>showDetail(r.id));
+  card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showDetail(r.id)}});
+  return card;
+}
+// แสดงทีละ 100 รายการ (รายการเยอะมากจะได้ไม่ช้า) กด "แสดงเพิ่ม" เพื่อดูต่อ
+const PAGE_SIZE=100;
+function renderTestCards(list,container,inCategory,emptyText){
   list=sortedRecords(list);
   container.replaceChildren();
-  if(!list.length){container.append(make("div","ไม่พบรายการตรวจในหมวดนี้","empty"));return}
-  list.forEach(r=>{
-    const card=make("article",undefined,"test-card"),body=make("div",undefined,"test-body");
-    card.tabIndex=0;card.setAttribute("role","button");
-    // การ์ดแสดงเฉพาะชื่อการทดสอบและสิ่งส่งตรวจ (ผลการค้นหามีป้ายหมวดเพิ่ม)
-    if(!inCategory)body.append(make("span",categoryName(r.category),"pill"));
-    body.append(make("h3",r.name));
-    body.append(make("p",`สิ่งส่งตรวจ: ${firstVal(r,"specimen")||"-"}`));
-    card.append(body,chevron());
-    card.addEventListener("click",()=>showDetail(r.id));
-    card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showDetail(r.id)}});
-    container.append(card);
-  });
+  if(!list.length){container.append(make("div",emptyText||"ไม่พบรายการตรวจในหมวดนี้","empty"));return}
+  let shown=0;
+  const more=make("button",undefined,"btn secondary more-btn");more.type="button";
+  container.append(more);
+  const addPage=()=>{
+    const frag=document.createDocumentFragment();
+    list.slice(shown,shown+PAGE_SIZE).forEach(r=>frag.append(testCard(r,inCategory)));
+    container.insertBefore(frag,more);
+    shown=Math.min(list.length,shown+PAGE_SIZE);
+    const left=list.length-shown;
+    more.textContent=`แสดงเพิ่มอีก ${Math.min(PAGE_SIZE,left)} รายการ (เหลืออีก ${left.toLocaleString("th-TH")})`;
+    more.classList.toggle("hidden",left<=0);
+  };
+  more.addEventListener("click",addPage);
+  addPage();
 }
+
 function showDetail(id){
   const r=records.find(x=>x.id===id);if(!r)return;
   renderDetail(r,false);
+  try{history.pushState({v:"detail",cat:activeCategory},"")}catch(e){}
 }
+// ปิดหน้ารายละเอียด: ถ้าเปิดมาจากการ์ด ให้ย้อนประวัติ 1 ขั้น (ปุ่มย้อนกลับของเบราว์เซอร์จะได้ทำงานตรงกัน)
+function requestCloseDetail(){
+  if(document.getElementById("detailPanel").classList.contains("hidden"))return;
+  if(history.state&&history.state.v==="detail")history.back();else closeDetailModal();
+}
+// ปุ่มย้อนกลับของเบราว์เซอร์/มือถือ: ปิดรายละเอียด → กลับหน้าเลือกหมวด
+window.addEventListener("popstate",e=>{
+  if(document.body.dataset.page!=="home")return;
+  const st=e.state||{};
+  closeViewer();closeDetailModal();
+  const cat=st.cat&&categories.some(c=>c.id===st.cat)?st.cat:null;
+  if(cat!==activeCategory){activeCategory=cat;renderHome();window.scrollTo({top:0})}
+});
 function renderDetail(r,preview){
   currentDetailId=r.id;
   const panel=document.getElementById("detailPanel"),content=document.getElementById("detailContent");
@@ -1175,7 +1225,7 @@ function imageGrid(imgs,onDelete){
   imgs.forEach((f,i)=>{
     const cell=make("div",undefined,"img-cell");
     const btn=make("button",undefined,"img-thumb");btn.type="button";btn.title="คลิกเพื่อดูรูปขนาดเต็ม";btn.setAttribute("aria-label","ดูรูป "+(f.name||i+1));
-    const im=document.createElement("img");im.src=f.data;im.alt=f.name||"";im.loading="lazy";im.decoding="async";
+    const im=document.createElement("img");im.referrerPolicy="no-referrer";im.src=imgSrc(f,false);im.alt=f.name||"";im.loading="lazy";im.decoding="async";
     btn.append(im);btn.addEventListener("click",()=>openViewer(imgs,i));
     cell.append(btn);
     if(f.name)cell.append(make("span",f.name,"img-name"));
@@ -1192,7 +1242,7 @@ function openViewer(list,i){
 }
 function showViewerImage(){
   const f=viewerList[viewerIdx];if(!f)return;
-  const img=document.getElementById("viewerImg");img.src=f.data;img.alt=f.name||"";
+  const img=document.getElementById("viewerImg");img.src=imgSrc(f,true);img.alt=f.name||"";
   document.getElementById("viewerCap").textContent=(f.name||"")+(viewerList.length>1?`  (${viewerIdx+1} / ${viewerList.length})`:"");
   const multi=viewerList.length>1;
   document.getElementById("viewerPrev").classList.toggle("hidden",!multi);
@@ -1211,28 +1261,45 @@ document.addEventListener("keydown",e=>{
   else if(e.key==="ArrowLeft"){e.preventDefault();stepViewer(-1)}
   else if(e.key==="ArrowRight"){e.preventDefault();stepViewer(1)}
 },true);
-let successTimer=null;
+let successTimer=null,successLeft=0,successStart=0;
+// แจ้งผลสำเร็จแบบกล่องเล็กมุมจอ ปิดเองอัตโนมัติ (เอาเมาส์ชี้ค้างไว้เพื่อหยุดนับเวลา)
 function showSuccess(text,name){
   clearTimeout(successTimer);
-  document.getElementById("successSub").textContent=name?`${text}\n“${name}”`:text;
-  document.getElementById("successSub").style.whiteSpace="pre-line";
-  const pop=document.getElementById("successPop");
-  pop.classList.remove("hidden");
-  document.getElementById("successOk").focus();
-  successTimer=setTimeout(closeSuccess,3000);
+  const pop=document.getElementById("successPop"),sub=document.getElementById("successSub");
+  document.getElementById("successTitle").textContent=text;
+  sub.replaceChildren();
+  const long=!!name&&(name.length>60||name.includes("\n"));
+  if(name)long?sub.append(name):sub.append(make("span",name,"toast-name"));
+  const ms=long?8000:3500;
+  pop.classList.remove("hidden","leaving");
+  // เริ่มอนิเมชันใหม่ทุกครั้ง
+  pop.style.animation="none";void pop.offsetWidth;pop.style.animation="";
+  const bar=document.getElementById("successBar");bar.style.animation="none";void bar.offsetWidth;bar.style.animation="";bar.style.animationDuration=ms+"ms";
+  const tick=pop.querySelector(".sc-tick");tick.style.animation="none";void tick.offsetWidth;tick.style.animation="";
+  successLeft=ms;successStart=Date.now();successTimer=setTimeout(closeSuccess,ms);
 }
-function closeSuccess(){clearTimeout(successTimer);document.getElementById("successPop").classList.add("hidden")}
+function closeSuccess(){
+  clearTimeout(successTimer);
+  const pop=document.getElementById("successPop");
+  if(pop.classList.contains("hidden")||pop.classList.contains("leaving"))return;
+  pop.classList.add("leaving");
+  setTimeout(()=>{if(pop.classList.contains("leaving"))pop.classList.add("hidden");pop.classList.remove("leaving")},220);
+}
 document.getElementById("successOk").addEventListener("click",closeSuccess);
-document.getElementById("successPop").addEventListener("click",e=>{if(e.target.id==="successPop")closeSuccess()});
+document.getElementById("successPop").addEventListener("mouseenter",()=>{clearTimeout(successTimer);successLeft-=Date.now()-successStart});
+document.getElementById("successPop").addEventListener("mouseleave",()=>{const p=document.getElementById("successPop");if(p.classList.contains("hidden"))return;successStart=Date.now();successTimer=setTimeout(closeSuccess,Math.max(800,successLeft))});
 function closeDetailModal(){
   document.getElementById("detailPanel").classList.add("hidden");
   document.body.classList.remove("modal-open");
 }
-document.getElementById("closeDetail").addEventListener("click",closeDetailModal);
-document.getElementById("detailPanel").addEventListener("click",e=>{if(e.target.id==="detailPanel")closeDetailModal()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeSuccess();closeDetailModal()}});
-document.getElementById("backCategories").addEventListener("click",()=>{activeCategory=null;renderHome();window.scrollTo({top:0,behavior:"smooth"})});
-document.getElementById("searchInput").addEventListener("input",()=>{activeCategory=null;renderHome()});
+document.getElementById("closeDetail").addEventListener("click",requestCloseDetail);
+document.getElementById("detailPanel").addEventListener("click",e=>{if(e.target.id==="detailPanel")requestCloseDetail()});
+document.getElementById("backCategories").addEventListener("click",()=>{
+  if(history.state&&history.state.v==="cat"){history.back();return}
+  activeCategory=null;renderHome();window.scrollTo({top:0,behavior:"smooth"});
+});
+let searchTimer=null;
+document.getElementById("searchInput").addEventListener("input",()=>{activeCategory=null;clearTimeout(searchTimer);searchTimer=setTimeout(renderHome,120);document.getElementById("searchClearBtn").classList.toggle("hidden",!document.getElementById("searchInput").value)});
 document.getElementById("searchClearBtn").addEventListener("click",()=>{const i=document.getElementById("searchInput");i.value="";activeCategory=null;renderHome();i.focus()});
 document.getElementById("clearSearch").addEventListener("click",()=>{document.getElementById("searchInput").value="";renderHome()});
 
@@ -1318,27 +1385,35 @@ function startRename(row,current,maxLen,label,save,types){
     const k=checks?checkedTypes(checks):null;
     if(checks&&!k.length){alert("กรุณาเลือกชนิดข้อมูลอย่างน้อย 1 อย่าง");return}
     if(v===current&&(!checks||sameTypes(k,types))){cancelRename();return}
-    if(save(v,k)===false){inp.focus();inp.select()}
+    ok.disabled=true;
+    Promise.resolve(save(v,k)).then(res=>{ok.disabled=false;if(res===false&&inp.isConnected){inp.focus();inp.select()}});
   });
   const line=make("div",undefined,"rename-line");line.append(inp,ok,cancel);
   form.append(line);if(checks)form.append(checks);row.replaceChildren(form);
   inp.focus();inp.select();
 }
+// ---------- จัดการหมวดหมู่ (บันทึกลง Google Sheet) ----------
+async function setCategories(next,msg,name){
+  const r=await commit("saveCategories",{categories:next});
+  if(!r)return false;
+  categories=next;
+  if(activeCategory&&!categories.some(c=>c.id===activeCategory))activeCategory=null;
+  dataChanged();
+  if(msg)showSuccess(msg,name);
+  return true;
+}
 function moveCategory(i,dir){
   const j=i+dir;if(j<0||j>=categories.length)return;
-  const old=categories,list=[...categories];
-  [list[i],list[j]]=[list[j],list[i]];categories=list;
-  if(!persistCategories()){categories=old;return}
-  markUpdated();renderAdmin();renderHome();
+  const list=[...categories];
+  [list[i],list[j]]=[list[j],list[i]];
+  setCategories(list);
 }
-function renameCategory(id,name){
+async function renameCategory(id,name){
   if(categories.some(c=>c.id!==id&&c.name.toLowerCase()===name.toLowerCase())){alert("มีหมวดหมู่ชื่อนี้อยู่แล้ว");return false}
-  const old=categories;
-  categories=categories.map(c=>c.id===id?{...c,name}:c);
-  if(!persistCategories()){categories=old;return false}
-  markUpdated();renderAdmin();renderHome();
-  showSuccess("แก้ไขชื่อหมวดหมู่เรียบร้อยแล้ว",name);
+  const ok=await setCategories(categories.map(c=>c.id===id?{...c,name}:c),"แก้ไขชื่อหมวดหมู่แล้ว",name);
+  return ok?true:false;
 }
+
 // แปลงข้อมูลเมื่อเอาชนิดข้อมูลบางอย่างออกจากหัวข้อ
 function extractDriveUrl(text){
   const m=String(text||"").match(/https:\/\/[^\s]+/);
@@ -1365,59 +1440,52 @@ function convertItems(list,types){
   });
   return {out,lost,changed};
 }
-function renameSection(id,label,types){
+async function renameSection(id,label,types){
   const sec=sections.find(x=>x.id===id);if(!sec)return false;
   if(sections.some(x=>x.id!==id&&x.label.toLowerCase()===label.toLowerCase())){alert("มีหัวข้อชื่อนี้อยู่แล้ว");return false}
   const oldTypes=secTypes(sec);
   const typesChanged=sec.kind!=="name"&&Array.isArray(types)&&!sameTypes(types,oldTypes);
   const removed=typesChanged?oldTypes.filter(t=>!types.includes(t)):[];
-  const oldRecords=records;
-  let recChanged=false;
+  let changedRecords=[];
   if(removed.length){
-    let withData=0,lost=0,changed=0;
-    const next=records.map(r=>{
+    let lost=0,changed=0;
+    records.forEach(r=>{
       const cur=r.vals&&r.vals[id];
-      if(!Array.isArray(cur)||!cur.length)return r;
+      if(!Array.isArray(cur)||!cur.length)return;
       const c=convertItems(cur,types);
-      if(!c.lost&&!c.changed)return r;
-      withData++;lost+=c.lost;changed+=c.changed;
-      return {...r,vals:{...r.vals,[id]:c.out}};
+      if(!c.lost&&!c.changed)return;
+      lost+=c.lost;changed+=c.changed;
+      changedRecords.push({...r,vals:{...r.vals,[id]:c.out}});
     });
-    if(withData){
+    if(changedRecords.length){
       const names=removed.map(t=>TYPE_NAME[t]).join(", ");
-      let msg=`เอาชนิด "${names}" ออกจากหัวข้อ "${sec.label}" ใช่หรือไม่?\n\nมีข้อมูลที่ได้รับผล ${withData} รายการตรวจ`;
+      let msg=`เอาชนิด "${names}" ออกจากหัวข้อ "${sec.label}" ใช่หรือไม่?\n\nมีข้อมูลที่ได้รับผล ${changedRecords.length} รายการตรวจ`;
       if(changed)msg+=`\n• แปลงให้อัตโนมัติ ${changed} ช่อง (ข้อความที่มีลิงก์ Google Drive ↔ ลิงก์)`;
       if(lost)msg+=`\n• ข้อมูล ${lost} ช่องที่แปลงไม่ได้จะถูกลบ\n\nควรดาวน์โหลดไฟล์สำรองไว้ก่อน`;
       if(!confirm(msg))return false;
-      records=next;recChanged=true;
-      if(!persist()){records=oldRecords;return false}
     }
   }
-  if(!changeSections(list=>list.map(x=>x.id===id?(typesChanged?{...x,label,kind:"content",types:[...types]}:{...x,label}):x))){
-    if(recChanged){records=oldRecords;persist()}
-    return false;
-  }
-  showSuccess(typesChanged?"แก้ไขหัวข้อและชนิดข้อมูลเรียบร้อยแล้ว":"แก้ไขชื่อหัวข้อเรียบร้อยแล้ว",label);
+  const ok=await changeSections(list=>list.map(x=>x.id===id?(typesChanged?{...x,label,kind:"content",types:[...types]}:{...x,label}):x),changedRecords);
+  if(!ok)return false;
+  showSuccess(typesChanged?"แก้ไขหัวข้อและชนิดข้อมูลแล้ว":"แก้ไขชื่อหัวข้อแล้ว",label);
+  return true;
 }
 function deleteCategory(id){
   const c=categories.find(x=>x.id===id);if(!c)return;
   const n=records.filter(r=>r.category===id).length;
   if(n>0){alert(`ลบไม่ได้: หมวด "${c.name}" ยังมี ${n} รายการตรวจ\nกรุณาย้ายรายการไปหมวดอื่นหรือลบรายการเหล่านั้นก่อน`);return}
   if(!confirm(`ยืนยันลบหมวดหมู่ "${c.name}" ใช่หรือไม่?`))return;
-  const old=categories;categories=categories.filter(x=>x.id!==id);
-  if(!persistCategories()){categories=old;return}
-  if(activeCategory===id) activeCategory=null;
-  markUpdated();renderAdmin();renderHome();
+  setCategories(categories.filter(x=>x.id!==id),"ลบหมวดหมู่แล้ว",c.name);
 }
-document.getElementById("catForm").addEventListener("submit",e=>{
+document.getElementById("catForm").addEventListener("submit",async e=>{
   e.preventDefault();
   const input=document.getElementById("catName"),name=input.value.trim();
   if(!name)return;
   if(categories.some(c=>c.name.toLowerCase()===name.toLowerCase())){alert("มีหมวดหมู่ชื่อนี้อยู่แล้ว");return}
-  const old=categories;
-  categories=[...categories,{id:"cat-"+Date.now()+"-"+Math.random().toString(36).slice(2,6),name}];
-  if(!persistCategories()){categories=old;return}
-  input.value="";markUpdated();renderAdmin();renderHome();
+  const btn=e.target.querySelector('button[type="submit"]');btn.disabled=true;
+  const ok=await setCategories([...categories,{id:"cat-"+Date.now()+"-"+Math.random().toString(36).slice(2,6),name}],"เพิ่มหมวดหมู่แล้ว",name);
+  btn.disabled=false;
+  if(ok)input.value="";
 });
 
 let pendingFiles={};
@@ -1529,10 +1597,6 @@ async function prepareImage(file){
   const data=c.toDataURL("image/jpeg",0.82);
   return {data,size:Math.round((data.length-data.indexOf(",")-1)*3/4)};
 }
-function storageUsedMB(){
-  let n=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);n+=(k.length+(localStorage.getItem(k)||"").length)*2}}catch(e){}
-  return n/1048576;
-}
 function partLabel(text){return make("span",text,"part-label")}
 function updateBoxButtons(container){
   const rows=container.querySelectorAll(".box-row");
@@ -1616,7 +1680,7 @@ function buildForm(data){
     }
     if(types.includes("image")){
       const part=make("div",undefined,"part");if(multi)part.append(partLabel("รูปภาพ"));
-      const hint=make("div",`เลือกรูปแล้วระบบจะเพิ่มให้ทันที (เลือกได้หลายรูป) ตั้งชื่อที่แสดงได้ด้วยปุ่ม "แก้ชื่อ" ระบบย่อขนาดให้อัตโนมัติ · ใช้พื้นที่ไปแล้วประมาณ ${storageUsedMB().toFixed(1)} จาก 5 MB`,"muted part-hint");
+      const hint=make("div",`เลือกรูปแล้วระบบจะย่อขนาดและอัปโหลดไปเก็บใน Google Drive ให้ทันที (เลือกได้หลายรูป) ตั้งชื่อที่แสดงได้ด้วยปุ่ม "แก้ชื่อ" · อย่าลืมกดบันทึกรายการตรวจ`,"muted part-hint");
       const fileIn=document.createElement("input");fileIn.type="file";fileIn.accept="image/*";fileIn.multiple=true;fileIn.className="hidden";
       const pick=make("button",undefined,"file-pick file-pick-wide");pick.type="button";
       const pickIco=make("span",undefined,"file-pick-ico");pickIco.innerHTML=ATTACH_ICONS.image;
@@ -1629,14 +1693,23 @@ function buildForm(data){
         const files=[...fileIn.files].filter(f=>/^image\//.test(f.type));fileIn.value="";
         if(!files.length)return;
         pick.disabled=true;let fail=0;
+        let shareWarn=false,lastErr="";
         for(let k=0;k<files.length;k++){
-          pickTxt.textContent=`กำลังเตรียมรูป ${k+1} / ${files.length}...`;
+          pickTxt.textContent=`กำลังอัปโหลดรูป ${k+1} / ${files.length}...`;
           try{
             const pr=await prepareImage(files[k]);
-            (pendingFiles[sec.id]=pendingFiles[sec.id]||[]).push({type:"image",name:files[k].name.replace(/\.[^.]+$/,""),data:pr.data,size:pr.size});
-          }catch(e){fail++}
+            const comma=pr.data.indexOf(","),mime=(pr.data.slice(5,comma).split(";")[0])||"image/jpeg";
+            const name=files[k].name.replace(/\.[^.]+$/,"");
+            const up=await apiPost("uploadImage",{name,mime,data:pr.data.slice(comma+1)});
+            if(up.shareWarn)shareWarn=true;
+            (pendingFiles[sec.id]=pendingFiles[sec.id]||[]).push({type:"image",name,fileId:up.fileId,size:pr.size});
+            renderImageList(sec.id,list);
+          }catch(e){
+            if(e&&e.code==="auth"){handleApiError(e);break}
+            fail++;lastErr=friendlyError(e);
+          }
         }
-        status.textContent=fail?`เพิ่มไม่ได้ ${fail} รูป (ไฟล์อาจเสียหายหรือไม่รองรับ)`:"";
+        status.textContent=(fail?`เพิ่มไม่ได้ ${fail} รูป (${lastErr})`:"")+(shareWarn?" · ระบบตั้งค่าแชร์รูปใน Drive ไม่ได้ ผู้ใช้อาจมองไม่เห็นรูป (ดูคู่มือติดตั้ง)":"");
         pickTxt.textContent="＋ เลือกรูปภาพเพื่อแนบ";pick.disabled=false;
         renderImageList(sec.id,list);
       });
@@ -1652,7 +1725,7 @@ function populateForm(data){
   document.getElementById("recordId").value=data.id||"";
   pendingFiles={};
   sections.filter(x=>x.kind!=="name").forEach(x=>{
-    pendingFiles[x.id]=(Array.isArray(data.vals[x.id])?data.vals[x.id]:[]).filter(f=>f&&typeof f==="object"&&(f.data||f.url)).map(f=>({...f}));
+    pendingFiles[x.id]=(Array.isArray(data.vals[x.id])?data.vals[x.id]:[]).filter(f=>f&&typeof f==="object"&&(f.data||f.url||f.fileId)).map(f=>({...f}));
   });
   buildForm(data);
   fillCategorySelect();
@@ -1689,28 +1762,33 @@ document.getElementById("previewBtn").addEventListener("click",()=>{
   const cur=collectForm();
   renderDetail({id:"preview",name:cur.name,short:cur.short,category:cur.category,vals:cur.vals},true);
 });
-document.getElementById("testForm").addEventListener("submit",e=>{
+document.getElementById("testForm").addEventListener("submit",async e=>{
   e.preventDefault();
   const cur=collectForm(),id=cur.id;
   const record={id:id||("test-"+Date.now()+"-"+Math.random().toString(36).slice(2,8)),name:cur.name,short:cur.short,category:cur.category,vals:cur.vals};
   if(!record.category){alert("กรุณาเลือกห้องปฏิบัติการ (หมวดหมู่) ก่อน");return}
   if(!record.name||!record.short){alert("กรุณากรอกชื่อรายการ ชื่อย่อ และหมวดหมู่");return}
-  const duplicate=records.find(r=>r.id!==id && (r.short.toLowerCase()===record.short.toLowerCase() || r.name.toLowerCase()===record.name.toLowerCase()));
+  const duplicate=records.find(r=>r.id!==id && ((r.short||"").toLowerCase()===record.short.toLowerCase() || r.name.toLowerCase()===record.name.toLowerCase()));
   if(duplicate && !confirm(`พบรายการชื่อหรือชื่อย่อซ้ำกับ ${duplicate.name} ต้องการบันทึกต่อหรือไม่?`))return;
-  const previous=records.map(x=>({...x}));
-  if(id){const i=records.findIndex(r=>r.id===id);if(i<0){alert("ไม่พบรายการที่ต้องการแก้ไข");return}records[i]=record}
-  else records.push(record);
-  if(!persist()){records=previous;return}
-  markUpdated();
+  const btn=document.getElementById("saveButton");
+  if(btn.disabled)return;
+  btn.disabled=true;
+  const r=await commit("saveRecords",{records:[record]},id?"กำลังบันทึกการแก้ไข...":"กำลังเพิ่มรายการ...");
+  btn.disabled=false;
+  if(!r)return;
+  const i=records.findIndex(x=>x.id===record.id);
+  if(i>=0)records[i]=record;else records.push(record);
   if(adminCat!=="__all")adminCat=record.category;
-  closeEditModal();resetForm();if(id)adminTab="list";renderAdmin();renderHome();
-  showSuccess(id?"แก้ไขรายการตรวจเรียบร้อยแล้ว":"เพิ่มรายการตรวจเรียบร้อยแล้ว",record.name);
+  closeEditModal();resetForm();if(id)adminTab="list";dataChanged();
+  showSuccess(id?"บันทึกการแก้ไขแล้ว":"เพิ่มรายการตรวจแล้ว",record.name);
 });
+let editSnapshot="";
 function openEditModal(){
   document.getElementById("editMount").appendChild(document.getElementById("testForm"));
   document.getElementById("editModal").classList.remove("hidden");
   document.body.style.overflow="hidden";
   document.getElementById("editMount").scrollTop=0;
+  editSnapshot=JSON.stringify(collectForm());
 }
 function closeEditModal(){
   const m=document.getElementById("editModal");
@@ -1719,10 +1797,22 @@ function closeEditModal(){
   document.querySelector('.tab-panel[data-tab="form"]').appendChild(document.getElementById("testForm"));
   resetForm();
 }
-document.getElementById("closeEdit").addEventListener("click",closeEditModal);
-document.getElementById("cancelEdit").addEventListener("click",closeEditModal);
-document.getElementById("editModal").addEventListener("mousedown",e=>{if(e.target.id==="editModal")closeEditModal()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("detailPanel").classList.contains("hidden")&&document.getElementById("successPop").classList.contains("hidden"))closeEditModal()});
+// ปิดหน้าต่างแก้ไข: ถามก่อนถ้ามีการแก้ไขที่ยังไม่ได้บันทึก
+function requestCloseEditModal(){
+  if(document.getElementById("editModal").classList.contains("hidden"))return;
+  if(JSON.stringify(collectForm())!==editSnapshot&&!confirm("มีการแก้ไขที่ยังไม่ได้บันทึก\nต้องการปิดโดยไม่บันทึกใช่หรือไม่?"))return;
+  closeEditModal();
+}
+document.getElementById("closeEdit").addEventListener("click",requestCloseEditModal);
+document.getElementById("cancelEdit").addEventListener("click",requestCloseEditModal);
+document.getElementById("editModal").addEventListener("mousedown",e=>{if(e.target.id==="editModal")requestCloseEditModal()});
+// ปุ่ม Esc ปิดทีละชั้น: รูปขยาย → หน้ารายละเอียด/ตัวอย่าง → หน้าต่างแก้ไข → การแจ้งเตือน
+document.addEventListener("keydown",e=>{
+  if(e.key!=="Escape"||e.defaultPrevented)return;
+  if(!document.getElementById("detailPanel").classList.contains("hidden")){e.preventDefault();requestCloseDetail();return}
+  if(!document.getElementById("editModal").classList.contains("hidden")){e.preventDefault();requestCloseEditModal();return}
+  closeSuccess();
+});
 function editRecord(id){
   const r=records.find(x=>x.id===id);if(!r)return;
   populateForm(r);
@@ -1731,14 +1821,20 @@ function editRecord(id){
 }
 
 // ---------- จัดการหัวข้อ ----------
-function changeSections(mutator){
+async function changeSections(mutator,changedRecords){
   const cur=collectForm();
-  const old=sections;
-  sections=mutator(old.map(x=>({...x})));
-  if(!persistSections()){sections=old;return false}
-  markUpdated();populateForm(cur);renderAdmin();renderHome();
+  const next=mutator(sections.map(x=>({...x})));
+  const r=await commit("saveSections",{sections:next,records:changedRecords||[]});
+  if(!r)return false;
+  sections=next;
+  if(changedRecords&&changedRecords.length){
+    const m=new Map(changedRecords.map(x=>[x.id,x]));
+    records=records.map(x=>m.get(x.id)||x);
+  }
+  populateForm(cur);dataChanged();
   return true;
 }
+
 function renderSectionAdmin(){
   const box=document.getElementById("secAdminList");box.replaceChildren();
   document.getElementById("secTotal").textContent=`${sections.length} หัวข้อ`;
@@ -1762,33 +1858,39 @@ function renderSectionAdmin(){
     row.append(left,acts);box.append(row);
   });
 }
-function deleteSection(id){
+async function deleteSection(id){
   const sec=sections.find(x=>x.id===id);if(!sec||sec.kind==="name")return;
   const n=records.filter(r=>r.vals&&Array.isArray(r.vals[id])&&r.vals[id].length).length;
   const msg=`ยืนยันลบหัวข้อ "${sec.label}" ใช่หรือไม่?`+(n?`\nข้อมูลในหัวข้อนี้ของ ${n} รายการตรวจจะถูกลบทิ้งด้วย (ควรดาวน์โหลดไฟล์สำรองไว้ก่อน)`:"");
   if(!confirm(msg))return;
-  const oldRecords=records;
-  records=records.map(r=>{const v={...(r.vals||{})};delete v[id];return {...r,vals:v}});
-  if(!persist()){records=oldRecords;return}
-  if(!changeSections(list=>list.filter(x=>x.id!==id))){records=oldRecords;persist()}
+  records=records.map(r=>{if(!r.vals||!(id in r.vals))return r;const v={...r.vals};delete v[id];return {...r,vals:v}});
+  if(await changeSections(list=>list.filter(x=>x.id!==id)))showSuccess("ลบหัวข้อแล้ว",sec.label);
 }
-document.getElementById("secForm").addEventListener("submit",e=>{
+document.getElementById("secForm").addEventListener("submit",async e=>{
   e.preventDefault();
   const input=document.getElementById("secName"),label=input.value.trim(),types=checkedTypes(document.getElementById("secTypes"));
   if(!label)return;
   if(!types.length){alert("กรุณาเลือกชนิดข้อมูลอย่างน้อย 1 อย่าง");return}
   if(sections.some(x=>x.label.toLowerCase()===label.toLowerCase())){alert("มีหัวข้อชื่อนี้อยู่แล้ว");return}
-  if(changeSections(list=>[...list,{id:"sec-"+Date.now()+"-"+Math.random().toString(36).slice(2,6),label,kind:"content",types}])){
+  const btn=e.target.querySelector('button[type="submit"]');btn.disabled=true;
+  const ok=await changeSections(list=>[...list,{id:"sec-"+Date.now()+"-"+Math.random().toString(36).slice(2,6),label,kind:"content",types}]);
+  btn.disabled=false;
+  if(ok){
     input.value="";document.querySelectorAll("#secTypes input").forEach(c=>c.checked=c.value==="text");
+    showSuccess("เพิ่มหัวข้อแล้ว",label);
   }
 });
-function deleteRecord(id){
+async function deleteRecord(id){
   const r=records.find(x=>x.id===id);if(!r)return;
   if(!confirm(`ยืนยันลบรายการ ${r.name} ใช่หรือไม่?`))return;
-  const old=records;records=records.filter(x=>x.id!==id);
-  if(!persist()){records=old;return}
-  markUpdated();resetForm();renderAdmin();renderHome();
+  if(!await commit("deleteRecord",{id},"กำลังลบรายการ..."))return;
+  records=records.filter(x=>x.id!==id);
+  // ล้างฟอร์มเฉพาะเมื่อฟอร์มกำลังแสดงรายการที่ถูกลบ (ไม่ล้างรายการใหม่ที่กรอกค้างไว้)
+  if(document.getElementById("recordId").value===id)resetForm();
+  dataChanged();
+  showSuccess("ลบรายการตรวจแล้ว",r.name);
 }
+
 let adminTab="cat";
 function showAdminTab(id){
   if(id!==adminTab)cancelRename();
@@ -1799,7 +1901,7 @@ function showAdminTab(id){
   if(strip&&act&&strip.scrollWidth>strip.clientWidth)strip.scrollTo({left:act.offsetLeft-(strip.clientWidth-act.offsetWidth)/2,behavior:"smooth"});
 }
 document.querySelectorAll(".atab").forEach(b=>b.addEventListener("click",()=>{showAdminTab(b.dataset.go);const t=document.querySelector(".admin-tabs");if(t&&t.getBoundingClientRect().top<0)t.scrollIntoView({behavior:"smooth",block:"start"})}));
-let adminCat="";
+let adminCat="",adminShown=200;
 function renderAdmin(){
   activeRename=null;
   renderCategoryAdmin();renderSectionAdmin();fillCategorySelect();
@@ -1808,91 +1910,106 @@ function renderAdmin(){
   // ตัวเลือกหมวดหมู่สำหรับกรองตารางรายการตรวจ
   const sel=document.getElementById("adminCategoryFilter");
   if(adminCat&&adminCat!=="__all"&&!categories.some(c=>c.id===adminCat))adminCat="";
+  const counts={};records.forEach(r=>{counts[r.category]=(counts[r.category]||0)+1});
   sel.replaceChildren();
   const o0=make("option","— เลือกหมวดหมู่ —");o0.value="";sel.append(o0);
   const oa=make("option",`ทุกหมวดหมู่ (${records.length})`);oa.value="__all";sel.append(oa);
-  sortedCategories().forEach(c=>{const o=make("option",`${c.name} (${records.filter(r=>r.category===c.id).length})`);o.value=c.id;sel.append(o)});
+  sortedCategories().forEach(c=>{const o=make("option",`${c.name} (${counts[c.id]||0})`);o.value=c.id;sel.append(o)});
+  const noCat=records.filter(r=>!categories.some(c=>c.id===r.category)).length;
+  if(noCat){const o=make("option",`ยังไม่ได้ระบุหมวด (${noCat})`);o.value="__none";sel.append(o)}
+  if(adminCat==="__none"&&!noCat)adminCat="";
   sel.value=adminCat;
   const chosen=!!adminCat;
   document.getElementById("adminListArea").classList.toggle("hidden",!chosen);
   document.getElementById("adminPick").classList.toggle("hidden",chosen);
   const tbody=document.getElementById("adminTable");tbody.replaceChildren();
+  const more=document.getElementById("adminMore");
   let found=[];
   if(chosen){
     const q=document.getElementById("adminSearch").value.trim().toLowerCase();
-    found=sortedRecords(records.filter(r=>(adminCat==="__all"||r.category===adminCat)&&adminMatches(r,q)));
-    found.forEach(r=>{
+    const inCat=r=>adminCat==="__all"||(adminCat==="__none"?!categories.some(c=>c.id===r.category):r.category===adminCat);
+    found=sortedRecords(records.filter(r=>inCat(r)&&adminMatches(r,q)));
+    found.slice(0,adminShown).forEach(r=>{
       const tr=document.createElement("tr");
-      [r.name,categoryName(r.category)].forEach(v=>tr.append(make("td",v)));
+      [r.name,r.category?categoryName(r.category):"— ยังไม่ได้ระบุ —"].forEach(v=>tr.append(make("td",v)));
       const td=make("td"),actions=make("div",undefined,"actions");
       const edit=make("button","แก้ไข","btn small");edit.type="button";edit.addEventListener("click",()=>editRecord(r.id));
       const del=make("button","ลบ","btn danger small");del.type="button";del.addEventListener("click",()=>deleteRecord(r.id));
       actions.append(edit,del);td.append(actions);tr.append(td);tbody.append(tr);
     });
   }
-  document.getElementById("adminTotal").textContent=chosen?`แสดง ${found.length} จาก ${records.length} รายการ`:`${records.length} รายการทั้งหมด`;
+  const left=found.length-Math.min(found.length,adminShown);
+  more.classList.toggle("hidden",!chosen||left<=0);
+  more.textContent=`แสดงเพิ่ม (เหลืออีก ${left.toLocaleString("th-TH")} รายการ)`;
+  document.getElementById("adminTotal").textContent=chosen?`พบ ${found.length.toLocaleString("th-TH")} จาก ${records.length.toLocaleString("th-TH")} รายการ`:`${records.length.toLocaleString("th-TH")} รายการทั้งหมด`;
   document.getElementById("adminEmpty").classList.toggle("hidden",!chosen||found.length!==0);
 }
-document.getElementById("adminCategoryFilter").addEventListener("change",e=>{adminCat=e.target.value;document.getElementById("adminSearch").value="";renderAdmin()});
-document.getElementById("adminSearch").addEventListener("input",renderAdmin);
-
-function storedUpdated(){try{return localStorage.getItem(UPDATED_KEY)||null}catch(e){return null}}
-document.getElementById("exportData").addEventListener("click",()=>{
-  const blob=new Blob([JSON.stringify({categories,sections,records,lastUpdated:storedUpdated()},null,2)],{type:"application/json"});
-  const url=URL.createObjectURL(blob);const a=document.createElement("a");
-  a.href=url;a.download="PNK_Lab_Test_Guide_Backup.json";a.click();URL.revokeObjectURL(url);
+document.getElementById("adminCategoryFilter").addEventListener("change",e=>{adminCat=e.target.value;adminShown=200;document.getElementById("adminSearch").value="";renderAdmin()});
+let adminSearchTimer=null;
+document.getElementById("adminSearch").addEventListener("input",()=>{clearTimeout(adminSearchTimer);adminSearchTimer=setTimeout(()=>{adminShown=200;renderAdmin()},150)});
+document.getElementById("adminMore").addEventListener("click",()=>{adminShown+=200;renderAdmin()});
+document.getElementById("refreshData").addEventListener("click",async()=>{
+  setBusy(true,"กำลังโหลดข้อมูลล่าสุด...");
+  try{await refreshData(false,true)}finally{setBusy(false)}
+  showSuccess("โหลดข้อมูลล่าสุดแล้ว",`${records.length.toLocaleString("th-TH")} รายการตรวจ`);
 });
-document.getElementById("exportSite").addEventListener("click",async()=>{
-  try{
-    const res=await fetch(location.href.split("#")[0],{cache:"no-store"});
-    if(!res.ok)throw new Error("fetch");
-    let html=await res.text();
-    const re=/(<script type="application\/json" id="seedData">)[\s\S]*?(<\/script>)/;
-    if(!re.test(html))throw new Error("tpl");
-    const seed={rev:String(Date.now()),categories,sections,records,lastUpdated:storedUpdated()};
-    const json=JSON.stringify(seed).replace(/</g,"\\u003c").replace(/\u2028|\u2029/g,"");
-    html=html.replace(re,(m,a,b)=>a+json+b);
-    const blob=new Blob([html],{type:"text/html;charset=utf-8"});
-    const url=URL.createObjectURL(blob);const a=document.createElement("a");
-    a.href=url;a.download="lab-test-guide-v3.html";a.click();URL.revokeObjectURL(url);
-    try{localStorage.setItem(SEED_REV_KEY,seed.rev);localStorage.removeItem(DIRTY_KEY)}catch(e){}
-    showSuccess("สร้างไฟล์เว็บฉบับอัปเดตแล้ว","นำไฟล์ที่ดาวน์โหลดไปอัปโหลดทับไฟล์เดิมบนเว็บไซต์");
-  }catch(err){
-    alert("สร้างไฟล์จากหน้านี้ไม่ได้ (ใช้ได้เมื่อเปิดผ่านเว็บไซต์จริง ไม่ใช่เปิดไฟล์จากเครื่องโดยตรง)\nให้กด \"ดาวน์โหลดข้อมูลสำรอง (.json)\" แล้วส่งไฟล์ให้ผู้ช่วยฝังข้อมูลลงในเว็บแทน");
-  }
+
+document.getElementById("exportData").addEventListener("click",()=>{
+  const blob=new Blob([JSON.stringify({categories,sections,records,lastUpdated:lastUpdatedIso},null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);const a=document.createElement("a");
+  a.href=url;a.download="PNK_Lab_Test_Guide_Backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
 });
 document.getElementById("importData").addEventListener("click",()=>document.getElementById("importFile").click());
 document.getElementById("importFile").addEventListener("change",async e=>{
   const file=e.target.files[0];if(!file)return;
-  try{
-    const raw=JSON.parse(await file.text());
-    const newRecords=Array.isArray(raw)?raw:raw&&raw.records;
-    const newCategories=Array.isArray(raw)?categories:raw&&raw.categories;
-    const validCats=Array.isArray(newCategories)&&newCategories.every(c=>c&&typeof c.id==="string"&&typeof c.name==="string");
-    const newSections=!Array.isArray(raw)&&raw&&raw.sections?raw.sections:null;
-    if(newSections&&!validSections(newSections))throw new Error("invalid");
-    const valid=validCats&&Array.isArray(newRecords)&&newRecords.every(r=>r&&typeof r.id==="string"&&typeof r.name==="string"&&typeof r.short==="string"&&newCategories.some(c=>c.id===r.category));
-    if(!valid)throw new Error("invalid");
-    if(!confirm("การนำเข้าจะแทนที่รายการตรวจ หมวดหมู่ และหัวข้อทั้งหมดในเบราว์เซอร์นี้ ต้องการดำเนินการหรือไม่?"))return;
-    const old=records,oldCats=categories,oldSecs=sections;
-    records=newRecords.map(migrateRecord);categories=newCategories;if(newSections)sections=newSections;
-    if(!persist()||!persistCategories()||!persistSections()){records=old;categories=oldCats;sections=oldSecs;return}
-    activeCategory=null;
-    markUpdated(!Array.isArray(raw)&&raw.lastUpdated?raw.lastUpdated:undefined);
-    resetForm();renderAdmin();renderHome();alert("นำเข้าข้อมูลสำเร็จ");
-  }catch(err){alert("ไฟล์ไม่ถูกต้องหรือไม่ใช่ไฟล์สำรองของระบบนี้")}
-  finally{e.target.value=""}
+  let raw;
+  try{raw=JSON.parse(await file.text())}catch(err){alert("ไฟล์ไม่ถูกต้องหรือไม่ใช่ไฟล์สำรองของระบบนี้");e.target.value="";return}
+  e.target.value="";
+  const newRecords=Array.isArray(raw)?raw:raw&&raw.records;
+  const newCategories=Array.isArray(raw)?categories:raw&&raw.categories;
+  const validCats=Array.isArray(newCategories)&&newCategories.every(c=>c&&typeof c.id==="string"&&typeof c.name==="string");
+  const newSections=!Array.isArray(raw)&&raw&&raw.sections?raw.sections:null;
+  const valid=validCats&&(!newSections||validSections(newSections))&&Array.isArray(newRecords)&&newRecords.every(r=>r&&typeof r.id==="string"&&typeof r.name==="string");
+  if(!valid){alert("ไฟล์ไม่ถูกต้องหรือไม่ใช่ไฟล์สำรองของระบบนี้");return}
+  // รูป/ไฟล์ที่ฝังอยู่ในไฟล์สำรองแบบเก่า เก็บลง Google Sheet ไม่ได้ (ต้องแนบใหม่ หรือใช้ลิงก์ Google Drive)
+  let dropped=0;
+  const recs=newRecords.map(migrateRecord).map(r=>{
+    const vals={};
+    Object.entries(r.vals||{}).forEach(([k,list])=>{vals[k]=(Array.isArray(list)?list:[]).filter(v=>{const bad=v&&typeof v==="object"&&!v.url&&!v.fileId;if(bad)dropped++;return !bad})});
+    return {...r,short:String(r.short||""),vals};
+  });
+  let msg=`นำเข้า ${recs.length.toLocaleString("th-TH")} รายการตรวจ จากไฟล์นี้?\n\nข้อมูลใน Google Sheet ทั้งหมด (รายการตรวจ หมวดหมู่ หัวข้อ) จะถูกแทนที่ และทุกเครื่องจะเห็นข้อมูลชุดนี้`;
+  if(dropped)msg+=`\n\nหมายเหตุ: มีรูป/ไฟล์ที่ฝังอยู่ในไฟล์สำรอง ${dropped} รายการ ซึ่งนำเข้าไม่ได้ ต้องแนบใหม่ภายหลัง`;
+  if(!confirm(msg))return;
+  const secs=newSections||sections;
+  const r=await commit("importAll",{categories:newCategories,sections:secs,records:recs},"กำลังนำเข้าข้อมูล...");
+  if(!r)return;
+  categories=newCategories;sections=secs;records=recs;activeCategory=null;
+  resetForm();dataChanged();
+  showSuccess("นำเข้าข้อมูลแล้ว",`${recs.length.toLocaleString("th-TH")} รายการตรวจ`);
 });
-populateForm(null);renderHome();renderAdmin();showUpdated();
-// เมนู Admin แสดงเฉพาะเมื่อเปิดด้วยลิงก์ ?admin หรือ #admin หรือเบราว์เซอร์นี้มีบัญชีผู้ดูแลแล้ว
+
+// ---------- เริ่มทำงาน ----------
+populateForm(null);renderHome();renderAdminGate();showUpdated();
+// เมนู Admin แสดงเฉพาะเมื่อเปิดด้วยลิงก์ ?admin หรือ #admin หรือเข้าสู่ระบบอยู่
 (function(){
   let want=false;
   try{want=new URLSearchParams(location.search).has("admin")||location.hash==="#admin"}catch(e){}
-  if(want||getAuth()){
+  if(want||isLoggedIn()){
     document.getElementById("adminNavBtn").classList.remove("hidden");
     if(want)showPage("admin");
   }
 })();
+(async function boot(){
+  if(!apiReady()){renderHome();return}
+  const c=await cacheDB.get("data");
+  if(c&&Array.isArray(c.records)&&!dataReady){applyData(c);rerenderAfterRefresh(true)}
+  await refreshData(true);
+  // เช็กข้อมูลใหม่ทุก 1 นาทีขณะเปิดหน้าเว็บอยู่ และทุกครั้งที่กลับมาที่หน้านี้
+  setInterval(()=>{if(document.visibilityState==="visible")refreshData(true)},60000);
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")refreshData(true)});
+})();
+
 </script>
 </body>
 </html>
