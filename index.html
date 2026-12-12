@@ -598,6 +598,24 @@ a.btn{text-decoration:none}
   .sl-total{white-space:nowrap;font-size:12.5px;padding:4px 10px}
   .sl-total b{font-size:1.15em;margin:0 4px}
 }
+
+/* pop up แบบแก้ไข (ฟ้าพาสเทล) และแบบลบ (ชมพูแดงพาสเทล) */
+.savepop[data-variant=edit] .savepop-top{background:radial-gradient(160px 90px at 85% 0%,rgba(255,255,255,.6),transparent 70%),linear-gradient(135deg,#e8f1fd 0%,#d4e4fa 55%,#bcd3f5 100%)}
+.savepop[data-variant=edit] .savepop-check{background:linear-gradient(145deg,#5b95e0,#2f62b0);box-shadow:0 0 0 7px #fff,0 12px 24px rgba(47,98,176,.32)}
+.savepop[data-variant=edit] .savepop-name{background:#eef4fd;border-color:#cfe0f7;color:#2a5597}
+.savepop[data-variant=edit] .savepop-bar{background:#eef3fb}
+.savepop[data-variant=edit] .savepop-bar span{background:linear-gradient(90deg,#9cbdee,#2f62b0)}
+.savepop[data-variant=edit] .savepop-card .btn{background:#2f62b0}
+.savepop[data-variant=edit] .savepop-card .btn:hover{background:#264f90}
+.savepop[data-variant=delete] .savepop-top{background:radial-gradient(160px 90px at 85% 0%,rgba(255,255,255,.6),transparent 70%),linear-gradient(135deg,#fdeef0 0%,#fadadf 55%,#f5c3cb 100%)}
+.savepop[data-variant=delete] .savepop-check{background:linear-gradient(145deg,#e7707c,#c23b4a);box-shadow:0 0 0 7px #fff,0 12px 24px rgba(194,59,74,.3)}
+.savepop[data-variant=delete] .savepop-check svg{stroke-width:3.6}
+.savepop[data-variant=edit] .savepop-check svg{stroke-width:3.6}
+.savepop[data-variant=delete] .savepop-name{background:#fdf0f2;border-color:#f5d3d9;color:#a3303e;text-decoration:line-through;text-decoration-color:rgba(163,48,62,.45)}
+.savepop[data-variant=delete] .savepop-bar{background:#fbeef0}
+.savepop[data-variant=delete] .savepop-bar span{background:linear-gradient(90deg,#f2a9b3,#c23b4a)}
+.savepop[data-variant=delete] .savepop-card .btn{background:#c23b4a}
+.savepop[data-variant=delete] .savepop-card .btn:hover{background:#a3303e}
 </style>
 </head>
 <body data-page="home">
@@ -825,7 +843,7 @@ a.btn{text-decoration:none}
 // =====================================================================
 // ตั้งค่า: วาง URL ของ Web app จาก Google Apps Script (ลงท้ายด้วย /exec)
 // ระหว่างเครื่องหมายคำพูดด้านล่าง ดูวิธีในคู่มือติดตั้ง
-const API_URL = "https://script.google.com/macros/s/AKfycbwYWH6hFegw6LfukPaU8HhU4r5bfsrjBkSku1OPZQHwcvRxZUhSteKuVG3FSoj7c92Q/exec";
+const API_URL = "";
 // =====================================================================
 const TOKEN_KEY="pnk_lab_guide_token",USER_KEY="pnk_lab_guide_user",SHEET_KEY="pnk_lab_guide_sheet";
 let categories=[],records=[],dataRev="",lastUpdatedIso=null,dataReady=false,loadError="";
@@ -1404,14 +1422,23 @@ document.getElementById("successPop").addEventListener("mouseenter",()=>{clearTi
 document.getElementById("successPop").addEventListener("mouseleave",()=>{const p=document.getElementById("successPop");if(p.classList.contains("hidden"))return;successStart=Date.now();successTimer=setTimeout(closeSuccess,Math.max(800,successLeft))});
 // pop up กลางจอ เมื่อบันทึกรายการตรวจ (ปิดเองใน 3.5 วินาที หรือกดตกลง / คลิกพื้นหลัง / Esc)
 let savePopTimer=null,savePopLeft=0,savePopStart=0;
-function showSavePop(title,name){
+// รูปแบบ pop up: add = เพิ่ม (ส้มพาสเทล ✓) · edit = แก้ไข (ฟ้าพาสเทล ✎) · delete = ลบ (ชมพูแดงพาสเทล 🗑)
+const SAVEPOP_ICONS={
+  add:'<path class="savepop-tick" pathLength="50" d="M14 27.5l8.5 8.5L38 18.5"/>',
+  edit:'<path class="savepop-tick" pathLength="50" d="M30.5 15.5l6 6L22 36l-7.5 1.5L16 30z"/><path class="savepop-tick" pathLength="50" d="M27.5 18.5l6 6"/>',
+  delete:'<path class="savepop-tick" pathLength="50" d="M15 18h22M21.5 18v-3h9v3M18 18l1.5 18.5h13L34 18"/><path class="savepop-tick" pathLength="50" d="M23.5 23v9M28.5 23v9"/>'
+};
+function showSavePop(title,name,variant){
   clearTimeout(savePopTimer);closeSuccess();
   const pop=document.getElementById("savePop"),sub=document.getElementById("savePopSub");
+  variant=SAVEPOP_ICONS[variant]?variant:"add";
+  pop.dataset.variant=variant;
+  pop.querySelector(".savepop-check svg").innerHTML=SAVEPOP_ICONS[variant];
   document.getElementById("savePopTitle").textContent=title;
   sub.replaceChildren();if(name)sub.append(make("span",name,"savepop-name"));
   pop.classList.remove("hidden","leaving");
   const card=pop.querySelector(".savepop-card");
-  [card,pop.querySelector(".savepop-check"),pop.querySelector(".savepop-tick")].forEach(el=>{el.style.animation="none";void el.offsetWidth;el.style.animation=""});
+  [card,pop.querySelector(".savepop-check"),...pop.querySelectorAll(".savepop-tick")].forEach(el=>{el.style.animation="none";void el.offsetWidth;el.style.animation=""});
   const ms=3500,bar=document.getElementById("savePopBar");
   bar.style.animation="none";void bar.offsetWidth;bar.style.animation="";bar.style.animationDuration=ms+"ms";
   document.getElementById("savePopOk").focus({preventScroll:true});
@@ -1534,13 +1561,13 @@ function startRename(row,current,maxLen,label,save,types){
   inp.focus();inp.select();
 }
 // ---------- จัดการหมวดหมู่ (บันทึกลง Google Sheet) ----------
-async function setCategories(next,msg,name){
+async function setCategories(next,msg,name,variant){
   const r=await commit("saveCategories",{categories:next});
   if(!r)return false;
   categories=next;
   if(activeCategory&&!categories.some(c=>c.id===activeCategory))activeCategory=null;
   dataChanged();
-  if(msg)showSuccess(msg,name);
+  if(msg)showSavePop(msg,name,variant);
   return true;
 }
 function moveCategory(i,dir){
@@ -1551,7 +1578,7 @@ function moveCategory(i,dir){
 }
 async function renameCategory(id,name){
   if(categories.some(c=>c.id!==id&&c.name.toLowerCase()===name.toLowerCase())){alert("มีหมวดหมู่ชื่อนี้อยู่แล้ว");return false}
-  const ok=await setCategories(categories.map(c=>c.id===id?{...c,name}:c),"แก้ไขชื่อหมวดหมู่แล้ว",name);
+  const ok=await setCategories(categories.map(c=>c.id===id?{...c,name}:c),"แก้ไขชื่อหมวดหมู่เรียบร้อย",name,"edit");
   return ok?true:false;
 }
 
@@ -1608,7 +1635,7 @@ async function renameSection(id,label,types){
   }
   const ok=await changeSections(list=>list.map(x=>x.id===id?(typesChanged?{...x,label,kind:"content",types:[...types]}:{...x,label}):x),changedRecords);
   if(!ok)return false;
-  showSuccess(typesChanged?"แก้ไขหัวข้อและชนิดข้อมูลแล้ว":"แก้ไขชื่อหัวข้อแล้ว",label);
+  showSavePop(typesChanged?"แก้ไขหัวข้อและชนิดข้อมูลเรียบร้อย":"แก้ไขชื่อหัวข้อเรียบร้อย",label,"edit");
   return true;
 }
 function deleteCategory(id){
@@ -1616,7 +1643,7 @@ function deleteCategory(id){
   const n=records.filter(r=>r.category===id).length;
   if(n>0){alert(`ลบไม่ได้: หมวด "${c.name}" ยังมี ${n} รายการตรวจ\nกรุณาย้ายรายการไปหมวดอื่นหรือลบรายการเหล่านั้นก่อน`);return}
   if(!confirm(`ยืนยันลบหมวดหมู่ "${c.name}" ใช่หรือไม่?`))return;
-  setCategories(categories.filter(x=>x.id!==id),"ลบหมวดหมู่แล้ว",c.name);
+  setCategories(categories.filter(x=>x.id!==id),"ลบหมวดหมู่เรียบร้อย",c.name,"delete");
 }
 document.getElementById("catForm").addEventListener("submit",async e=>{
   e.preventDefault();
@@ -1921,7 +1948,7 @@ document.getElementById("testForm").addEventListener("submit",async e=>{
   if(i>=0)records[i]=record;else records.push(record);
   if(adminCat!=="__all")adminCat=record.category;
   closeEditModal();resetForm();if(id)adminTab="list";dataChanged();
-  showSavePop(id?"บันทึกการแก้ไขเรียบร้อย":"เพิ่มรายการตรวจเรียบร้อย",record.name);
+  showSavePop(id?"บันทึกการแก้ไขเรียบร้อย":"เพิ่มรายการตรวจเรียบร้อย",record.name,id?"edit":"add");
 });
 let editSnapshot="";
 function openEditModal(){
@@ -2006,7 +2033,7 @@ async function deleteSection(id){
   const msg=`ยืนยันลบหัวข้อ "${sec.label}" ใช่หรือไม่?`+(n?`\nข้อมูลในหัวข้อนี้ของ ${n} รายการตรวจจะถูกลบทิ้งด้วย (ควรดาวน์โหลดไฟล์สำรองไว้ก่อน)`:"");
   if(!confirm(msg))return;
   records=records.map(r=>{if(!r.vals||!(id in r.vals))return r;const v={...r.vals};delete v[id];return {...r,vals:v}});
-  if(await changeSections(list=>list.filter(x=>x.id!==id)))showSuccess("ลบหัวข้อแล้ว",sec.label);
+  if(await changeSections(list=>list.filter(x=>x.id!==id)))showSavePop("ลบหัวข้อเรียบร้อย",sec.label,"delete");
 }
 document.getElementById("secForm").addEventListener("submit",async e=>{
   e.preventDefault();
@@ -2030,7 +2057,7 @@ async function deleteRecord(id){
   // ล้างฟอร์มเฉพาะเมื่อฟอร์มกำลังแสดงรายการที่ถูกลบ (ไม่ล้างรายการใหม่ที่กรอกค้างไว้)
   if(document.getElementById("recordId").value===id)resetForm();
   dataChanged();
-  showSuccess("ลบรายการตรวจแล้ว",r.name);
+  showSavePop("ลบรายการตรวจเรียบร้อย",r.name,"delete");
 }
 
 let adminTab="cat";
