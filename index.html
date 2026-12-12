@@ -471,6 +471,26 @@ footer{max-width:1040px;margin:0 auto;text-align:center;color:#87958f;font-size:
 .sl-total{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:500;color:var(--brand-800);background:var(--brand-50);border:1px solid var(--brand-100);border-radius:999px;padding:5px 12px;white-space:nowrap}
 .sl-total b{font-size:15px;font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums}
 @media(max-width:700px){.sl-title{font-size:18px;white-space:nowrap}.section-label{flex-wrap:wrap}.sl-title::before{height:20px}.sl-line{display:none}.section-label{justify-content:space-between;gap:8px}.sl-total{font-size:12px;padding:4px 10px}.sl-total b{font-size:14px}}
+
+/* bottom nav: two big buttons (mobile) */
+@media(max-width:700px){
+  nav{left:0;right:0;bottom:0;padding:10px 12px calc(12px + env(safe-area-inset-bottom));border:0;border-top:1px solid #dbe4e1;border-radius:0;
+    background:#fff;box-shadow:0 -8px 22px rgba(16,40,36,.10);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .nav-inner{gap:10px;max-width:560px}
+  .nav-btn{flex:1;flex-direction:row;align-items:center;justify-content:center;gap:8px;padding:12px 8px;min-height:50px;border-radius:14px;
+    background:#fff;color:var(--brand);border:2px solid var(--brand);font-size:15px;font-weight:700;white-space:nowrap;box-shadow:none;transition:background .2s,color .2s,box-shadow .2s}
+  .nav-btn::before{content:none}
+  .nav-btn:hover{background:var(--brand-50);color:var(--brand-800)}
+  .nav-btn.active,.nav-btn.active:hover{background:var(--brand);color:#fff;border-color:var(--brand);box-shadow:0 6px 16px rgba(8,127,112,.35)}
+  .nav-ico{display:block;box-sizing:border-box;width:21px;height:21px;padding:0;border-radius:0;background:none;stroke:currentColor;stroke-width:2.2;box-shadow:none}
+  .nav-btn.active .nav-ico{background:none;stroke:currentColor;box-shadow:none}
+  .nav-btn:active{transform:scale(.97)}
+  body:has(#adminNavBtn:not(.hidden)) main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+  body:has(#adminNavBtn:not(.hidden)) .form-actions{bottom:calc(76px + env(safe-area-inset-bottom));padding-bottom:12px}
+  body:has(#adminNavBtn:not(.hidden)) footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  body:has(#adminNavBtn:not(.hidden)) .edit-body .form-actions{bottom:0}
+}
+@media(max-width:360px){.nav-btn{font-size:13.5px;gap:6px;padding:11px 6px}.nav-ico{width:19px;height:19px}}
 </style>
 </head>
 <body data-page="home">
