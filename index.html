@@ -622,11 +622,13 @@ mark.hl{background:none;color:#d32f2f;font-weight:700;padding:0}
 .test-card p.match-line::before{background:#f2a3a3}
 /* วงกลมสีตามชนิดหลอด / ภาชนะ หน้าสิ่งส่งตรวจ */
 .test-card p.spec-line::before{content:none}
-.tube-dots{display:inline-flex;gap:3px;flex:none}
-.tube-dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.25)}
-.spec-ln{display:flex;align-items:flex-start;gap:8px}
+.test-card p.spec-line{gap:8px}
+.tube-dots{display:inline-flex;gap:4px;flex:none}
+.tube-dot{display:inline-block;width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(0,0,0,.2)}
+.spec-ln .tube-dot{width:20px;height:20px}
+.spec-ln{display:flex;align-items:flex-start;gap:10px}
 .spec-ln+.spec-ln{margin-top:6px}
-.spec-ln .tube-dots{margin-top:6.5px}
+.spec-ln .tube-dots{margin-top:2.5px}
 </style>
 </head>
 <body data-page="home">
@@ -854,7 +856,7 @@ mark.hl{background:none;color:#d32f2f;font-weight:700;padding:0}
 // =====================================================================
 // ตั้งค่า: วาง URL ของ Web app จาก Google Apps Script (ลงท้ายด้วย /exec)
 // ระหว่างเครื่องหมายคำพูดด้านล่าง ดูวิธีในคู่มือติดตั้ง
-const API_URL = "https://script.google.com/macros/s/AKfycbwF8NvPCVk-eC-XMnnZnl8sXAfuDMcDY_xky5icyS59xV7kG2AaZ9_dMsrH9ZbAZCfb/exec";
+const API_URL = "";
 // =====================================================================
 const TOKEN_KEY="pnk_lab_guide_token",USER_KEY="pnk_lab_guide_user",SHEET_KEY="pnk_lab_guide_sheet";
 let categories=[],records=[],dataRev="",lastUpdatedIso=null,dataReady=false,loadError="";
@@ -1286,15 +1288,15 @@ function highlightInto(el,text,q){
 // ---------- สีวงกลมตามชนิดหลอด / ภาชนะ (เว็บอ่านคำในหัวข้อ "สิ่งส่งตรวจ" เอง) ----------
 // เจอคำไหนในข้อความ ก็แสดงสีตามคำนั้น · ไม่สนช่องว่าง · ไม่เจอคำไหนเลย = วงกลมสีขาว
 const TUBE_RULES=[
-  {re:/ม่วง/,color:"#8e44ad",name:"สีม่วง"},
-  {re:/แดง/,color:"#d93025",name:"สีแดง"},
-  {re:/เขียว/,color:"#2e9e4f",name:"สีเขียว"},
-  {re:/เทา/,color:"#9aa0a6",name:"สีเทา"},
-  {re:/ฟ้า/,color:"#4aa3df",name:"สีฟ้า"},
-  {re:/ปัสสาวะ/,color:"#f4c430",name:"ปัสสาวะ"},
-  {re:/อุจจาระ/,color:"#222222",name:"อุจจาระ"}
+  {re:/ม่วง/,color:"#8e44ad",line:"rgba(0,0,0,.2)",name:"สีม่วง"},
+  {re:/แดง/,color:"#d93025",line:"rgba(0,0,0,.2)",name:"สีแดง"},
+  {re:/เขียว/,color:"#2e9e4f",line:"rgba(0,0,0,.2)",name:"สีเขียว"},
+  {re:/เทา/,color:"#9aa0a6",line:"rgba(0,0,0,.2)",name:"สีเทา"},
+  {re:/ฟ้า/,color:"#4aa3df",line:"rgba(0,0,0,.2)",name:"สีฟ้า"},
+  {re:/ปัสสาวะ/,color:"#f4c430",line:"rgba(0,0,0,.2)",name:"ปัสสาวะ"},
+  {re:/อุจจาระ/,color:"#222222",line:"rgba(0,0,0,.2)",name:"อุจจาระ"}
 ];
-const TUBE_OTHER={color:"#ffffff",name:"ภาชนะอื่น ๆ"};
+const TUBE_OTHER={color:"#ffffff",line:"#b9c3c0",name:"ภาชนะอื่น ๆ"};
 function tubeTypes(texts){
   const found=[];
   texts.forEach(x=>{
@@ -1307,7 +1309,7 @@ function tubeTypes(texts){
 function tubeDots(texts){
   const list=tubeTypes(texts),box=make("span",undefined,"tube-dots");
   box.title=list.map(x=>x.name).join(", ");box.setAttribute("role","img");box.setAttribute("aria-label",box.title);
-  list.forEach(x=>{const d=make("span",undefined,"tube-dot");d.style.background=x.color;box.append(d)});
+  list.forEach(x=>{const d=make("span",undefined,"tube-dot");d.style.background=x.color;d.style.borderColor=x.line;box.append(d)});
   return box;
 }
 function testCard(r,inCategory,q){
