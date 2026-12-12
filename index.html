@@ -587,13 +587,17 @@ a.btn{text-decoration:none}
   .sl-title{font-size:17px;min-width:0;flex:0 1 auto}
   .sl-total{flex:none;font-size:12px;padding:4px 10px}
   .sl-total b{font-size:14px}
-  .sl-total .sl-tw{display:none}
 }
 .sl-total{gap:0}.sl-total b{margin:0 5px}
-@media(max-width:700px){.sl-total b{margin-left:0}}
 /* ชื่อย่อต่อท้ายชื่อการทดสอบในหน้ารายละเอียด */
 .dv-name{font-weight:600}
 .dv-short{margin-left:6px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+@media(max-width:700px){
+  .section-label{flex-wrap:nowrap}
+  .sl-title{white-space:nowrap;flex:none}
+  .sl-total{white-space:nowrap;font-size:12.5px;padding:4px 10px}
+  .sl-total b{font-size:1.15em;margin:0 4px}
+}
 </style>
 </head>
 <body data-page="home">
@@ -821,7 +825,7 @@ a.btn{text-decoration:none}
 // =====================================================================
 // ตั้งค่า: วาง URL ของ Web app จาก Google Apps Script (ลงท้ายด้วย /exec)
 // ระหว่างเครื่องหมายคำพูดด้านล่าง ดูวิธีในคู่มือติดตั้ง
-const API_URL = "https://script.google.com/macros/s/AKfycby0vZrd9hV-hWAL4qvJT09WOoljiLut75I6OB4BIgyHOGG_-ngpvxiK_7J26T9N0cB2/exec";
+const API_URL = "";
 // =====================================================================
 const TOKEN_KEY="pnk_lab_guide_token",USER_KEY="pnk_lab_guide_user",SHEET_KEY="pnk_lab_guide_sheet";
 let categories=[],records=[],dataRev="",lastUpdatedIso=null,dataReady=false,loadError="";
@@ -1198,6 +1202,7 @@ function renderCategories(){
   const tot=document.getElementById("homeTotal");tot.replaceChildren();
   tot.append(make("span","รวมทั้งหมด","sl-tw"),make("b",records.length.toLocaleString("th-TH")),make("span","รายการ"),make("span","ตรวจ","sl-tw"));
   tot.title=`${records.length} รายการตรวจ ใน ${categories.length} ห้องปฏิบัติการ`;
+  requestAnimationFrame(fitHomeHeading);
   const counts={};records.forEach(r=>{counts[r.category]=(counts[r.category]||0)+1});
   sortedCategories().forEach(c=>{
     const count=counts[c.id]||0;
@@ -1215,6 +1220,22 @@ function renderCategories(){
     box.append(card);
   });
 }
+// ให้หัวข้อ "เลือกตามห้องปฏิบัติการ" กับป้าย "รวมทั้งหมด … รายการตรวจ" อยู่บรรทัดเดียวกันเสมอ
+// (ตัวเลขยาวหลักหมื่น/แสน หรือจอแคบ จะย่อขนาดตัวอักษรลงทีละนิดจนพอดี)
+function fitHomeHeading(){
+  const row=document.getElementById("homeHeading");if(!row||row.classList.contains("hidden"))return;
+  const title=row.querySelector(".sl-title"),pill=row.querySelector(".sl-total");if(!title||!pill)return;
+  title.style.fontSize="";pill.style.fontSize="";
+  if(window.innerWidth>700)return;
+  const fits=()=>title.scrollWidth+pill.offsetWidth+8<=row.clientWidth;
+  let t=17,f=12.5;
+  while(!fits()&&(t>14.5||f>9.5)){
+    if(f>9.5)f-=0.5;else t-=0.5;
+    pill.style.fontSize=f+"px";title.style.fontSize=t+"px";
+  }
+}
+window.addEventListener("resize",()=>{clearTimeout(fitHomeHeading._t);fitHomeHeading._t=setTimeout(fitHomeHeading,120)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitHomeHeading);
 function chevron(){
   const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");
   svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("class","chev");svg.setAttribute("aria-hidden","true");
