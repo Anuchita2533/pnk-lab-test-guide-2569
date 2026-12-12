@@ -552,6 +552,14 @@ a.btn{text-decoration:none}
 
 /* ---------- หน้ารายละเอียดรายการตรวจ: ป้ายหมวดด้านบนสีทองอำพัน ---------- */
 #detailCategory.pill{background:linear-gradient(135deg,#d9841c,#b05d08);border:0;color:#fff;font-size:12.5px;font-weight:700;padding:4px 13px;box-shadow:0 3px 10px rgba(217,131,42,.3);text-shadow:0 1px 1px rgba(120,60,0,.25)}
+
+/* ตัวเลขจำนวนรายการในการ์ดหมวด: ย่อขนาดอัตโนมัติเมื่อเป็นหลักพัน/หมื่น */
+.cat-count-tile{width:64px;padding:0 4px}
+.cat-count-n{white-space:nowrap;letter-spacing:-.01em}
+.cat-count-tile[data-len="4"] .cat-count-n{font-size:16.5px}
+.cat-count-tile[data-len="5"] .cat-count-n{font-size:14.5px}
+.cat-count-tile[data-len="6"] .cat-count-n,.cat-count-tile[data-len="7"] .cat-count-n{font-size:12.5px}
+@media(max-width:700px){.category-card{gap:14px;padding:14px 16px}}
 </style>
 </head>
 <body data-page="home">
@@ -1151,7 +1159,7 @@ function renderCategories(){
     const count=counts[c.id]||0;
     const card=make("button",undefined,"category-card");
     card.type="button";
-    const tile=make("span",undefined,"cat-count-tile");tile.append(make("span",count.toLocaleString("th-TH"),"cat-count-n"),make("span","รายการ","cat-count-u"));
+    const tile=make("span",undefined,"cat-count-tile");tile.dataset.len=String(count).length;tile.append(make("span",count.toLocaleString("th-TH"),"cat-count-n"),make("span","รายการ","cat-count-u"));
     const txt=make("span",undefined,"category-text");txt.append(make("span",c.name,"category-name"),make("span",count?"แตะเพื่อดูรายการตรวจ":"ยังไม่มีรายการตรวจ","category-count"));
     card.append(tile,txt,chevron());
     card.addEventListener("click",()=>{
