@@ -565,6 +565,13 @@ a.btn{text-decoration:none}
 
 .modal-close:focus{outline:none}.modal-close:focus-visible{outline:3px solid var(--brand-200);outline-offset:2px}
 
+
+/* ส่วนหัวหน้าต่างรายละเอียด: พื้นครีมทองตัดกับธีมเขียว */
+#detailPanel .modal-head{background:radial-gradient(320px 160px at 100% 0%,rgba(255,255,255,.7),transparent 70%),linear-gradient(135deg,#fdf5e6 0%,#f9e7c8 100%);border-bottom:1px solid #eedbb6}
+#detailPanel .modal-head::before{background:linear-gradient(90deg,#e7a23a,#d07a1f)}
+#detailPanel #detailCategory.pill{background:#fff;border-color:#cfe6df}
+#detailPanel .modal-close{background:rgba(255,255,255,.85);color:#7a5a2a}
+#detailPanel .modal-close:hover{background:#fff;color:var(--brand-800)}
 </style>
 </head>
 <body data-page="home">
@@ -792,7 +799,7 @@ a.btn{text-decoration:none}
 // =====================================================================
 // ตั้งค่า: วาง URL ของ Web app จาก Google Apps Script (ลงท้ายด้วย /exec)
 // ระหว่างเครื่องหมายคำพูดด้านล่าง ดูวิธีในคู่มือติดตั้ง
-const API_URL = "https://script.google.com/macros/s/AKfycbwRSKe8FBXwJliPzmRzLGqCi845J_u86P2iqYVMWfOgf4fR4DjpcyL2pjS25AQ_NfYD/exec";
+const API_URL = "";
 // =====================================================================
 const TOKEN_KEY="pnk_lab_guide_token",USER_KEY="pnk_lab_guide_user",SHEET_KEY="pnk_lab_guide_sheet";
 let categories=[],records=[],dataRev="",lastUpdatedIso=null,dataReady=false,loadError="";
