@@ -361,6 +361,106 @@ footer{max-width:1040px;margin:0 auto;text-align:center;color:#87958f;font-size:
   .edit-body{padding:16px}.edit-head{padding:14px 16px}
   .edit-body .form-actions{margin:16px -16px -16px}
 }
+
+/* ===== credit card (all sizes) ===== */
+.header-meta{display:inline-flex;flex-wrap:nowrap;gap:0;margin-top:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:4px;max-width:100%}
+.header-meta.header-inner{display:flex;width:fit-content;max-width:calc(100% - 36px);margin:20px 0 0 max(18px,calc((100% - 1040px)/2 + 18px))}
+.meta-chip{background:none;border:0;border-radius:10px;padding:7px 16px 7px 8px}
+.meta-chip+.meta-chip{border-left:1px solid rgba(255,255,255,.15);border-radius:0}
+.meta-value{white-space:nowrap}
+.nav-ico{display:none}
+
+/* ===== mobile ===== */
+@media(max-width:700px){
+  /* credit: one compact card, two equal columns */
+  .header-meta,.header-meta.header-inner{display:grid;grid-template-columns:1fr 1fr;width:auto;max-width:none;margin:16px 14px 0;padding:3px;border-radius:13px}
+  .meta-chip{padding:7px 8px;gap:8px;min-width:0}
+  .meta-icon{width:28px;height:28px;border-radius:8px}
+  .meta-icon svg{width:15px;height:15px}
+  .meta-chip>div{min-width:0}
+  .meta-label{font-size:10.5px}
+  .meta-value{font-size:12.5px;white-space:normal;line-height:1.3}
+  .meta-sub{font-size:11px}
+
+  /* bottom navigation bar */
+  nav{position:fixed;left:0;right:0;bottom:0;z-index:60;width:auto;background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(16,40,36,.08);padding:6px 10px calc(6px + env(safe-area-inset-bottom));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .nav-inner{width:100%;max-width:480px;margin:0 auto;background:none;border:0;padding:0;gap:6px}
+  .nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 6px 6px;border-radius:12px;color:var(--muted);font-size:12px;font-weight:600}
+  .nav-btn:hover{background:none;color:var(--brand-700)}
+  .nav-btn.active{background:var(--brand-50);color:var(--brand-800);box-shadow:none}
+  .nav-ico{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  body:has(#adminNavBtn:not(.hidden)) main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  body:has(#adminNavBtn:not(.hidden)) .form-actions{bottom:calc(64px + env(safe-area-inset-bottom))}
+  body:has(#adminNavBtn:not(.hidden)) footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+  .edit-body .form-actions,body:has(#adminNavBtn:not(.hidden)) .edit-body .form-actions{bottom:0}
+
+  /* admin page */
+  #admin>h2{font-size:20px;margin:2px 0 12px}
+  .admin-bar{padding:8px 10px 8px 12px;font-size:13px}
+  .admin-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:4px;padding:5px;position:sticky;top:8px;z-index:20;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+  .admin-tabs::-webkit-scrollbar{display:none}
+  .atab{flex:none;padding:9px 14px;font-size:13.5px;scroll-snap-align:center;justify-content:center}
+  .atab-t{white-space:nowrap;line-height:1.3}
+  .tab-panel{padding:16px 14px}
+  .tab-panel h3{font-size:17px}
+  .tab-panel>.toolbar{margin-bottom:6px}
+  .panel-desc{font-size:13px;margin:-2px 0 14px}
+
+  .cat-form{flex-direction:column;align-items:stretch}
+  .cat-form input,.cat-form .btn{width:100%;min-width:0}
+  .cat-form .type-checks{order:2}
+  .cat-form .btn{order:3}
+  .cat-form .type-checks{gap:6px}
+  .type-checks-l{flex:1 1 100%;margin:2px 0 0}
+  .type-check{flex:0 1 auto;padding:8px 12px}
+  .cat-form .type-check input,.rename-form .type-check input{width:16px;min-width:16px;flex:none}
+
+  /* category / section rows: title on top, buttons underneath */
+  .cat-row{display:grid;grid-template-columns:1fr;gap:8px;padding:12px 2px}
+  .cat-row>div:first-child{min-width:0}
+  .cat-row .cat-title{display:block;line-height:1.4}
+  .cat-row .cat-meta{display:block;margin:2px 0 0}
+  .cat-row .actions{justify-content:flex-end;gap:6px}
+  .cat-row .actions .btn.small{min-width:44px;padding:7px 12px;font-size:13px}
+  .sec-row .actions .btn.small{padding:7px 12px}
+  .cat-row .actions span.btn{display:none}
+  .rename-line{flex-wrap:wrap}
+  .rename-line input{flex:1 1 100%}
+  .rename-line .btn{flex:1}
+
+  /* all-tests table becomes cards */
+  .table-wrap{border:0;overflow:visible}
+  #admin table{min-width:0}
+  #admin thead{display:none}
+  #admin table,#admin tbody{display:block}
+  #admin tbody tr{display:grid;grid-template-columns:1fr;gap:2px;padding:12px 14px;margin-bottom:8px;background:#fff;border:1px solid var(--line);border-radius:12px}
+  #admin tbody tr:hover{background:#fff}
+  #admin tbody td{display:block;padding:0;border:0;min-width:0}
+  #admin tbody td:nth-child(1){font-weight:600;font-size:14.5px;line-height:1.4}
+  #admin tbody td:nth-child(2){color:var(--muted);font-size:12.5px}
+  #admin tbody td:nth-child(3){margin-top:8px}
+  #admin tbody td:nth-child(3) .actions{justify-content:flex-end;gap:6px}
+  #admin tbody td:nth-child(3) .btn{min-width:64px;padding:7px 14px}
+
+  /* record form */
+  .sec-field{padding:14px 12px}
+  .frow-l{font-size:14px;color:var(--brand-800)}
+  .link-add{flex-direction:column;align-items:stretch}
+  .link-add .lk{flex:1 1 auto}
+  .link-add .btn{width:100%;padding:9px}
+  .cat-chip{flex:1 1 100%}
+  .box-row .add-box{width:100%;margin-top:2px}
+  .attach-item{flex-wrap:wrap}
+  .attach-acts{width:100%;justify-content:flex-end}
+  .form-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .form-actions #saveButton{grid-column:1/-1}
+  .form-actions .btn{padding:11px 10px;font-size:14px}
+
+  .edit-modal{max-height:calc(100dvh - 16px)}
+  .publish-box{padding:14px}
+  .actions>.btn:not(.small){flex:1 1 auto}
+  .login-box{margin:12px auto;padding:20px 16px}
+}
 </style>
 </head>
 <body data-page="home">
@@ -376,8 +476,8 @@ footer{max-width:1040px;margin:0 auto;text-align:center;color:#87958f;font-size:
     </div>
   </div>
   <nav aria-label="เมนูหลัก"><div class="nav-inner">
-    <button class="nav-btn active" data-page="home" type="button">ค้นหารายการตรวจ</button>
-    <button class="nav-btn hidden" data-page="admin" id="adminNavBtn" type="button">จัดการรายการ</button>
+    <button class="nav-btn active" data-page="home" type="button"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span class="nav-t">ค้นหารายการตรวจ</span></button>
+    <button class="nav-btn hidden" data-page="admin" id="adminNavBtn" type="button"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg><span class="nav-t">จัดการรายการ</span></button>
   </div></nav>
   </div>
   <div class="header-inner header-meta">
@@ -387,7 +487,7 @@ footer{max-width:1040px;margin:0 auto;text-align:center;color:#87958f;font-size:
     </div>
     <div class="meta-chip">
       <span class="meta-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.6V12l3 1.9"/></svg></span>
-      <div><span class="meta-label">ปรับปรุงครั้งล่าสุด</span><span class="meta-value" id="lastUpdated">-</span></div>
+      <div><span class="meta-label">ปรับปรุงครั้งล่าสุด</span><span class="meta-value" id="lastUpdated">-</span><span class="meta-sub" id="lastUpdatedTime"></span></div>
     </div>
   </div>
 </header>
@@ -580,15 +680,17 @@ const STORAGE_KEY = "pnk_lab_guide_v3_records";
 const UPDATED_KEY = "pnk_lab_guide_v3_last_updated";
 function formatUpdated(iso){
   const d=new Date(iso);
-  if(!iso||isNaN(d))return "-";
+  if(!iso||isNaN(d))return {date:"-",time:""};
   const date=d.toLocaleDateString("th-TH",{day:"numeric",month:"long",year:"numeric"});
-  const time=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
-  return `${date} เวลา ${time} น.`;
+  const time="เวลา "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")+" น.";
+  return {date,time};
 }
 function showUpdated(){
   let iso=null;
   try{iso=localStorage.getItem(UPDATED_KEY)}catch(e){}
-  document.getElementById("lastUpdated").textContent=formatUpdated(iso);
+  const f=formatUpdated(iso);
+  document.getElementById("lastUpdated").textContent=f.date;
+  document.getElementById("lastUpdatedTime").textContent=f.time;
 }
 function markUpdated(iso){
   try{localStorage.setItem(UPDATED_KEY,iso||new Date().toISOString())}catch(e){}
@@ -915,7 +1017,7 @@ function showPage(id){
   if(id==="home") renderHome();
   if(id==="admin") renderAdminGate();
 }
-document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>{const changed=!b.classList.contains("active");showPage(b.dataset.page);if(changed)window.scrollTo({top:0})}));
 
 function renderHome(){
   document.getElementById("searchClearBtn").classList.toggle("hidden",!document.getElementById("searchInput").value);
@@ -1661,8 +1763,10 @@ function showAdminTab(id){
   adminTab=id;
   document.querySelectorAll(".tab-panel").forEach(p=>p.classList.toggle("active",p.dataset.tab===id));
   document.querySelectorAll(".atab").forEach(b=>{const on=b.dataset.go===id;b.classList.toggle("active",on);b.setAttribute("aria-selected",on?"true":"false")});
+  const strip=document.querySelector(".admin-tabs"),act=document.querySelector(".atab.active");
+  if(strip&&act&&strip.scrollWidth>strip.clientWidth)strip.scrollTo({left:act.offsetLeft-(strip.clientWidth-act.offsetWidth)/2,behavior:"smooth"});
 }
-document.querySelectorAll(".atab").forEach(b=>b.addEventListener("click",()=>{showAdminTab(b.dataset.go);const t=document.querySelector(".admin-tabs");if(t)t.scrollIntoView({behavior:"smooth",block:"start"})}));
+document.querySelectorAll(".atab").forEach(b=>b.addEventListener("click",()=>{showAdminTab(b.dataset.go);const t=document.querySelector(".admin-tabs");if(t&&t.getBoundingClientRect().top<0)t.scrollIntoView({behavior:"smooth",block:"start"})}));
 let adminCat="";
 function renderAdmin(){
   activeRename=null;
