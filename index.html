@@ -490,6 +490,8 @@ footer{max-width:1040px;margin:0 auto;text-align:center;color:#87958f;font-size:
   body:has(#adminNavBtn:not(.hidden)) footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   body:has(#adminNavBtn:not(.hidden)) .edit-body .form-actions{bottom:0}
 }
+/* iPhone ไม่ซูมหน้าเองเมื่อแตะช่องกรอก (ต้อง 16px ขึ้นไป) */
+@media(max-width:700px){#admin input:not([type=checkbox]),#admin select,#admin textarea,.edit-body input:not([type=checkbox]),.edit-body textarea{font-size:16px}}
 @media(max-width:360px){.nav-btn{font-size:13.5px;gap:6px;padding:11px 6px}.nav-ico{width:19px;height:19px}}
 </style>
 </head>
@@ -638,7 +640,7 @@ footer{max-width:1040px;margin:0 auto;text-align:center;color:#87958f;font-size:
     <p class="panel-desc">ดาวน์โหลดไฟล์สำรองไว้เสมอก่อนล้างข้อมูลเบราว์เซอร์หรือเปลี่ยนเครื่อง</p>
     <div class="publish-box">
       <h4>🌐 ให้ทุกเครื่อง (โทรศัพท์ / คอมพิวเตอร์เครื่องอื่น) เห็นข้อมูลที่แก้ไข</h4>
-      <p class="muted">ข้อมูลที่แก้ไขจะเก็บเฉพาะในเบราว์เซอร์เครื่องนี้ เครื่องอื่นจึงยังไม่เห็น ให้กดปุ่มด้านล่างเพื่อรับไฟล์เว็บฉบับอัปเดตที่ฝังข้อมูลล่าสุดไว้ แล้วนำไฟล์นั้นไปอัปโหลดทับไฟล์เดิมบนเว็บไซต์ ทุกเครื่องที่เปิดเว็บหลังจากนั้นจะเห็นข้อมูลใหม่ (ข้อมูลที่แก้ไขไว้เฉพาะในเครื่องอื่นจะถูกแทนที่)</p>
+      <p class="muted">ข้อมูลที่แก้ไขจะเก็บเฉพาะในเบราว์เซอร์เครื่องนี้ เครื่องอื่นจึงยังไม่เห็น ให้กดปุ่มด้านล่างเพื่อรับไฟล์เว็บฉบับอัปเดตที่ฝังข้อมูลล่าสุดไว้ แล้วนำไฟล์นั้นไปอัปโหลดทับไฟล์เดิมบนเว็บไซต์ ทุกเครื่องที่เปิดเว็บหลังจากนั้นจะเห็นข้อมูลใหม่ (ข้อมูลที่แก้ไขไว้เฉพาะในเครื่องอื่นจะถูกแทนที่) · หลังอัปโหลดอาจใช้เวลาถึงประมาณ 10 นาทีกว่าทุกเครื่องจะเห็น หากยังเห็นข้อมูลเก่าให้รีเฟรชหน้า</p>
       <div class="actions"><button class="btn" id="exportSite" type="button">ดาวน์โหลดไฟล์เว็บฉบับอัปเดต (.html)</button></div>
     </div>
     <h4 style="margin:18px 0 8px">ข้อมูลสำรอง</h4>
@@ -988,8 +990,17 @@ function renderAdminGate(){
   document.getElementById("loginMsg").textContent="";
   document.getElementById("storageWarn").classList.toggle("hidden",storageWorks());
 }
+// แสดงสถานะ "กำลังตรวจสอบ..." ระหว่างเข้ารหัส Password (บนมือถืออาจใช้เวลา 1-2 วินาที)
+function runBusy(btn,text,fn){
+  if(btn.disabled)return;
+  const old=btn.textContent;btn.disabled=true;btn.textContent=text;
+  setTimeout(()=>{try{fn()}finally{btn.disabled=false;if(btn.textContent===text)btn.textContent=old}},30);
+}
 document.getElementById("loginForm").addEventListener("submit",e=>{
   e.preventDefault();
+  runBusy(document.getElementById("loginBtn"),"กำลังตรวจสอบ...",doLogin);
+});
+function doLogin(){
   const msg=document.getElementById("loginMsg"),user=document.getElementById("loginUser").value.trim(),pass=document.getElementById("loginPass").value;
   const auth=getAuth();
   if(!auth){
@@ -1014,12 +1025,15 @@ document.getElementById("loginForm").addEventListener("submit",e=>{
   setLoggedIn(true);
   document.getElementById("loginForm").reset();
   renderAdminGate();
-});
+}
 document.getElementById("logoutBtn").addEventListener("click",()=>{closeEditModal();
   setLoggedIn(false);adminTab="cat";resetForm();renderAdminGate();window.scrollTo({top:0});
 });
 document.getElementById("accountForm").addEventListener("submit",e=>{
   e.preventDefault();
+  runBusy(e.target.querySelector('button[type="submit"]'),"กำลังบันทึก...",doAccountSave);
+});
+function doAccountSave(){
   const msg=document.getElementById("acctMsg"),auth=getAuth();
   const cur=document.getElementById("acctCurrent").value,user=document.getElementById("acctUser").value.trim()||auth.user;
   const np=document.getElementById("acctNew").value,np2=document.getElementById("acctNew2").value;
@@ -1037,7 +1051,7 @@ document.getElementById("accountForm").addEventListener("submit",e=>{
   document.getElementById("acctUser").value=user;
   document.getElementById("adminUserLabel").textContent=user;
   msg.style.color="#1f7a4d";msg.textContent="บันทึกบัญชีเรียบร้อยแล้ว";
-});
+}
 
 function showPage(id){
   document.body.dataset.page=id;
@@ -1097,6 +1111,7 @@ function renderCategories(){
     card.append(tile,txt,chevron());
     card.addEventListener("click",()=>{
       activeCategory=c.id;
+      try{history.pushState({v:"cat",cat:c.id},"")}catch(e){}
       renderHome();
       window.scrollTo({top:0,behavior:"smooth"});
     });
@@ -1128,7 +1143,21 @@ function renderTestCards(list,container,inCategory){
 function showDetail(id){
   const r=records.find(x=>x.id===id);if(!r)return;
   renderDetail(r,false);
+  try{history.pushState({v:"detail",cat:activeCategory},"")}catch(e){}
 }
+// ปิดหน้ารายละเอียด: ถ้าเปิดมาจากการ์ด ให้ย้อนประวัติ 1 ขั้น (ปุ่มย้อนกลับของเบราว์เซอร์จะได้ทำงานตรงกัน)
+function requestCloseDetail(){
+  if(document.getElementById("detailPanel").classList.contains("hidden"))return;
+  if(history.state&&history.state.v==="detail")history.back();else closeDetailModal();
+}
+// ปุ่มย้อนกลับของเบราว์เซอร์/มือถือ: ปิดรายละเอียด → กลับหน้าเลือกหมวด
+window.addEventListener("popstate",e=>{
+  if(document.body.dataset.page!=="home")return;
+  const st=e.state||{};
+  closeViewer();closeDetailModal();
+  const cat=st.cat&&categories.some(c=>c.id===st.cat)?st.cat:null;
+  if(cat!==activeCategory){activeCategory=cat;renderHome();window.scrollTo({top:0})}
+});
 function renderDetail(r,preview){
   currentDetailId=r.id;
   const panel=document.getElementById("detailPanel"),content=document.getElementById("detailContent");
@@ -1219,7 +1248,7 @@ function showSuccess(text,name){
   const pop=document.getElementById("successPop");
   pop.classList.remove("hidden");
   document.getElementById("successOk").focus();
-  successTimer=setTimeout(closeSuccess,3000);
+  successTimer=setTimeout(closeSuccess,(name&&name.length>60)?8000:3000);
 }
 function closeSuccess(){clearTimeout(successTimer);document.getElementById("successPop").classList.add("hidden")}
 document.getElementById("successOk").addEventListener("click",closeSuccess);
@@ -1228,10 +1257,13 @@ function closeDetailModal(){
   document.getElementById("detailPanel").classList.add("hidden");
   document.body.classList.remove("modal-open");
 }
-document.getElementById("closeDetail").addEventListener("click",closeDetailModal);
-document.getElementById("detailPanel").addEventListener("click",e=>{if(e.target.id==="detailPanel")closeDetailModal()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeSuccess();closeDetailModal()}});
-document.getElementById("backCategories").addEventListener("click",()=>{activeCategory=null;renderHome();window.scrollTo({top:0,behavior:"smooth"})});
+document.getElementById("closeDetail").addEventListener("click",requestCloseDetail);
+document.getElementById("detailPanel").addEventListener("click",e=>{if(e.target.id==="detailPanel")requestCloseDetail()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeSuccess();requestCloseDetail()}});
+document.getElementById("backCategories").addEventListener("click",()=>{
+  if(history.state&&history.state.v==="cat"){history.back();return}
+  activeCategory=null;renderHome();window.scrollTo({top:0,behavior:"smooth"});
+});
 document.getElementById("searchInput").addEventListener("input",()=>{activeCategory=null;renderHome()});
 document.getElementById("searchClearBtn").addEventListener("click",()=>{const i=document.getElementById("searchInput");i.value="";activeCategory=null;renderHome();i.focus()});
 document.getElementById("clearSearch").addEventListener("click",()=>{document.getElementById("searchInput").value="";renderHome()});
@@ -1787,7 +1819,9 @@ function deleteRecord(id){
   if(!confirm(`ยืนยันลบรายการ ${r.name} ใช่หรือไม่?`))return;
   const old=records;records=records.filter(x=>x.id!==id);
   if(!persist()){records=old;return}
-  markUpdated();resetForm();renderAdmin();renderHome();
+  // ล้างฟอร์มเฉพาะเมื่อฟอร์มกำลังแสดงรายการที่ถูกลบ (ไม่ล้างรายการใหม่ที่กรอกค้างไว้)
+  if(document.getElementById("recordId").value===id)resetForm();
+  markUpdated();renderAdmin();renderHome();
 }
 let adminTab="cat";
 function showAdminTab(id){
@@ -1840,7 +1874,7 @@ function storedUpdated(){try{return localStorage.getItem(UPDATED_KEY)||null}catc
 document.getElementById("exportData").addEventListener("click",()=>{
   const blob=new Blob([JSON.stringify({categories,sections,records,lastUpdated:storedUpdated()},null,2)],{type:"application/json"});
   const url=URL.createObjectURL(blob);const a=document.createElement("a");
-  a.href=url;a.download="PNK_Lab_Test_Guide_Backup.json";a.click();URL.revokeObjectURL(url);
+  a.href=url;a.download="PNK_Lab_Test_Guide_Backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
 });
 document.getElementById("exportSite").addEventListener("click",async()=>{
   try{
@@ -1848,15 +1882,21 @@ document.getElementById("exportSite").addEventListener("click",async()=>{
     if(!res.ok)throw new Error("fetch");
     let html=await res.text();
     const re=/(<script type="application\/json" id="seedData">)[\s\S]*?(<\/script>)/;
-    if(!re.test(html))throw new Error("tpl");
+    const mm=html.match(re);
+    if(!mm)throw new Error("tpl");
+    // กัน Admin 2 คนทับข้อมูลกัน: ถ้าไฟล์บนเว็บเป็นฉบับที่เครื่องนี้ยังไม่เคยรับมา แปลว่ามีคนอื่นอัปโหลดไว้
+    let liveRev="";
+    try{const s=html.match(/<script type="application\/json" id="seedData">([\s\S]*?)<\/script>/);liveRev=String((JSON.parse(s[1])||{}).rev||"")}catch(e){}
+    let myRev="";try{myRev=localStorage.getItem(SEED_REV_KEY)||""}catch(e){}
+    if(liveRev&&myRev&&liveRev!==myRev&&!confirm("ไฟล์บนเว็บไซต์ตอนนี้เป็นฉบับที่มีคนอื่นอัปโหลดไว้ หลังจากที่เครื่องนี้ดึงข้อมูลครั้งล่าสุด\n\nถ้าส่งออกต่อ แล้วนำไปอัปโหลดทับ การแก้ไขของคนนั้นจะหายไป\n\nกด OK = ส่งออกต่อ (ทับของคนอื่น)\nกด Cancel = ยกเลิก (แนะนำ: รีเฟรชหน้าเพื่อรับข้อมูลล่าสุดก่อน แล้วค่อยแก้ไข)"))return;
     const seed={rev:String(Date.now()),categories,sections,records,lastUpdated:storedUpdated()};
     const json=JSON.stringify(seed).replace(/</g,"\\u003c").replace(/\u2028|\u2029/g,"");
     html=html.replace(re,(m,a,b)=>a+json+b);
     const blob=new Blob([html],{type:"text/html;charset=utf-8"});
     const url=URL.createObjectURL(blob);const a=document.createElement("a");
-    a.href=url;a.download="lab-test-guide-v3.html";a.click();URL.revokeObjectURL(url);
+    a.href=url;a.download="index.html";a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
     try{localStorage.setItem(SEED_REV_KEY,seed.rev);localStorage.removeItem(DIRTY_KEY)}catch(e){}
-    showSuccess("สร้างไฟล์เว็บฉบับอัปเดตแล้ว","นำไฟล์ที่ดาวน์โหลดไปอัปโหลดทับไฟล์เดิมบนเว็บไซต์");
+    showSuccess("สร้างไฟล์เว็บฉบับอัปเดตแล้ว","นำไฟล์ index.html ที่ดาวน์โหลดไปอัปโหลดทับไฟล์เดิมบนเว็บไซต์\nหลังอัปโหลด เครื่องอื่นอาจเห็นข้อมูลใหม่ช้าได้ถึงประมาณ 10 นาที (ระบบแคชของ GitHub)");
   }catch(err){
     alert("สร้างไฟล์จากหน้านี้ไม่ได้ (ใช้ได้เมื่อเปิดผ่านเว็บไซต์จริง ไม่ใช่เปิดไฟล์จากเครื่องโดยตรง)\nให้กด \"ดาวน์โหลดข้อมูลสำรอง (.json)\" แล้วส่งไฟล์ให้ผู้ช่วยฝังข้อมูลลงในเว็บแทน");
   }
