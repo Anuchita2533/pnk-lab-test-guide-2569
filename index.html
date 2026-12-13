@@ -672,6 +672,8 @@ mark.hl{background:none;color:#d32f2f;font-weight:700;padding:0}
   .box-row .box-input{flex:1 1 0;min-width:0}
   .box-row .add-box{flex:1 1 100%;width:100%}
 }
+/* วงกลมสีหน้าช่องสิ่งส่งตรวจในฟอร์ม */
+.box-row .box-dots{flex:none;align-self:flex-start;margin-top:13px}
 </style>
 </head>
 <body data-page="home">
@@ -905,7 +907,7 @@ mark.hl{background:none;color:#d32f2f;font-weight:700;padding:0}
 // =====================================================================
 // ตั้งค่า: วาง URL ของ Web app จาก Google Apps Script (ลงท้ายด้วย /exec)
 // ระหว่างเครื่องหมายคำพูดด้านล่าง ดูวิธีในคู่มือติดตั้ง
-const API_URL = "https://script.google.com/macros/s/AKfycbxE38S3LLwRnglfP1SDloVnH5OND72FT9aCAoCyRi5Rhdqx44ls8xo9NTVTvBP9M6g/exec";
+const API_URL = "";
 // =====================================================================
 const TOKEN_KEY="pnk_lab_guide_token",USER_KEY="pnk_lab_guide_user",SHEET_KEY="pnk_lab_guide_sheet";
 let categories=[],records=[],dataRev="",lastUpdatedIso=null,dataReady=false,loadError="";
@@ -1891,6 +1893,7 @@ function updateBoxButtons(container){
   const rows=container.querySelectorAll(".box-row");
   rows.forEach(r=>r.querySelector(".box-del").classList.toggle("hidden",rows.length<2));
   if(container._add&&rows.length)rows[rows.length-1].append(container._add);
+  growAll(container); // ปุ่มลบโผล่/หาย ทำให้ช่องกว้างเปลี่ยน ต้องคำนวณความสูงใหม่
 }
 // ช่องข้อความสูงตามข้อความเอง
 function growBox(t){if(!t||!t.isConnected||!t.offsetParent)return;t.style.height="auto";t.style.height=Math.max(44,t.scrollHeight+2)+"px"}
@@ -1906,6 +1909,12 @@ function addTextBox(container,value){
   const del=make("button","✕","btn danger small box-del");del.type="button";
   del.title="ลบช่องนี้";del.setAttribute("aria-label","ลบช่องนี้");
   del.addEventListener("click",()=>{row.remove();updateBoxButtons(container)});
+  // หัวข้อสิ่งส่งตรวจ: ทุกช่องมีวงกลมสีที่เปลี่ยนตามคำที่พิมพ์ (ม่วง แดง เขียว เทา ฟ้า ปัสสาวะ อุจจาระ)
+  if(container.dataset.sec==="specimen"){
+    let dots=tubeDots([input.value]);dots.classList.add("box-dots");
+    input.addEventListener("input",()=>{const d=tubeDots([input.value]);d.classList.add("box-dots");dots.replaceWith(d);dots=d});
+    row.append(dots);
+  }
   row.append(input,ex,del);container.append(row);updateBoxButtons(container);
   growAll(row);
   return input;
@@ -1962,7 +1971,7 @@ function buildForm(data){
     const right=make("div",undefined,"frow-r parts");
     if(types.includes("text")){
       const part=make("div",undefined,"part");if(multi)part.append(partLabel("ข้อความ"));
-      const boxes=make("div",undefined,"boxes");boxes.dataset.label=sec.label;
+      const boxes=make("div",undefined,"boxes");boxes.dataset.label=sec.label;boxes.dataset.sec=sec.id;
       let list=(data.vals&&Array.isArray(data.vals[sec.id])?data.vals[sec.id]:[]).filter(v=>typeof v==="string"&&v!=="");
       if(!list.length)list=[""];
       list.forEach(v=>addTextBox(boxes,v));
