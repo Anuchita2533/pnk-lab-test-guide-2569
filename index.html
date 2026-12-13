@@ -651,6 +651,12 @@ mark.hl{background:none;color:#d32f2f;font-weight:700;padding:0}
 .home-stats:empty{display:none}
 .home-stats b{font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums}
 @media(max-width:700px){.home-stats{font-size:13.5px;margin:-8px 0 14px 15px}}
+/* หัวข้อในป๊อปอัปรายละเอียด: สีดำ ตัวหนา ใหญ่กว่าข้อความ */
+#detailPanel .detail-row{gap:4px;padding:13px 0}
+#detailPanel .detail-row strong{font-size:16.5px;font-weight:700;color:#000;line-height:1.4}
+#detailPanel .detail-value{font-size:15px;color:#3a4442}
+#detailPanel .dv-name,#detailPanel .dv-short{color:#3a4442}
+@media(max-width:700px){#detailPanel .detail-row strong{font-size:16px}#detailPanel .detail-value{font-size:14.5px}}
 </style>
 </head>
 <body data-page="home">
@@ -880,7 +886,7 @@ mark.hl{background:none;color:#d32f2f;font-weight:700;padding:0}
 // =====================================================================
 // ตั้งค่า: วาง URL ของ Web app จาก Google Apps Script (ลงท้ายด้วย /exec)
 // ระหว่างเครื่องหมายคำพูดด้านล่าง ดูวิธีในคู่มือติดตั้ง
-const API_URL = "https://script.google.com/macros/s/AKfycbxnstBKMpATYLpt8-dter9p1aA1XoT-WJbmG6-L1UBBo4k5If12_v4zS6_LBmFXM5LX/exec";
+const API_URL = "";
 // =====================================================================
 const TOKEN_KEY="pnk_lab_guide_token",USER_KEY="pnk_lab_guide_user",SHEET_KEY="pnk_lab_guide_sheet";
 let categories=[],records=[],dataRev="",lastUpdatedIso=null,dataReady=false,loadError="";
