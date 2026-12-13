@@ -645,6 +645,33 @@ mark.hl{background:none;color:#d32f2f;font-weight:700;padding:0}
 @media(max-width:700px){#detailPanel .modal-card{border-radius:0}#detailPanel .modal-head h2{font-size:22px}}
 /* ปุ่ม "กลับไปหมวดหมู่" ชิดขวาเสมอ (แม้ชื่อหมวดยาวจนปุ่มตกบรรทัด) */
 #backCategories{margin-left:auto;flex:none}
+/* ปุ่มพิมพ์ท้ายป๊อปอัปรายละเอียด */
+.modal-foot{flex:none;padding:10px 18px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #d5dedb;background:#f8faf9}
+.modal-foot .btn{width:100%;border-radius:0;padding:12px;font-size:15px}
+.modal-foot svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round}
+/* หน้ากระดาษสำหรับพิมพ์ / บันทึก PDF */
+#printArea{display:none}
+@media print{
+  @page{size:A4;margin:14mm 14mm 16mm}
+  body{background:#fff!important}
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block!important;color:#111;font-size:12.5pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pr-head{display:flex;align-items:center;gap:12px;border-bottom:2px solid #0a4741;padding-bottom:8px}
+  .pr-head img{width:52px;height:auto}
+  .pr-org b{display:block;font-size:15pt}
+  .pr-org span{font-size:10pt;color:#333}
+  .pr-cat{margin-top:12px;font-size:10.5pt;color:#333}
+  .pr-title{font-size:19pt;font-weight:700;margin:0 0 10px}
+  .pr-title small{font-size:12pt;font-weight:400;color:#333;margin-left:6px}
+  .pr-table{width:100%;border-collapse:collapse;table-layout:fixed}
+  .pr-table tr{break-inside:avoid;page-break-inside:avoid}
+  .pr-table td{border:1px solid #8f9b98;padding:6px 9px;vertical-align:top;white-space:pre-line;word-break:break-word}
+  .pr-table td:first-child{width:34%;background:#eef4f2;font-weight:600}
+  .pr-ln{display:flex;align-items:flex-start;gap:7px}
+  .pr-ln+.pr-ln{margin-top:3px}
+  .pr-dot{flex:none;width:11pt;height:11pt;border-radius:50%;border:1px solid rgba(0,0,0,.35);margin-top:3pt}
+  .pr-foot{display:flex;justify-content:space-between;gap:12px;margin-top:14px;padding-top:6px;border-top:1px solid #aaa;font-size:9.5pt;color:#444}
+}
 </style>
 </head>
 <body data-page="home">
@@ -854,8 +881,10 @@ mark.hl{background:none;color:#d32f2f;font-weight:700;padding:0}
       <button class="modal-close" id="closeDetail" type="button" aria-label="ปิดหน้าต่างรายละเอียด">✕</button>
     </div>
     <div id="detailContent" class="modal-body"></div>
+    <div class="modal-foot"><button class="btn" id="printDetail" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3.5h10V9"/><rect x="3.5" y="9" width="17" height="8" rx="1.5"/><path d="M7 14h10v6.5H7z"/></svg>พิมพ์ / บันทึก PDF</button></div>
   </div>
 </div>
+<div id="printArea" aria-hidden="true"></div>
 
 <div id="imgViewer" class="viewer hidden" role="dialog" aria-modal="true" aria-label="ดูรูปภาพ">
   <button class="viewer-close" id="viewerClose" type="button" aria-label="ปิดรูป">✕</button>
@@ -872,7 +901,7 @@ mark.hl{background:none;color:#d32f2f;font-weight:700;padding:0}
 // =====================================================================
 // ตั้งค่า: วาง URL ของ Web app จาก Google Apps Script (ลงท้ายด้วย /exec)
 // ระหว่างเครื่องหมายคำพูดด้านล่าง ดูวิธีในคู่มือติดตั้ง
-const API_URL = "https://script.google.com/macros/s/AKfycbxVKalJLKwCsHkkan1Dg5Uthi5ruXc7Y2uQxjGggriPElb08VASO48LIeY0qSbaIoVR/exec";
+const API_URL = "";
 // =====================================================================
 const TOKEN_KEY="pnk_lab_guide_token",USER_KEY="pnk_lab_guide_user",SHEET_KEY="pnk_lab_guide_sheet";
 let categories=[],records=[],dataRev="",lastUpdatedIso=null,dataReady=false,loadError="";
@@ -1388,8 +1417,9 @@ window.addEventListener("popstate",e=>{
   const cat=st.cat&&categories.some(c=>c.id===st.cat)?st.cat:null;
   if(cat!==activeCategory){activeCategory=cat;renderHome();window.scrollTo({top:0})}
 });
+let currentDetailRecord=null;
 function renderDetail(r,preview){
-  currentDetailId=r.id;
+  currentDetailId=r.id;currentDetailRecord=r;
   const panel=document.getElementById("detailPanel"),content=document.getElementById("detailContent");
   document.getElementById("detailTitle").textContent=r.name||"(ยังไม่ได้ใส่ชื่อ)";
   document.getElementById("detailCategory").textContent=(preview?"ตัวอย่างก่อนบันทึก · ":"")+(r.category?categoryName(r.category):"ยังไม่ได้เลือกหมวด");
@@ -1538,6 +1568,44 @@ document.getElementById("savePopOk").addEventListener("click",closeSavePop);
 document.getElementById("savePop").addEventListener("click",e=>{if(e.target.id==="savePop")closeSavePop()});
 document.querySelector(".savepop-card").addEventListener("mouseenter",()=>{clearTimeout(savePopTimer);savePopLeft-=Date.now()-savePopStart});
 document.querySelector(".savepop-card").addEventListener("mouseleave",()=>{if(!savePopOpen())return;savePopStart=Date.now();savePopTimer=setTimeout(closeSavePop,Math.max(800,savePopLeft))});
+// ---------- พิมพ์ / บันทึก PDF: แสดงเฉพาะข้อความ (ไม่รวมรูปภาพและลิงก์ Google Drive) ----------
+function buildPrint(r){
+  const area=document.getElementById("printArea");area.replaceChildren();
+  const head=make("div",undefined,"pr-head");
+  const logo=document.querySelector(".brand-logo img");
+  if(logo){const im=document.createElement("img");im.src=logo.src;im.alt="";head.append(im)}
+  const org=make("div",undefined,"pr-org");org.append(make("b","คู่มือสิ่งส่งตรวจ"),make("span","โรงพยาบาลพระนั่งเกล้า · กลุ่มงานเทคนิคการแพทย์และพยาธิวิทยาคลินิก"));
+  head.append(org);
+  const title=make("h1",r.name||"-","pr-title");if(r.short)title.append(make("small",`(${r.short})`));
+  const table=make("table",undefined,"pr-table"),tb=document.createElement("tbody");table.append(tb);
+  sections.forEach(sec=>{
+    if(sec.kind!=="name"&&!secTypes(sec).includes("text"))return; // หัวข้อที่มีแต่รูป/ลิงก์ ไม่พิมพ์
+    const tr=document.createElement("tr"),td=make("td");
+    tr.append(make("td",sec.label),td);
+    if(sec.kind==="name"){td.textContent=(r.name||"-")+(r.short?` (${r.short})`:"")}
+    else{
+      const texts=textVals(r,sec.id);
+      if(!texts.length)td.textContent="-";
+      else if(sec.id==="specimen")texts.forEach(x=>{
+        const l=make("div",undefined,"pr-ln");
+        tubeTypes([x]).forEach(t=>{const d=make("span",undefined,"pr-dot");d.style.background=t.color;l.append(d)});
+        l.append(make("span",x));td.append(l);
+      });
+      else td.textContent=texts.length===1?texts[0]:texts.map(x=>"• "+x).join("\n");
+    }
+    tb.append(tr);
+  });
+  const now=new Date();
+  const when=now.toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"numeric"})+" "+String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0")+" น.";
+  const foot=make("div",undefined,"pr-foot");foot.append(make("span","โปรดตรวจสอบข้อมูลกับเอกสาร SOP ฉบับที่ได้รับอนุมัติก่อนนำไปใช้"),make("span","พิมพ์เมื่อ "+when));
+  area.append(head,make("div",r.category?categoryName(r.category):"-","pr-cat"),title,table,foot);
+}
+document.getElementById("printDetail").addEventListener("click",()=>{
+  if(!currentDetailRecord)return;
+  buildPrint(currentDetailRecord);
+  const old=document.title;document.title=(currentDetailRecord.name||"รายการตรวจ")+" - คู่มือสิ่งส่งตรวจ";
+  setTimeout(()=>{window.print();setTimeout(()=>{document.title=old},500)},50);
+});
 function closeDetailModal(){
   document.getElementById("detailPanel").classList.add("hidden");
   document.body.classList.remove("modal-open");
