@@ -629,6 +629,20 @@ mark.hl{background:none;color:#d32f2f;font-weight:700;padding:0}
 .spec-ln{display:flex;align-items:flex-start;gap:10px}
 .spec-ln+.spec-ln{margin-top:6px}
 .spec-ln .tube-dots{margin-top:2.5px}
+/* ป๊อปอัปรายละเอียด: มุมเหลี่ยม หัวเขียวพาสเทล หัวข้ออยู่เหนือข้อมูล */
+#detailPanel .modal-card{border-radius:0;border:1px solid #d5dedb}
+#detailPanel .modal-head{background:#dcf1ea;border-bottom:1px solid #bfe3d7;padding:16px 18px}
+#detailPanel .modal-head::before{content:none}
+#detailPanel #detailCategory.pill{background:none;border:0;padding:0;border-radius:0;font-size:12.5px;font-weight:500;color:#0b5249}
+#detailPanel .modal-head h2{margin:2px 0 0;font-size:23px;color:#093f3a}
+#detailPanel .modal-close{width:34px;height:34px;border-radius:0;background:#fff;border:1px solid #bfe3d7;color:#0b5249}
+#detailPanel .modal-close:hover{background:#0b5249;color:#fff}
+#detailPanel .modal-body{padding:0 18px 10px}
+#detailPanel .detail-row{grid-template-columns:1fr;gap:2px;padding:11px 0;border-bottom:1px solid #e6ecea}
+#detailPanel .detail-row strong{font-size:13px;color:#0b5249;padding:0}
+#detailPanel .detail-value{font-size:15px}
+#detailPanel .img-thumb{border-radius:0}
+@media(max-width:700px){#detailPanel .modal-card{border-radius:0}#detailPanel .modal-head h2{font-size:22px}}
 </style>
 </head>
 <body data-page="home">
@@ -856,7 +870,7 @@ mark.hl{background:none;color:#d32f2f;font-weight:700;padding:0}
 // =====================================================================
 // ตั้งค่า: วาง URL ของ Web app จาก Google Apps Script (ลงท้ายด้วย /exec)
 // ระหว่างเครื่องหมายคำพูดด้านล่าง ดูวิธีในคู่มือติดตั้ง
-const API_URL = "https://script.google.com/macros/s/AKfycby2F2Z3YW0-eeqGtNUv7ozMlkfFRzQOPa1UhBl_EXtSoQyv7NF8Th-j5muuTW8sAYrB/exec";
+const API_URL = "";
 // =====================================================================
 const TOKEN_KEY="pnk_lab_guide_token",USER_KEY="pnk_lab_guide_user",SHEET_KEY="pnk_lab_guide_sheet";
 let categories=[],records=[],dataRev="",lastUpdatedIso=null,dataReady=false,loadError="";
