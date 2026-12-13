@@ -657,6 +657,21 @@ mark.hl{background:none;color:#d32f2f;font-weight:700;padding:0}
 #detailPanel .detail-value{font-size:15px;color:#3a4442}
 #detailPanel .dv-name,#detailPanel .dv-short{color:#3a4442}
 @media(max-width:700px){#detailPanel .detail-row strong{font-size:16px}#detailPanel .detail-value{font-size:14.5px}}
+/* ช่องข้อความในฟอร์ม: สูงตามข้อความ + ปุ่ม ⤢ ขยายเต็มจอ */
+.box-row .box-input{height:44px;min-height:44px;resize:none;overflow:hidden;line-height:1.5;padding-top:10px;padding-bottom:10px}
+.box-row .box-ex{flex:none;margin-top:5px;font-size:16px;line-height:1;padding:6px 10px}
+.big-editor{position:fixed;inset:0;z-index:500;display:flex;flex-direction:column;background:#fff;animation:fadeUp .18s ease-out}
+.big-ed-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top));background:#dcf1ea;border-bottom:1px solid #bfe3d7}
+.big-ed-head b{font-size:16px;color:#093f3a;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.big-ed-head .btn{flex:none;padding:9px 20px}
+.big-ed-text{flex:1;width:100%;border:0;border-radius:0;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom));font-size:16px;line-height:1.7;resize:none;box-shadow:none}
+.big-ed-text:focus{outline:0;box-shadow:none}
+@media(min-width:701px){.big-editor{inset:5vh 0 auto;margin:0 auto;width:min(760px,94vw);height:90vh;border:1px solid #d5dedb;box-shadow:0 30px 80px rgba(5,30,26,.35)}}
+@media(max-width:700px){
+  .box-row{flex-wrap:wrap}
+  .box-row .box-input{flex:1 1 0;min-width:0}
+  .box-row .add-box{flex:1 1 100%;width:100%}
+}
 </style>
 </head>
 <body data-page="home">
@@ -871,6 +886,10 @@ mark.hl{background:none;color:#d32f2f;font-weight:700;padding:0}
 </div>
 
 
+<div id="bigEditor" class="big-editor hidden" role="dialog" aria-modal="true" aria-labelledby="bigEdTitle">
+  <div class="big-ed-head"><b id="bigEdTitle"></b><button class="btn" id="bigEdDone" type="button">เสร็จ</button></div>
+  <textarea id="bigEdText" class="big-ed-text" placeholder="ระบุข้อมูล"></textarea>
+</div>
 <div id="imgViewer" class="viewer hidden" role="dialog" aria-modal="true" aria-label="ดูรูปภาพ">
   <button class="viewer-close" id="viewerClose" type="button" aria-label="ปิดรูป">✕</button>
   <button class="viewer-nav prev hidden" id="viewerPrev" type="button" aria-label="รูปก่อนหน้า">‹</button>
@@ -886,7 +905,7 @@ mark.hl{background:none;color:#d32f2f;font-weight:700;padding:0}
 // =====================================================================
 // ตั้งค่า: วาง URL ของ Web app จาก Google Apps Script (ลงท้ายด้วย /exec)
 // ระหว่างเครื่องหมายคำพูดด้านล่าง ดูวิธีในคู่มือติดตั้ง
-const API_URL = "https://script.google.com/macros/s/AKfycbxq9tozF3eFVx9Y1fx8HWRakCIcWsQ-APL4AFHn-ER_8luCnNfZMsXuCSrjzwyKPfOP/exec";
+const API_URL = "";
 // =====================================================================
 const TOKEN_KEY="pnk_lab_guide_token",USER_KEY="pnk_lab_guide_user",SHEET_KEY="pnk_lab_guide_sheet";
 let categories=[],records=[],dataRev="",lastUpdatedIso=null,dataReady=false,loadError="";
@@ -1873,16 +1892,44 @@ function updateBoxButtons(container){
   rows.forEach(r=>r.querySelector(".box-del").classList.toggle("hidden",rows.length<2));
   if(container._add&&rows.length)rows[rows.length-1].append(container._add);
 }
+// ช่องข้อความสูงตามข้อความเอง
+function growBox(t){if(!t||!t.isConnected||!t.offsetParent)return;t.style.height="auto";t.style.height=Math.max(44,t.scrollHeight+2)+"px"}
+function growAll(root){requestAnimationFrame(()=>(root||document).querySelectorAll(".box-input").forEach(growBox))}
 function addTextBox(container,value){
   const row=make("div",undefined,"box-row");
   const input=document.createElement("textarea");
   input.className="box-input";input.rows=1;input.value=value||"";input.placeholder="ระบุข้อมูล";
+  input.addEventListener("input",()=>growBox(input));input.addEventListener("focus",()=>growBox(input));
+  const ex=make("button","⤢","btn secondary small box-ex");ex.type="button";
+  ex.title="ขยายเต็มจอเพื่อพิมพ์ข้อความยาว";ex.setAttribute("aria-label","ขยายช่องนี้เต็มจอ");
+  ex.addEventListener("click",()=>openBigEditor(input,container.dataset.label||""));
   const del=make("button","✕","btn danger small box-del");del.type="button";
   del.title="ลบช่องนี้";del.setAttribute("aria-label","ลบช่องนี้");
   del.addEventListener("click",()=>{row.remove();updateBoxButtons(container)});
-  row.append(input,del);container.append(row);updateBoxButtons(container);
+  row.append(input,ex,del);container.append(row);updateBoxButtons(container);
+  growAll(row);
   return input;
 }
+// ---------- หน้าพิมพ์เต็มจอ (ปุ่ม ⤢) ----------
+let bigTarget=null;
+function openBigEditor(input,label){
+  bigTarget=input;
+  document.getElementById("bigEdTitle").textContent=label||"พิมพ์ข้อความ";
+  const ta=document.getElementById("bigEdText");ta.value=input.value;
+  document.getElementById("bigEditor").classList.remove("hidden");
+  ta.focus();try{ta.setSelectionRange(ta.value.length,ta.value.length)}catch(e){}
+}
+function closeBigEditor(){
+  const ed=document.getElementById("bigEditor");if(ed.classList.contains("hidden"))return;
+  if(bigTarget){bigTarget.value=document.getElementById("bigEdText").value;growBox(bigTarget);bigTarget.dispatchEvent(new Event("input",{bubbles:true}))}
+  ed.classList.add("hidden");
+  const t=bigTarget;bigTarget=null;if(t)t.focus({preventScroll:true});
+}
+document.getElementById("bigEdDone").addEventListener("click",closeBigEditor);
+document.addEventListener("keydown",e=>{
+  if(e.key!=="Escape"||document.getElementById("bigEditor").classList.contains("hidden"))return;
+  e.preventDefault();e.stopImmediatePropagation();closeBigEditor();
+},true);
 function labelEl(text){return make("label",text)}
 function buildForm(data){
   const host=document.getElementById("dynamicFields");host.replaceChildren();
@@ -1915,7 +1962,7 @@ function buildForm(data){
     const right=make("div",undefined,"frow-r parts");
     if(types.includes("text")){
       const part=make("div",undefined,"part");if(multi)part.append(partLabel("ข้อความ"));
-      const boxes=make("div",undefined,"boxes");
+      const boxes=make("div",undefined,"boxes");boxes.dataset.label=sec.label;
       let list=(data.vals&&Array.isArray(data.vals[sec.id])?data.vals[sec.id]:[]).filter(v=>typeof v==="string"&&v!=="");
       if(!list.length)list=[""];
       list.forEach(v=>addTextBox(boxes,v));
@@ -1989,6 +2036,7 @@ function buildForm(data){
     host.append(wrap);
   });
 }
+window.addEventListener("resize",()=>{clearTimeout(growAll._t);growAll._t=setTimeout(()=>growAll(document.getElementById("testForm")),150)});
 function populateForm(data){
   data=data||{id:"",name:"",short:"",category:"",vals:{}};
   data.vals=data.vals||{};
@@ -1998,6 +2046,7 @@ function populateForm(data){
     pendingFiles[x.id]=(Array.isArray(data.vals[x.id])?data.vals[x.id]:[]).filter(f=>f&&typeof f==="object"&&(f.data||f.url||f.fileId)).map(f=>({...f}));
   });
   buildForm(data);
+  growAll(document.getElementById("testForm"));
   fillCategorySelect();
   const sel=document.getElementById("testCategory");
   sel.value=(data.category&&categories.some(c=>c.id===data.category))?data.category:"";
@@ -2059,6 +2108,7 @@ function openEditModal(){
   document.getElementById("editModal").classList.remove("hidden");
   document.body.style.overflow="hidden";
   document.getElementById("editMount").scrollTop=0;
+  growAll(document.getElementById("editMount"));
   editSnapshot=JSON.stringify(collectForm());
 }
 function closeEditModal(){
@@ -2168,6 +2218,7 @@ function showAdminTab(id){
   if(id!==adminTab)cancelRename();
   adminTab=id;
   document.querySelectorAll(".tab-panel").forEach(p=>p.classList.toggle("active",p.dataset.tab===id));
+  if(id==="form")growAll(document.getElementById("testForm"));
   document.querySelectorAll(".atab").forEach(b=>{const on=b.dataset.go===id;b.classList.toggle("active",on);b.setAttribute("aria-selected",on?"true":"false")});
   const strip=document.querySelector(".admin-tabs"),act=document.querySelector(".atab.active");
   if(strip&&act&&strip.scrollWidth>strip.clientWidth)strip.scrollTo({left:act.offsetLeft-(strip.clientWidth-act.offsetWidth)/2,behavior:"smooth"});
