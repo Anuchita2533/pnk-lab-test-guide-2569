@@ -687,6 +687,21 @@ mark.hl{color:#000;font-weight:700;background:#fff1a8;border-radius:3px;padding:
 /* บรรทัดสิ่งส่งตรวจในการ์ด: ตกบรรทัดแล้วเริ่มชิดซ้ายตรงกับคำว่า "สิ่งส่งตรวจ" */
 .test-card p.spec-line{display:block}
 .test-card p.spec-line .spec-lbl{margin-right:5px}
+/* รายการหลายบรรทัด: จุดสีดำหน้าทุกบรรทัด */
+.dot-list{list-style:none;margin:0;padding:0}
+.dot-list li{position:relative;padding-left:16px;white-space:pre-line}
+.dot-list li+li{margin-top:2px}
+.dot-list li::before{content:"";position:absolute;left:3px;top:.7em;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#000}
+/* ผลการค้นหา: บรรทัด "ชื่อเรียกอื่น / ชื่อย่อ" ไม่มีจุดนำหน้า ตัวหัวข้อเข้มเหมือนสิ่งส่งตรวจ */
+.test-card .match-line{display:block;margin:0 0 2px;font-size:13.5px;color:var(--muted)}
+.test-card .match-line .spec-lbl{margin-right:5px}
+.test-card .match-line .dot-list{margin-top:1px}
+.test-card .match-line .dot-list li{padding-left:13px}
+.test-card .match-line .dot-list li::before{left:2px;width:5px;height:5px;margin-top:-2.5px}
+/* ผลการค้นหา: ชื่อเรียกอื่นหลายชื่อ บรรทัดแรกอยู่ข้างหัวข้อ บรรทัดถัดไปตรงกับจุดของบรรทัดแรก */
+.test-card .match-line:has(.dot-list){display:flex;align-items:flex-start;gap:0}
+.test-card .match-line:has(.dot-list) .spec-lbl{flex:none}
+.test-card .match-line .dot-list{flex:1;min-width:0;margin-top:0}
 </style>
 </head>
 <body data-page="home">
@@ -920,7 +935,7 @@ mark.hl{color:#000;font-weight:700;background:#fff1a8;border-radius:3px;padding:
 // =====================================================================
 // ตั้งค่า: วาง URL ของ Web app จาก Google Apps Script (ลงท้ายด้วย /exec)
 // ระหว่างเครื่องหมายคำพูดด้านล่าง ดูวิธีในคู่มือติดตั้ง
-const API_URL = "https://script.google.com/macros/s/AKfycbxP5oUbhdYoSPr5e8veO9_vV-Eq-Xs9zNQdzn-YLkpIwd7Afn0h-z9-leHV1_R_AVNm/exec";
+const API_URL = "";
 // =====================================================================
 const TOKEN_KEY="pnk_lab_guide_token",USER_KEY="pnk_lab_guide_user",SHEET_KEY="pnk_lab_guide_sheet";
 let categories=[],records=[],dataRev="",lastUpdatedIso=null,dataReady=false,loadError="";
@@ -1390,8 +1405,14 @@ function testCard(r,inCategory,q){
   // คำค้นไม่อยู่ในชื่อ: บอกว่าตรงกับชื่อย่อ หรือชื่อเรียกอื่น
   const t=(q||"").trim().toLocaleLowerCase();
   if(t&&!String(r.name||"").toLocaleLowerCase().includes(t)){
-    const hit=(r.short&&r.short.toLocaleLowerCase().includes(t))?["ชื่อย่อ: ",r.short]:(()=>{const a=textVals(r,"alias").find(x=>x.toLocaleLowerCase().includes(t));return a?["ชื่อเรียกอื่น: ",a]:null})();
-    if(hit){const m=make("p",undefined,"match-line");m.append(hit[0],highlightInto(make("span"),hit[1],q));body.append(m)}
+    // ตรงกับชื่อย่อ หรือชื่อเรียกอื่น: แสดงหัวข้อตัวเข้ม และเรียงชื่อที่ตรงทีละบรรทัด
+    const hit=(r.short&&r.short.toLocaleLowerCase().includes(t))?["ชื่อย่อ:",[r.short]]:(()=>{const a=textVals(r,"alias").filter(x=>x.toLocaleLowerCase().includes(t));return a.length?["ชื่อเรียกอื่น:",a]:null})();
+    if(hit){
+      const m=make("div",undefined,"match-line");m.append(make("span",hit[0],"spec-lbl"));
+      if(hit[1].length===1)m.append(highlightInto(make("span"),hit[1][0],q));
+      else{const ul=make("ul",undefined,"dot-list");hit[1].forEach(x=>ul.append(highlightInto(make("li"),x,q)));m.append(ul)}
+      body.append(m);
+    }
   }
   const sp=make("p",undefined,"spec-line");
   sp.append(make("span","สิ่งส่งตรวจ:","spec-lbl"),make("span",firstVal(r,"specimen")||"-"));
@@ -1464,7 +1485,11 @@ function renderDetail(r,preview){
         // วงกลมสีแสดงเฉพาะช่องแรก ช่องที่เพิ่มต่อมาแสดงเป็นข้อความอย่างเดียว
         texts.forEach((x,i)=>{const l=make("div",undefined,"spec-ln"+(i?" spec-more":""));if(!i)l.append(tubeDots([x]));l.append(make("span",x));w.append(l)});
         box.append(w);
-      }else if(texts.length)box.append(make("div",texts.length===1?texts[0]:texts.map(x=>"• "+x).join("\n"),"dv-text"));
+      }else if(texts.length===1)box.append(make("div",texts[0],"dv-text"));
+      else if(texts.length){
+        // หลายบรรทัด: จุดสีดำหน้าทุกบรรทัด
+        const ul=make("ul",undefined,"dot-list dv-text");texts.forEach(x=>ul.append(make("li",x)));box.append(ul);
+      }
       if(links.length||legacy.length){
         const lw=make("div",undefined,"dv-links");
         links.forEach((f,fi)=>{
