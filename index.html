@@ -677,6 +677,13 @@ mark.hl{background:none;color:#d32f2f;font-weight:700;padding:0}
 /* การ์ดรายการตรวจ: วงกลมสีอยู่หน้าสุด กึ่งกลางการ์ด */
 .test-card .card-dots{flex:none;align-self:center}
 .test-card{gap:14px}
+/* คำว่า "สิ่งส่งตรวจ:" ในการ์ด สีเข้มขึ้น ขนาดเท่าเดิม */
+.test-card p.spec-line{gap:5px}
+.test-card .spec-lbl{flex:none;color:var(--ink);font-weight:600}
+/* ไฮไลต์คำค้น: ตัวดำ พื้นปากกาเน้นสีเหลือง */
+mark.hl{color:#000;font-weight:700;background:#fff1a8;border-radius:3px;padding:0 1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* ผลการค้นหา: ชื่อห้องปฏิบัติการตัวเล็กสีเทาเหนือชื่อรายการ (ไม่มีกรอบ) */
+.test-card .card-lab{font-size:12px;line-height:1.3;color:#8a9895;margin-bottom:1px}
 </style>
 </head>
 <body data-page="home">
@@ -910,7 +917,7 @@ mark.hl{background:none;color:#d32f2f;font-weight:700;padding:0}
 // =====================================================================
 // ตั้งค่า: วาง URL ของ Web app จาก Google Apps Script (ลงท้ายด้วย /exec)
 // ระหว่างเครื่องหมายคำพูดด้านล่าง ดูวิธีในคู่มือติดตั้ง
-const API_URL = "https://script.google.com/macros/s/AKfycbxZDuSoFLVUYF8g3XHQ0Ewoca8BiLETkg1yjcmMUmKMqB3DqNEwBvvZGzJDHBa0Kg3G/exec";
+const API_URL = "";
 // =====================================================================
 const TOKEN_KEY="pnk_lab_guide_token",USER_KEY="pnk_lab_guide_user",SHEET_KEY="pnk_lab_guide_sheet";
 let categories=[],records=[],dataRev="",lastUpdatedIso=null,dataReady=false,loadError="";
@@ -1375,7 +1382,7 @@ function testCard(r,inCategory,q){
   const card=make("article",undefined,"test-card"),body=make("div",undefined,"test-body");
   card.tabIndex=0;card.setAttribute("role","button");
   // การ์ดแสดงเฉพาะชื่อการทดสอบและสิ่งส่งตรวจ (ผลการค้นหามีป้ายหมวดเพิ่ม)
-  if(!inCategory)body.append(make("span",categoryName(r.category),"pill"));
+  if(!inCategory)body.append(make("div",categoryName(r.category),"card-lab"));
   body.append(highlightInto(make("h3"),r.name,q));
   // คำค้นไม่อยู่ในชื่อ: บอกว่าตรงกับชื่อย่อ หรือชื่อเรียกอื่น
   const t=(q||"").trim().toLocaleLowerCase();
@@ -1384,7 +1391,7 @@ function testCard(r,inCategory,q){
     if(hit){const m=make("p",undefined,"match-line");m.append(hit[0],highlightInto(make("span"),hit[1],q));body.append(m)}
   }
   const sp=make("p",undefined,"spec-line");
-  sp.append(make("span",`สิ่งส่งตรวจ: ${firstVal(r,"specimen")||"-"}`));
+  sp.append(make("span","สิ่งส่งตรวจ:","spec-lbl"),make("span",firstVal(r,"specimen")||"-"));
   body.append(sp);
   // วงกลมสีหลอดอยู่หน้าสุดของการ์ด กึ่งกลางแนวตั้ง
   const lead=tubeDots([firstVal(r,"specimen")]);lead.classList.add("card-dots");
