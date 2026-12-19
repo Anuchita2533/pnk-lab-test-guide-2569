@@ -935,7 +935,7 @@ mark.hl{color:#000;font-weight:700;background:#fff1a8;border-radius:3px;padding:
 // =====================================================================
 // ตั้งค่า: วาง URL ของ Web app จาก Google Apps Script (ลงท้ายด้วย /exec)
 // ระหว่างเครื่องหมายคำพูดด้านล่าง ดูวิธีในคู่มือติดตั้ง
-const API_URL = "https://script.google.com/macros/s/AKfycbxL_2AtL90qyfct6kG5kG5rDzt21bFsBifQG7M5u5ZygZWDlX_hUAhs_AK-xQFEeG_M/exec";
+const API_URL = "";
 // =====================================================================
 const TOKEN_KEY="pnk_lab_guide_token",USER_KEY="pnk_lab_guide_user",SHEET_KEY="pnk_lab_guide_sheet";
 let categories=[],records=[],dataRev="",lastUpdatedIso=null,dataReady=false,loadError="";
@@ -1302,8 +1302,8 @@ function statusBox(){
 
 function matches(r,q){
   const t=(q||"").trim().toLocaleLowerCase();
-  const s=[r.name,r.short,...textVals(r,"alias")].join(" ").toLocaleLowerCase();
-  return s.includes(t);
+  // ค้นจากชื่อการทดสอบ ชื่อย่อ และชื่อเรียกอื่น ๆ ทุกชื่อ (เทียบทีละช่อง)
+  return [r.name,r.short,...textVals(r,"alias")].some(x=>String(x||"").toLocaleLowerCase().includes(t));
 }
 function adminMatches(r,q){
   const s=[r.name,r.short,r.category?categoryName(r.category):"",...Object.values(r.vals||{}).flat().filter(v=>typeof v==="string")].join(" ").toLocaleLowerCase();
@@ -1402,17 +1402,18 @@ function testCard(r,inCategory,q){
   // การ์ดแสดงเฉพาะชื่อการทดสอบและสิ่งส่งตรวจ (ผลการค้นหามีป้ายหมวดเพิ่ม)
   if(!inCategory)body.append(make("div",categoryName(r.category),"card-lab"));
   body.append(highlightInto(make("h3"),r.name,q));
-  // คำค้นไม่อยู่ในชื่อ: บอกว่าตรงกับชื่อย่อ หรือชื่อเรียกอื่น
+  // ค้นหา: แสดงทุกส่วนที่ตรงกับคำค้น (ชื่อย่อ / ชื่อเรียกอื่น) แม้ชื่อการทดสอบจะตรงด้วยก็ตาม
   const t=(q||"").trim().toLocaleLowerCase();
-  if(t&&!String(r.name||"").toLocaleLowerCase().includes(t)){
-    // ตรงกับชื่อย่อ หรือชื่อเรียกอื่น: แสดงหัวข้อตัวเข้ม และเรียงชื่อที่ตรงทีละบรรทัด
-    const hit=(r.short&&r.short.toLocaleLowerCase().includes(t))?["ชื่อย่อ:",[r.short]]:(()=>{const a=textVals(r,"alias").filter(x=>x.toLocaleLowerCase().includes(t));return a.length?["ชื่อเรียกอื่น:",a]:null})();
-    if(hit){
-      const m=make("div",undefined,"match-line");m.append(make("span",hit[0],"spec-lbl"));
-      if(hit[1].length===1)m.append(highlightInto(make("span"),hit[1][0],q));
-      else{const ul=make("ul",undefined,"dot-list");hit[1].forEach(x=>ul.append(highlightInto(make("li"),x,q)));m.append(ul)}
+  if(t){
+    const addHit=(label,list)=>{
+      if(!list.length)return;
+      const m=make("div",undefined,"match-line");m.append(make("span",label,"spec-lbl"));
+      if(list.length===1)m.append(highlightInto(make("span"),list[0],q));
+      else{const ul=make("ul",undefined,"dot-list");list.forEach(x=>ul.append(highlightInto(make("li"),x,q)));m.append(ul)}
       body.append(m);
-    }
+    };
+    addHit("ชื่อย่อ:",(r.short&&r.short.toLocaleLowerCase().includes(t))?[r.short]:[]);
+    addHit("ชื่อเรียกอื่น:",textVals(r,"alias").filter(x=>x.toLocaleLowerCase().includes(t)));
   }
   const sp=make("p",undefined,"spec-line");
   sp.append(make("span","สิ่งส่งตรวจ:","spec-lbl"),make("span",firstVal(r,"specimen")||"-"));
