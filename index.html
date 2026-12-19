@@ -674,6 +674,9 @@ mark.hl{background:none;color:#d32f2f;font-weight:700;padding:0}
 }
 /* วงกลมสีหน้าช่องสิ่งส่งตรวจในฟอร์ม */
 .box-row .box-dots{flex:none;align-self:flex-start;margin-top:13px}
+/* การ์ดรายการตรวจ: วงกลมสีอยู่หน้าสุด กึ่งกลางการ์ด */
+.test-card .card-dots{flex:none;align-self:center}
+.test-card{gap:14px}
 </style>
 </head>
 <body data-page="home">
@@ -907,7 +910,7 @@ mark.hl{background:none;color:#d32f2f;font-weight:700;padding:0}
 // =====================================================================
 // ตั้งค่า: วาง URL ของ Web app จาก Google Apps Script (ลงท้ายด้วย /exec)
 // ระหว่างเครื่องหมายคำพูดด้านล่าง ดูวิธีในคู่มือติดตั้ง
-const API_URL = "https://script.google.com/macros/s/AKfycbxIBRK1mjXXYx2nOWqEEp-Ktr693YkrqTjlk6Bn5fhLfQAoxA_D1ItlI23DJph4MxE9/exec";
+const API_URL = "";
 // =====================================================================
 const TOKEN_KEY="pnk_lab_guide_token",USER_KEY="pnk_lab_guide_user",SHEET_KEY="pnk_lab_guide_sheet";
 let categories=[],records=[],dataRev="",lastUpdatedIso=null,dataReady=false,loadError="";
@@ -1381,9 +1384,11 @@ function testCard(r,inCategory,q){
     if(hit){const m=make("p",undefined,"match-line");m.append(hit[0],highlightInto(make("span"),hit[1],q));body.append(m)}
   }
   const sp=make("p",undefined,"spec-line");
-  sp.append(tubeDots([firstVal(r,"specimen")]),make("span",`สิ่งส่งตรวจ: ${firstVal(r,"specimen")||"-"}`));
+  sp.append(make("span",`สิ่งส่งตรวจ: ${firstVal(r,"specimen")||"-"}`));
   body.append(sp);
-  card.append(body,chevron());
+  // วงกลมสีหลอดอยู่หน้าสุดของการ์ด กึ่งกลางแนวตั้ง
+  const lead=tubeDots([firstVal(r,"specimen")]);lead.classList.add("card-dots");
+  card.append(lead,body,chevron());
   card.addEventListener("click",()=>showDetail(r.id));
   card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showDetail(r.id)}});
   return card;
