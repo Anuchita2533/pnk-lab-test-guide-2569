@@ -935,7 +935,7 @@ mark.hl{color:#000;font-weight:700;background:#fff1a8;border-radius:3px;padding:
 // =====================================================================
 // ตั้งค่า: วาง URL ของ Web app จาก Google Apps Script (ลงท้ายด้วย /exec)
 // ระหว่างเครื่องหมายคำพูดด้านล่าง ดูวิธีในคู่มือติดตั้ง
-const API_URL = "https://script.google.com/macros/s/AKfycbxL_2AtL90qyfct6kG5kG5rDzt21bFsBifQG7M5u5ZygZWDlX_hUAhs_AK-xQFEeG_M/exec";
+const API_URL = "";
 // =====================================================================
 const TOKEN_KEY="pnk_lab_guide_token",USER_KEY="pnk_lab_guide_user",SHEET_KEY="pnk_lab_guide_sheet";
 let categories=[],records=[],dataRev="",lastUpdatedIso=null,dataReady=false,loadError="";
@@ -1405,15 +1405,16 @@ function testCard(r,inCategory,q){
   // ค้นหา: แสดงทุกส่วนที่ตรงกับคำค้น (ชื่อย่อ / ชื่อเรียกอื่น) แม้ชื่อการทดสอบจะตรงด้วยก็ตาม
   const t=(q||"").trim().toLocaleLowerCase();
   if(t){
-    const addHit=(label,list)=>{
+    const addHit=(label,list,asList)=>{
       if(!list.length)return;
       const m=make("div",undefined,"match-line");m.append(make("span",label,"spec-lbl"));
-      if(list.length===1)m.append(highlightInto(make("span"),list[0],q));
+      if(list.length===1&&!asList)m.append(highlightInto(make("span"),list[0],q));
       else{const ul=make("ul",undefined,"dot-list");list.forEach(x=>ul.append(highlightInto(make("li"),x,q)));m.append(ul)}
       body.append(m);
     };
     addHit("ชื่อย่อ:",(r.short&&r.short.toLocaleLowerCase().includes(t))?[r.short]:[]);
-    addHit("ชื่อเรียกอื่น:",textVals(r,"alias").filter(x=>x.toLocaleLowerCase().includes(t)));
+    // ชื่อเรียกอื่น: เรียงทีละบรรทัด มีจุดดำนำหน้าทุกบรรทัด (แม้มีชื่อเดียว)
+    addHit("ชื่อเรียกอื่น:",textVals(r,"alias").filter(x=>x.toLocaleLowerCase().includes(t)),true);
   }
   const sp=make("p",undefined,"spec-line");
   sp.append(make("span","สิ่งส่งตรวจ:","spec-lbl"),make("span",firstVal(r,"specimen")||"-"));
