@@ -702,6 +702,10 @@ mark.hl{color:#000;font-weight:700;background:#fff1a8;border-radius:3px;padding:
 .test-card .match-line:has(.dot-list){display:flex;align-items:flex-start;gap:0}
 .test-card .match-line:has(.dot-list) .spec-lbl{flex:none}
 .test-card .match-line .dot-list{flex:1;min-width:0;margin-top:0}
+/* ผลการค้นหา: ชื่อเรียกอื่น ขึ้นบรรทัดใหม่ เยื้องเข้า ไม่มีจุด */
+.test-card .match-line.alias-hit{display:block}
+.test-card .alias-list{list-style:none;margin:1px 0 0;padding:0 0 0 14px}
+.test-card .alias-list li{line-height:1.5}
 </style>
 </head>
 <body data-page="home">
@@ -935,7 +939,7 @@ mark.hl{color:#000;font-weight:700;background:#fff1a8;border-radius:3px;padding:
 // =====================================================================
 // ตั้งค่า: วาง URL ของ Web app จาก Google Apps Script (ลงท้ายด้วย /exec)
 // ระหว่างเครื่องหมายคำพูดด้านล่าง ดูวิธีในคู่มือติดตั้ง
-const API_URL = "https://script.google.com/macros/s/AKfycbxL_2AtL90qyfct6kG5kG5rDzt21bFsBifQG7M5u5ZygZWDlX_hUAhs_AK-xQFEeG_M/exec";
+const API_URL = "";
 // =====================================================================
 const TOKEN_KEY="pnk_lab_guide_token",USER_KEY="pnk_lab_guide_user",SHEET_KEY="pnk_lab_guide_sheet";
 let categories=[],records=[],dataRev="",lastUpdatedIso=null,dataReady=false,loadError="";
@@ -1409,11 +1413,12 @@ function testCard(r,inCategory,q){
       if(!list.length)return;
       const m=make("div",undefined,"match-line");m.append(make("span",label,"spec-lbl"));
       if(list.length===1&&!asList)m.append(highlightInto(make("span"),list[0],q));
+      else if(asList){m.classList.add("alias-hit");const ul=make("ul",undefined,"alias-list");list.forEach(x=>ul.append(highlightInto(make("li"),x,q)));m.append(ul)}
       else{const ul=make("ul",undefined,"dot-list");list.forEach(x=>ul.append(highlightInto(make("li"),x,q)));m.append(ul)}
       body.append(m);
     };
     addHit("ชื่อย่อ:",(r.short&&r.short.toLocaleLowerCase().includes(t))?[r.short]:[]);
-    // ชื่อเรียกอื่น: เรียงทีละบรรทัด มีจุดดำนำหน้าทุกบรรทัด (แม้มีชื่อเดียว)
+    // ชื่อเรียกอื่น: หัวข้ออยู่บรรทัดเดียว ชื่อแต่ละชื่อขึ้นบรรทัดใหม่ เยื้องเข้า ไม่มีจุด
     addHit("ชื่อเรียกอื่น:",textVals(r,"alias").filter(x=>x.toLocaleLowerCase().includes(t)),true);
   }
   const sp=make("p",undefined,"spec-line");
