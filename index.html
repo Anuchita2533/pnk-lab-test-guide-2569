@@ -706,6 +706,14 @@ mark.hl{color:#000;font-weight:700;background:#fff1a8;border-radius:3px;padding:
 .test-card .match-line.alias-hit{display:block}
 .test-card .alias-list{list-style:none;margin:1px 0 0;padding:0 0 0 14px}
 .test-card .alias-list li{line-height:1.5}
+/* ---------- ข้อความยาวตัดขึ้นบรรทัดใหม่ให้พอดีจอทุกขนาด (กันหน้าเว็บกว้างเกินจอ) ---------- */
+body{word-break:break-word;overflow-wrap:break-word;overflow-wrap:anywhere}
+.category-list,.test-list{grid-template-columns:minmax(0,1fr)!important}
+.test-card,.category-card,.test-body,.category-text,.toolbar>*,.dot-list,.detail-row>*,.modal-head>div,.spec-ln>span:last-child,.cat-row>*,.attach-text{min-width:0;max-width:100%}
+#detailPanel .detail-row{grid-template-columns:minmax(0,1fr)}
+.dv-short{white-space:normal}
+.btn,.pill,.meta-label,.cat-count-tile{overflow-wrap:normal;word-break:normal}
+@media(max-width:700px){#admin tbody tr,.cat-row{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body data-page="home">
@@ -939,7 +947,7 @@ mark.hl{color:#000;font-weight:700;background:#fff1a8;border-radius:3px;padding:
 // =====================================================================
 // ตั้งค่า: วาง URL ของ Web app จาก Google Apps Script (ลงท้ายด้วย /exec)
 // ระหว่างเครื่องหมายคำพูดด้านล่าง ดูวิธีในคู่มือติดตั้ง
-const API_URL = "https://script.google.com/macros/s/AKfycbxL_2AtL90qyfct6kG5kG5rDzt21bFsBifQG7M5u5ZygZWDlX_hUAhs_AK-xQFEeG_M/exec";
+const API_URL = "";
 // =====================================================================
 const TOKEN_KEY="pnk_lab_guide_token",USER_KEY="pnk_lab_guide_user",SHEET_KEY="pnk_lab_guide_sheet";
 let categories=[],records=[],dataRev="",lastUpdatedIso=null,dataReady=false,loadError="";
